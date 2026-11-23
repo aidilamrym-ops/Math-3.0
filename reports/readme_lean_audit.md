@@ -1,7 +1,7 @@
 # README Lean Claim Audit
 
-- Generated: 2026-11-21T13:13:16.980770+00:00
-- Workers: 2
+- Generated: 2026-11-23T06:03:55.173277+00:00
+- Workers: 1
 - Cited unique files: 46
 - Unresolved citations: 0
 - Counts: {'PASS': 46}

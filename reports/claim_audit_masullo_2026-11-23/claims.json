@@ -1,0 +1,46 @@
+{
+  "audit_date": "2026-11-23",
+  "audit_id": "masullo_rh_grh_claim_audit",
+  "claims": [
+    {
+      "classification": "OPEN",
+      "evidence": "The proof object is delegated to the external Lean archive alpo.ge/lean.tar.gz.part01-14. No local copy is present, so no lake env lean, #print axioms, or anti-circularity check was run.",
+      "id": "C1",
+      "source": "remark.pdf p.1",
+      "statement": "The Riemann Hypothesis has been proved."
+    },
+    {
+      "classification": "OPEN",
+      "evidence": "Same external archive; no local certificate and no independent formal artifact in this repository.",
+      "id": "C2",
+      "source": "remark.pdf p.1",
+      "statement": "The Generalized Riemann Hypothesis follows by the same method."
+    },
+    {
+      "classification": "OPEN",
+      "evidence": "Theorem 13.3.1.2 has no statement or proof: the page carries 'Insert statement', 'State and prove the Main Theorems', and 'Theorem ??' occurs three times (pp.522, 528, 533).",
+      "id": "C3",
+      "source": "the-music-of-the-primes.pdf ch.13 pp.522-533",
+      "statement": "The manuscript proves the main theorems on the location of Hecke L-function zeros."
+    }
+  ],
+  "finite_lean_certificate": "lean/spec_v4/ClaimAuditBoundary.lean",
+  "grh_status": "OPEN",
+  "method": "local text extraction; SHA-256 pinned; no network",
+  "rh_status": "OPEN",
+  "sources": [
+    {
+      "bytes": 245114,
+      "name": "remark.pdf",
+      "pages": 4,
+      "sha256": "3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d"
+    },
+    {
+      "bytes": 6756996,
+      "name": "the-music-of-the-primes.pdf",
+      "pages": 940,
+      "sha256": "e039d3f6cf0a4b14f03c7edb85097752dd65c0a2fe543c76fe992be234f97bf5"
+    }
+  ],
+  "verdict": "UNVERIFIED"
+}

@@ -1,0 +1,20 @@
+{
+  "all_controls_ok": true,
+  "control": "claim_audit_negative_controls",
+  "controls": [
+    {
+      "expected_exit": 2,
+      "id": "missing_input",
+      "observed_exit": 2,
+      "ok": true
+    },
+    {
+      "expected_exit": 2,
+      "id": "tampered_digest",
+      "observed_exit": 2,
+      "ok": true
+    }
+  ],
+  "date": "2026-11-23",
+  "expected_refusal_exit": 2
+}

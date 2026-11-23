@@ -1,0 +1,32 @@
+{
+  "chapter13_sections_without_body": [
+    "13.1 Recollections on the Explicit Formulas",
+    "13.2 Holomorphic families of test functions"
+  ],
+  "finding": "main-theorem statement and proof are absent from the manuscript",
+  "pages": 940,
+  "patterns": {
+    "Insert statement": {
+      "count": 1,
+      "pages": [
+        522
+      ]
+    },
+    "State and prove the Main Theorems": {
+      "count": 1,
+      "pages": [
+        522
+      ]
+    },
+    "Theorem ??": {
+      "count": 3,
+      "pages": [
+        522,
+        528,
+        533
+      ]
+    }
+  },
+  "sha256": "e039d3f6cf0a4b14f03c7edb85097752dd65c0a2fe543c76fe992be234f97bf5",
+  "source": "the-music-of-the-primes.pdf"
+}

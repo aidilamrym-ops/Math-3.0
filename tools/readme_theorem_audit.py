@@ -58,6 +58,9 @@ IGNORE = {
     "sorry_ax", "partial",
     # Build-system paths, not Lean declarations.
     "__pycache__", "pycache", "pyc",
+    # External Python-flint API called by the validators (`arb.eig(...)` on a
+    # `flint.arb_mat`); not a repository declaration, so it cannot resolve here.
+    "arb_mat.eig",
 }
 
 # Phrasings that mark an identifier as deliberately non-existent.
