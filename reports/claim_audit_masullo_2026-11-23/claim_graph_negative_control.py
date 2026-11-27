@@ -90,6 +90,7 @@ def main() -> int:
         inflated = copy.deepcopy(base_graph)
         node = find_node(inflated, "MSCH13")
         node["status"] = "formal"
+        node["fidelity"] = "reviewed"
         node["lean"] = {
             "file": "lean/spec_v4/ClaimAuditBoundary.lean",
             "decl": "Math3.ClaimAudit.finite_audit_not_global",
@@ -112,6 +113,10 @@ def main() -> int:
         record = tampered["declarations"]["Math3.ClaimAudit.strict_pos_lower_excludes_zero"]
         record["axioms"] = list(record.get("axioms", [])) + ["sorryAx"]
         check("forbidden_axiom", copy.deepcopy(base_graph), tampered, False)
+
+        unreviewed = copy.deepcopy(base_graph)
+        find_node(unreviewed, "LN-FOLD")["fidelity"] = "unreviewed"
+        check("unreviewed_fidelity", unreviewed, copy.deepcopy(base_evidence), False)
 
     baseline = next(c for c in controls if c["id"] == "baseline")
     all_ok = bool(baseline["ok"]) and all(bool(c["ok"]) for c in controls)

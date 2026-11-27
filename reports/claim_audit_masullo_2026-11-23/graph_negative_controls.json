@@ -37,6 +37,12 @@
       "id": "forbidden_axiom",
       "observed_exit": 1,
       "ok": true
+    },
+    {
+      "expect_accept": false,
+      "id": "unreviewed_fidelity",
+      "observed_exit": 1,
+      "ok": true
     }
   ],
   "date": "2026-11-27"

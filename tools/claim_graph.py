@@ -4,7 +4,8 @@
 Every node in ``graph.json`` declares a status:
 
   * ``formal``       — backed by a compiled Lean declaration whose axiom
-                       footprint is within the permitted set;
+                       footprint is within the permitted set, and whose
+                       ``fidelity`` is ``reviewed``;
   * ``conditional``  — stated but not formalized here;
   * ``open``         — unverified or explicitly unfinished.
 
@@ -12,6 +13,11 @@ The audit recomputes each node's effective status by joining its declared status
 with the effective status of every dependency (weakest link).  A node declared
 ``formal`` whose effective status is weaker is a status inflation and fails the
 audit.  Cycles and dangling edges fail closed.
+
+Compilation and a clean axiom footprint do not establish that a declaration's
+definitions carry the mathematics their names suggest.  The ``fidelity`` field
+records that a human compared the node's ``statement`` with the declaration's
+type.  The validator can check that the record exists, not that it is correct.
 
 Exit codes:
   0  all structural, evidence and status checks passed
@@ -42,6 +48,7 @@ DEFAULT_EVIDENCE = AUDIT_DIR / "lean_evidence.json"
 DEFAULT_OUT = AUDIT_DIR / "graph_audit.json"
 
 STATUSES = {"formal", "conditional", "open"}
+FIDELITIES = {"reviewed", "unreviewed"}
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 DECL_RE = re.compile(
@@ -149,6 +156,9 @@ def validate(graph: dict, evidence: dict) -> tuple[list[str], dict[str, dict], d
         status = node.get("status")
         if status not in STATUSES:
             errors.append(f"{node_id}: invalid status {status!r}")
+        fidelity = node.get("fidelity")
+        if fidelity is not None and fidelity not in FIDELITIES:
+            errors.append(f"{node_id}: invalid fidelity {fidelity!r}")
         deps = node.get("depends_on")
         if not isinstance(deps, list) or not all(isinstance(d, str) for d in deps):
             errors.append(f"{node_id}: depends_on must be a list of ids")
@@ -202,6 +212,13 @@ def validate(graph: dict, evidence: dict) -> tuple[list[str], dict[str, dict], d
                 notes.append(
                     f"status inflation: declared formal, effective {computed_status}"
                 )
+            fidelity = node.get("fidelity")
+            if fidelity != "reviewed":
+                notes.append(
+                    f"fidelity not reviewed: {fidelity!r} "
+                    "(formal needs a recorded statement/type comparison)"
+                )
+                evidence_ok = False
             lean = node.get("lean")
             if not isinstance(lean, dict):
                 notes.append("formal node has no lean evidence block")
@@ -252,6 +269,7 @@ def validate(graph: dict, evidence: dict) -> tuple[list[str], dict[str, dict], d
         details[node_id] = {
             "declared": node["status"],
             "effective": computed_status,
+            "fidelity": node.get("fidelity"),
             "evidence_ok": evidence_ok,
             "notes": notes,
         }

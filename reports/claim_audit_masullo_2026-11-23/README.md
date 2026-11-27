@@ -7,7 +7,7 @@ Fail-closed, local-only audit of two documents:
 | `remark.pdf` | 4 | 245,114 | `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d` |
 | `the-music-of-the-primes.pdf` | 940 | 6,756,996 | `e039d3f6cf0a4b14f03c7edb85097752dd65c0a2fe543c76fe992be234f97bf5` |
 
-No network access was performed. Text was extracted in memory with PyMuPDF.
+No network access was used for the text extraction. Text was extracted in memory with PyMuPDF.
 
 ## Verdict
 
@@ -126,14 +126,24 @@ declared status with its dependencies. A node declared `formal` must have:
 - a declaration that exists in the cited Lean file;
 - compile evidence with exit 0;
 - an axiom footprint within `[propext, Classical.choice, Quot.sound]`;
-- an effective status of `formal` (no open dependency anywhere upstream).
+- an effective status of `formal` (no open dependency anywhere upstream);
+- `fidelity: reviewed` — a recorded human comparison of the node's `statement`
+  with the declaration's type.
+
+The last item exists because compilation and the axiom check do not establish
+that a declaration's definitions carry the mathematics their names suggest. A
+predicate can be defined as `fun _ _ _ => True` and still typecheck. The
+validator cannot verify the comparison itself; it only refuses `formal` when the
+comparison is absent or marked `unreviewed`. That limitation is deliberate and
+is stated here rather than hidden behind the label.
 
 ```powershell
 python tools\claim_graph.py --compile
 ```
 
-Current result: 5 formal, 9 open, 0 errors. The two claim-note conclusions and
-every manuscript node are open; only the finite boundary lemmas are formal.
+Current result: 5 formal (all `fidelity: reviewed`), 9 open, 0 errors. The two
+claim-note conclusions and every manuscript node are open; only the finite
+boundary lemmas are formal.
 
 ## Reproduce the text audit
 
@@ -164,8 +174,8 @@ Observed receipt (`negative_controls.json`):
 Both controls fail closed. If the pristine `remark.pdf` is unavailable the
 control script itself exits 2 instead of reporting success.
 
-`claim_graph_negative_control.py` runs the dependency validator against six
-inputs: the untouched graph (must be accepted) and five corruptions (each must
+`claim_graph_negative_control.py` runs the dependency validator against seven
+inputs: the untouched graph (must be accepted) and six corruptions (each must
 be refused).
 
 ```powershell
@@ -182,6 +192,7 @@ Observed receipt (`graph_negative_controls.json`):
 | `cycle` (two nodes depend on each other) | refuse | 1 | yes |
 | `dangling_dependency` (edge to a missing node) | refuse | 1 | yes |
 | `forbidden_axiom` (`sorryAx` injected) | refuse | 1 | yes |
+| `unreviewed_fidelity` (formal node marked unreviewed) | refuse | 1 | yes |
 
 ## Scope boundary
 

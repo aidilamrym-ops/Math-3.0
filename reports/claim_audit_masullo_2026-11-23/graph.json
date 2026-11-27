@@ -1,7 +1,7 @@
 {
   "graph": "masullo_rh_grh_claim_graph",
   "date": "2026-11-27",
-  "description": "Dependency graph for the RH/GRH claims in remark.pdf and the Masullo manuscript. Statuses are checked against Lean compile evidence by tools/claim_graph.py; a formal node may not depend on an open node.",
+  "description": "Dependency graph for the RH/GRH claims in remark.pdf and the Masullo manuscript. Statuses are checked against Lean compile evidence by tools/claim_graph.py; a formal node may not depend on an open node and must carry fidelity=reviewed, a human attestation that its statement matches the Lean declaration's type.",
   "nodes": [
     {
       "id": "MS12",
@@ -87,9 +87,10 @@
     {
       "id": "LN-AUDIT",
       "kind": "lean-declaration",
-      "statement": "A finite critical-line audit does not extend to a set containing one off-line point.",
+      "statement": "A finite critical-line audit does not extend to a set containing one off-line point: adding such a point grows the finite set by one and breaks the property re w = 1/2 for all points.",
       "source": "lean/spec_v4/ClaimAuditBoundary.lean",
       "status": "formal",
+      "fidelity": "reviewed",
       "reason": "Compiled with exit 0; axioms within [propext, Classical.choice, Quot.sound].",
       "depends_on": [],
       "lean": {
@@ -100,9 +101,10 @@
     {
       "id": "LN-ZERO",
       "kind": "lean-declaration",
-      "statement": "Exact rational membership in a closed interval.",
+      "statement": "For rationals lo and hi, 0 is in the closed interval [lo, hi] exactly when lo <= 0 and 0 <= hi.",
       "source": "lean/spec_v4/ClaimAuditBoundary.lean",
       "status": "formal",
+      "fidelity": "reviewed",
       "reason": "Compiled with exit 0; axioms within [propext, Classical.choice, Quot.sound].",
       "depends_on": [],
       "lean": {
@@ -116,6 +118,7 @@
       "statement": "A strictly positive lower endpoint excludes zero.",
       "source": "lean/spec_v4/ClaimAuditBoundary.lean",
       "status": "formal",
+      "fidelity": "reviewed",
       "reason": "Derived from LN-ZERO; compiled with exit 0.",
       "depends_on": ["LN-ZERO"],
       "lean": {
@@ -129,6 +132,7 @@
       "statement": "A dependency list folds to formal exactly when every element is formal.",
       "source": "lean/spec_v4/ClaimGraphStatus.lean",
       "status": "formal",
+      "fidelity": "reviewed",
       "reason": "Compiled with exit 0; axioms within [propext, Classical.choice, Quot.sound].",
       "depends_on": [],
       "lean": {
@@ -142,6 +146,7 @@
       "statement": "One unresolved dependency blocks a formal verdict.",
       "source": "lean/spec_v4/ClaimGraphStatus.lean",
       "status": "formal",
+      "fidelity": "reviewed",
       "reason": "Derived from LN-FOLD; compiled with exit 0.",
       "depends_on": ["LN-FOLD"],
       "lean": {

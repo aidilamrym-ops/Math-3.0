@@ -1,6 +1,6 @@
 {
   "all_checks_ok": true,
-  "audited_at": "2026-11-27T02:06:58.143435+00:00",
+  "audited_at": "2026-11-27T03:23:37.386818+00:00",
   "effective_status": {
     "EXTLEAN": "open",
     "LN-AUDIT": "formal",
@@ -24,84 +24,98 @@
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "LN-AUDIT": {
       "declared": "formal",
       "effective": "formal",
       "evidence_ok": true,
+      "fidelity": "reviewed",
       "notes": []
     },
     "LN-BLOCK": {
       "declared": "formal",
       "effective": "formal",
       "evidence_ok": true,
+      "fidelity": "reviewed",
       "notes": []
     },
     "LN-FOLD": {
       "declared": "formal",
       "effective": "formal",
       "evidence_ok": true,
+      "fidelity": "reviewed",
       "notes": []
     },
     "LN-POS": {
       "declared": "formal",
       "effective": "formal",
       "evidence_ok": true,
+      "fidelity": "reviewed",
       "notes": []
     },
     "LN-ZERO": {
       "declared": "formal",
       "effective": "formal",
       "evidence_ok": true,
+      "fidelity": "reviewed",
       "notes": []
     },
     "MS12": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "MS131": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "MS132": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "MSCH13": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "MSGRH": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "MSWEIL": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "RMGRH": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     },
     "RMRH": {
       "declared": "open",
       "effective": "open",
       "evidence_ok": true,
+      "fidelity": null,
       "notes": []
     }
   }
