@@ -115,7 +115,7 @@ def main() -> int:
         check("forbidden_axiom", copy.deepcopy(base_graph), tampered, False)
 
         unreviewed = copy.deepcopy(base_graph)
-        find_node(unreviewed, "LN-FOLD")["fidelity"] = "unreviewed"
+        find_node(unreviewed, "LN-AUDIT")["fidelity"] = "unreviewed"
         check("unreviewed_fidelity", unreviewed, copy.deepcopy(base_evidence), False)
 
     baseline = next(c for c in controls if c["id"] == "baseline")

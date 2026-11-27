@@ -7,8 +7,8 @@
   no decimal or floating-point literal occurs in this file.
 
   bridge_source_sha256:  6e0b5dc0aa825c20c470284ef18078763bd45a4b43ae023a30be10b563def29d
-  lte_source_sha256:     f0a3ba824d531d720742e5bc08bbd6824950ee5624bce4c9e3fb309547d9ab0d
-  newton_source_sha256:  389189a408d7fab0a519294152f2047ea9cea2617c8b05bf111a53409656627c
+  lte_source_sha256:     788424c9fb73a68891f9688094f3492722266ad9e744802942e8ffd23918245c
+  newton_source_sha256:  7c5a8f3716a7911dcbfc68896ac8b90f790c59556f64c133f6ddf6233a5891b4
 
   The generic bridge source is embedded as a re-namespaced snapshot
   (Math30.Gate5.Certified) with its SHA-256 pinned below.  The file is

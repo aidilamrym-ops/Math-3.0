@@ -113,11 +113,27 @@ formalizes the rule the dependency audit applies:
 Observed axiom footprint: `[propext, Classical.choice, Quot.sound]` (the first
 lemma uses `propext` only).
 
+`lean/spec_v4/ClaimGraphFidelity.lean` — also `FORMAL_FINITE_THEOREM`. It
+extends the status lattice with the fidelity rule the validator enforces:
+
+1. `effective_join` — effective status is a lattice homomorphism for the claim
+   join.
+2. `formal_requires_reviewed` — an effective `formal` verdict requires
+   `fidelity = reviewed`.
+3. `unreviewed_blocks_formal` — `unreviewed` can never be formal.
+4. `foldClaim_formal_iff` — a claim list is formal iff every element is formal
+   and reviewed.
+5. `unreviewed_dep_blocks_formal` — one unreviewed dependency blocks the whole
+   list.
+
+Observed axiom footprint: `[propext]` for the pointwise lemmas and
+`[propext, Quot.sound]` for the fold lemmas.
+
 ## Dependency graph
 
 `graph.json` records 14 nodes: the manuscript chain
 (`MS12 → MS131`, `MS12 + MSWEIL → MS132 → MSCH13`), the GRH conjecture, the
-external Lean archive and the two claim-note conclusions, plus five compiled
+external Lean archive and the two claim-note conclusions, plus six compiled
 Lean declarations.
 
 `tools/claim_graph.py` recomputes each node's effective status by joining its
@@ -141,9 +157,9 @@ is stated here rather than hidden behind the label.
 python tools\claim_graph.py --compile
 ```
 
-Current result: 5 formal (all `fidelity: reviewed`), 9 open, 0 errors. The two
+Current result: 6 formal (all `fidelity: reviewed`), 9 open, 0 errors. The two
 claim-note conclusions and every manuscript node are open; only the finite
-boundary lemmas are formal.
+boundary and lattice lemmas are formal.
 
 ## Reproduce the text audit
 

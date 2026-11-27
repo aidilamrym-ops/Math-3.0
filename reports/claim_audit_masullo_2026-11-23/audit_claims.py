@@ -188,6 +188,7 @@ def main() -> int:
         },
         "finite_lean_certificate": "lean/spec_v4/ClaimAuditBoundary.lean",
         "status_lattice_certificate": "lean/spec_v4/ClaimGraphStatus.lean",
+        "fidelity_lattice_certificate": "lean/spec_v4/ClaimGraphFidelity.lean",
         "dependency_graph": "reports/claim_audit_masullo_2026-11-23/graph.json",
     }
 

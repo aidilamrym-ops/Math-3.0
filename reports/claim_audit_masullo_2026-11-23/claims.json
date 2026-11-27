@@ -36,6 +36,7 @@
     ]
   },
   "dependency_graph": "reports/claim_audit_masullo_2026-11-23/graph.json",
+  "fidelity_lattice_certificate": "lean/spec_v4/ClaimGraphFidelity.lean",
   "finite_lean_certificate": "lean/spec_v4/ClaimAuditBoundary.lean",
   "grh_status": "OPEN",
   "method": "local text extraction; SHA-256 pinned; no network",

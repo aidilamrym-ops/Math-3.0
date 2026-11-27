@@ -153,6 +153,20 @@
         "file": "lean/spec_v4/ClaimGraphStatus.lean",
         "decl": "Math3.ClaimGraph.unresolved_dep_blocks_formal"
       }
+    },
+    {
+      "id": "LN-FIDELITY",
+      "kind": "lean-declaration",
+      "statement": "A claim list is effectively formal exactly when every element has status formal and fidelity reviewed.",
+      "source": "lean/spec_v4/ClaimGraphFidelity.lean",
+      "status": "formal",
+      "fidelity": "reviewed",
+      "reason": "Extends LN-FOLD with the fidelity rule; compiled with exit 0; axioms within [propext, Classical.choice, Quot.sound].",
+      "depends_on": ["LN-FOLD"],
+      "lean": {
+        "file": "lean/spec_v4/ClaimGraphFidelity.lean",
+        "decl": "Math3.ClaimGraph.foldClaim_formal_iff"
+      }
     }
   ]
 }

@@ -1,10 +1,11 @@
 {
   "all_checks_ok": true,
-  "audited_at": "2026-11-27T03:23:37.386818+00:00",
+  "audited_at": "2026-11-27T05:30:31.530191+00:00",
   "effective_status": {
     "EXTLEAN": "open",
     "LN-AUDIT": "formal",
     "LN-BLOCK": "formal",
+    "LN-FIDELITY": "formal",
     "LN-FOLD": "formal",
     "LN-POS": "formal",
     "LN-ZERO": "formal",
@@ -35,6 +36,13 @@
       "notes": []
     },
     "LN-BLOCK": {
+      "declared": "formal",
+      "effective": "formal",
+      "evidence_ok": true,
+      "fidelity": "reviewed",
+      "notes": []
+    },
+    "LN-FIDELITY": {
       "declared": "formal",
       "effective": "formal",
       "evidence_ok": true,
