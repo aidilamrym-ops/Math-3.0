@@ -1,0 +1,153 @@
+{
+  "graph": "masullo_rh_grh_claim_graph",
+  "date": "2026-11-27",
+  "description": "Dependency graph for the RH/GRH claims in remark.pdf and the Masullo manuscript. Statuses are checked against Lean compile evidence by tools/claim_graph.py; a formal node may not depend on an open node.",
+  "nodes": [
+    {
+      "id": "MS12",
+      "kind": "manuscript-theorem",
+      "statement": "Trace Formula (Theorem 12.5.1.1), called 'the main Theorem of this work'.",
+      "source": "the-music-of-the-primes.pdf p.519",
+      "status": "open",
+      "reason": "Text-only claim. The proof is spread over chapters 9-12 and is not formalized; no Lean artifact is cited.",
+      "depends_on": []
+    },
+    {
+      "id": "MS131",
+      "kind": "manuscript-theorem",
+      "statement": "Restatement of the Trace Formula with Nspec(c) = min(N(c), [F:Q]) (Theorem 13.3.1.1).",
+      "source": "the-music-of-the-primes.pdf p.522",
+      "status": "open",
+      "reason": "Restates MS12; inherits its unverified status.",
+      "depends_on": ["MS12"]
+    },
+    {
+      "id": "MSWEIL",
+      "kind": "manuscript-placeholder",
+      "statement": "Positivity Criterion of Weil, cited as 'Theorem ??'.",
+      "source": "the-music-of-the-primes.pdf pp.522, 533",
+      "status": "open",
+      "reason": "Referenced only as 'Theorem ??'; no statement or proof appears in the manuscript.",
+      "depends_on": []
+    },
+    {
+      "id": "MS132",
+      "kind": "manuscript-placeholder",
+      "statement": "Divisor of the Hecke L-function L(s, chi) (Theorem 13.3.1.2).",
+      "source": "the-music-of-the-primes.pdf p.522",
+      "status": "open",
+      "reason": "The page carries the title only, with footnotes 'Insert statement' and 'State and prove the Main Theorems'.",
+      "depends_on": ["MS131", "MSWEIL"]
+    },
+    {
+      "id": "MSCH13",
+      "kind": "manuscript-claim",
+      "statement": "Chapter 13 deduces the location of the zeros of Hecke L-functions.",
+      "source": "the-music-of-the-primes.pdf ch.13",
+      "status": "open",
+      "reason": "The deduction rests on MS132, whose statement and proof are absent.",
+      "depends_on": ["MS132"]
+    },
+    {
+      "id": "MSGRH",
+      "kind": "manuscript-conjecture",
+      "statement": "GRH and GSH (Conjecture 14.1.2.1).",
+      "source": "the-music-of-the-primes.pdf p.528",
+      "status": "open",
+      "reason": "The manuscript itself labels GRH a conjecture and reasons 'Assuming Conjecture 14.1.2.1'.",
+      "depends_on": []
+    },
+    {
+      "id": "EXTLEAN",
+      "kind": "external-artifact",
+      "statement": "Lean archive alpo.ge/lean.tar.gz.part01-14, offered as the formal proof object.",
+      "source": "remark.pdf p.1",
+      "status": "open",
+      "reason": "No part is present in the workspace, so no lake env lean, #print axioms, or anti-circularity check can run.",
+      "depends_on": []
+    },
+    {
+      "id": "RMRH",
+      "kind": "claim-note",
+      "statement": "The Riemann Hypothesis has been proved.",
+      "source": "remark.pdf p.1",
+      "status": "open",
+      "reason": "Depends on the absent external archive; a URL is not a certificate.",
+      "depends_on": ["EXTLEAN"]
+    },
+    {
+      "id": "RMGRH",
+      "kind": "claim-note",
+      "statement": "The Generalized Riemann Hypothesis is resolved by the same method.",
+      "source": "remark.pdf p.1",
+      "status": "open",
+      "reason": "Depends on the absent external archive and conflicts with MSGRH, which the manuscript still treats as a conjecture.",
+      "depends_on": ["EXTLEAN"]
+    },
+    {
+      "id": "LN-AUDIT",
+      "kind": "lean-declaration",
+      "statement": "A finite critical-line audit does not extend to a set containing one off-line point.",
+      "source": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "status": "formal",
+      "reason": "Compiled with exit 0; axioms within [propext, Classical.choice, Quot.sound].",
+      "depends_on": [],
+      "lean": {
+        "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+        "decl": "Math3.ClaimAudit.finite_audit_not_global"
+      }
+    },
+    {
+      "id": "LN-ZERO",
+      "kind": "lean-declaration",
+      "statement": "Exact rational membership in a closed interval.",
+      "source": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "status": "formal",
+      "reason": "Compiled with exit 0; axioms within [propext, Classical.choice, Quot.sound].",
+      "depends_on": [],
+      "lean": {
+        "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+        "decl": "Math3.ClaimAudit.zero_mem_Icc_iff"
+      }
+    },
+    {
+      "id": "LN-POS",
+      "kind": "lean-declaration",
+      "statement": "A strictly positive lower endpoint excludes zero.",
+      "source": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "status": "formal",
+      "reason": "Derived from LN-ZERO; compiled with exit 0.",
+      "depends_on": ["LN-ZERO"],
+      "lean": {
+        "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+        "decl": "Math3.ClaimAudit.strict_pos_lower_excludes_zero"
+      }
+    },
+    {
+      "id": "LN-FOLD",
+      "kind": "lean-declaration",
+      "statement": "A dependency list folds to formal exactly when every element is formal.",
+      "source": "lean/spec_v4/ClaimGraphStatus.lean",
+      "status": "formal",
+      "reason": "Compiled with exit 0; axioms within [propext, Classical.choice, Quot.sound].",
+      "depends_on": [],
+      "lean": {
+        "file": "lean/spec_v4/ClaimGraphStatus.lean",
+        "decl": "Math3.ClaimGraph.fold_formal_iff"
+      }
+    },
+    {
+      "id": "LN-BLOCK",
+      "kind": "lean-declaration",
+      "statement": "One unresolved dependency blocks a formal verdict.",
+      "source": "lean/spec_v4/ClaimGraphStatus.lean",
+      "status": "formal",
+      "reason": "Derived from LN-FOLD; compiled with exit 0.",
+      "depends_on": ["LN-FOLD"],
+      "lean": {
+        "file": "lean/spec_v4/ClaimGraphStatus.lean",
+        "decl": "Math3.ClaimGraph.unresolved_dep_blocks_formal"
+      }
+    }
+  ]
+}

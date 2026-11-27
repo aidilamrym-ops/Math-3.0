@@ -24,6 +24,18 @@
       "statement": "The manuscript proves the main theorems on the location of Hecke L-function zeros."
     }
   ],
+  "cross_check": {
+    "finding": "remark.pdf says the method resolves GRH, but the manuscript labels GRH as Conjecture 14.1.2.1 and reasons 'Assuming Conjecture 14.1.2.1'. The two documents disagree on GRH.",
+    "sources": [
+      "remark.pdf p.1",
+      "the-music-of-the-primes.pdf p.528"
+    ],
+    "verified_phrases": [
+      "Conjecture 14.1.2.1",
+      "Assuming Conjecture 14.1.2.1"
+    ]
+  },
+  "dependency_graph": "reports/claim_audit_masullo_2026-11-23/graph.json",
   "finite_lean_certificate": "lean/spec_v4/ClaimAuditBoundary.lean",
   "grh_status": "OPEN",
   "method": "local text extraction; SHA-256 pinned; no network",
@@ -42,5 +54,6 @@
       "sha256": "e039d3f6cf0a4b14f03c7edb85097752dd65c0a2fe543c76fe992be234f97bf5"
     }
   ],
+  "status_lattice_certificate": "lean/spec_v4/ClaimGraphStatus.lean",
   "verdict": "UNVERIFIED"
 }

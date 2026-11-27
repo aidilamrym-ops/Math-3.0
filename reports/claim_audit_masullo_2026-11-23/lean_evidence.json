@@ -1,0 +1,74 @@
+{
+  "declarations": {
+    "Math3.ClaimAudit.finite_audit_not_global": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exit_code": 0
+    },
+    "Math3.ClaimAudit.strict_neg_upper_excludes_zero": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exit_code": 0
+    },
+    "Math3.ClaimAudit.strict_pos_lower_excludes_zero": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exit_code": 0
+    },
+    "Math3.ClaimAudit.zero_mem_Icc_iff": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exit_code": 0
+    },
+    "Math3.ClaimGraph.conditional_dep_blocks_formal": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "exit_code": 0
+    },
+    "Math3.ClaimGraph.fold_formal_iff": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "exit_code": 0
+    },
+    "Math3.ClaimGraph.join_formal_iff": {
+      "axioms": [
+        "propext"
+      ],
+      "exit_code": 0
+    },
+    "Math3.ClaimGraph.unresolved_dep_blocks_formal": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "lean/spec_v4/ClaimAuditBoundary.lean": {
+      "exit_code": 0,
+      "output_tail": "'Math3.ClaimAudit.zero_mem_Icc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math3.ClaimAudit.strict_pos_lower_excludes_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math3.ClaimAudit.strict_neg_upper_excludes_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math3.ClaimAudit.finite_audit_not_global' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n"
+    },
+    "lean/spec_v4/ClaimGraphStatus.lean": {
+      "exit_code": 0,
+      "output_tail": "'Math3.ClaimGraph.join_formal_iff' depends on axioms: [propext]\n'Math3.ClaimGraph.fold_formal_iff' depends on axioms: [propext, Quot.sound]\n'Math3.ClaimGraph.unresolved_dep_blocks_formal' depends on axioms: [propext, Quot.sound]\n'Math3.ClaimGraph.conditional_dep_blocks_formal' depends on axioms: [propext, Quot.sound]\n\n"
+    }
+  },
+  "generated": "2026-11-27T01:04:32.922064+00:00"
+}

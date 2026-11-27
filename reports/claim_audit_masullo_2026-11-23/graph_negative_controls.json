@@ -1,0 +1,43 @@
+{
+  "all_controls_ok": true,
+  "control": "claim_graph_negative_controls",
+  "controls": [
+    {
+      "expect_accept": true,
+      "id": "baseline",
+      "observed_exit": 0,
+      "ok": true
+    },
+    {
+      "expect_accept": false,
+      "id": "status_inflation",
+      "observed_exit": 1,
+      "ok": true
+    },
+    {
+      "expect_accept": false,
+      "id": "missing_evidence",
+      "observed_exit": 1,
+      "ok": true
+    },
+    {
+      "expect_accept": false,
+      "id": "cycle",
+      "observed_exit": 1,
+      "ok": true
+    },
+    {
+      "expect_accept": false,
+      "id": "dangling_dependency",
+      "observed_exit": 1,
+      "ok": true
+    },
+    {
+      "expect_accept": false,
+      "id": "forbidden_axiom",
+      "observed_exit": 1,
+      "ok": true
+    }
+  ],
+  "date": "2026-11-27"
+}

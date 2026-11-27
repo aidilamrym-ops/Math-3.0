@@ -1,0 +1,108 @@
+{
+  "all_checks_ok": true,
+  "audited_at": "2026-11-27T01:45:20.227983+00:00",
+  "effective_status": {
+    "EXTLEAN": "open",
+    "LN-AUDIT": "formal",
+    "LN-BLOCK": "formal",
+    "LN-FOLD": "formal",
+    "LN-POS": "formal",
+    "LN-ZERO": "formal",
+    "MS12": "open",
+    "MS131": "open",
+    "MS132": "open",
+    "MSCH13": "open",
+    "MSGRH": "open",
+    "MSWEIL": "open",
+    "RMGRH": "open",
+    "RMRH": "open"
+  },
+  "errors": [],
+  "graph": "masullo_rh_grh_claim_graph",
+  "nodes": {
+    "EXTLEAN": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "LN-AUDIT": {
+      "declared": "formal",
+      "effective": "formal",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "LN-BLOCK": {
+      "declared": "formal",
+      "effective": "formal",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "LN-FOLD": {
+      "declared": "formal",
+      "effective": "formal",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "LN-POS": {
+      "declared": "formal",
+      "effective": "formal",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "LN-ZERO": {
+      "declared": "formal",
+      "effective": "formal",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "MS12": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "MS131": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "MS132": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "MSCH13": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "MSGRH": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "MSWEIL": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "RMGRH": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    },
+    "RMRH": {
+      "declared": "open",
+      "effective": "open",
+      "evidence_ok": true,
+      "notes": []
+    }
+  }
+}

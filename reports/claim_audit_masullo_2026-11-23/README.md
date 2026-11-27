@@ -53,6 +53,24 @@ does not contain the statement or proof it is cited for.
 
 Machine-readable receipts: `claims.json`, `placeholder_scan.json`.
 
+### C4 — the manuscript itself treats GRH as a conjecture
+
+`remark.pdf` says the method “easily extends much further, resolving the
+so-called Generalized Riemann Hypothesis”. The manuscript does not agree.
+Page 528 reads:
+
+> `Conjecture 14.1.2.1 (GRH and GSH).` … (1) (GRH - Grand Riemann Hypothesis)
+> All the zeros of the L-function L(s, π) are located on 1/2 + iR.
+
+and later, on the same page:
+
+> `Assuming Conjecture 14.1.2.1 and Conjecture 14.1.2.2, we will be proving that
+> indeed the bound …`
+
+So the manuscript uses GRH as an assumption, not as a theorem it has proved.
+The audit verifies both phrases are present before recording the contradiction
+(`claims.json → cross_check`).
+
 ## What is formally checked
 
 `lean/spec_v4/ClaimAuditBoundary.lean` — scope marker
@@ -83,6 +101,40 @@ finite_audit_not_global:           [propext, Classical.choice, Quot.sound]
 
 No `sorry`, `admit`, `axiom`, `native_decide`, or other trust token.
 
+`lean/spec_v4/ClaimGraphStatus.lean` — also `FORMAL_FINITE_THEOREM`. It
+formalizes the rule the dependency audit applies:
+
+1. `join_formal_iff` — the join of two statuses is `formal` iff both are.
+2. `fold_formal_iff` — a dependency list folds to `formal` iff every element is.
+3. `unresolved_dep_blocks_formal` — one unresolved dependency blocks a `formal`
+   verdict.
+4. `conditional_dep_blocks_formal` — likewise for a conditional dependency.
+
+Observed axiom footprint: `[propext, Classical.choice, Quot.sound]` (the first
+lemma uses `propext` only).
+
+## Dependency graph
+
+`graph.json` records 14 nodes: the manuscript chain
+(`MS12 → MS131`, `MS12 + MSWEIL → MS132 → MSCH13`), the GRH conjecture, the
+external Lean archive and the two claim-note conclusions, plus five compiled
+Lean declarations.
+
+`tools/claim_graph.py` recomputes each node's effective status by joining its
+declared status with its dependencies. A node declared `formal` must have:
+
+- a declaration that exists in the cited Lean file;
+- compile evidence with exit 0;
+- an axiom footprint within `[propext, Classical.choice, Quot.sound]`;
+- an effective status of `formal` (no open dependency anywhere upstream).
+
+```powershell
+python tools\claim_graph.py --compile
+```
+
+Current result: 5 formal, 9 open, 0 errors. The two claim-note conclusions and
+every manuscript node are open; only the finite boundary lemmas are formal.
+
 ## Reproduce the text audit
 
 ```powershell
@@ -112,6 +164,25 @@ Observed receipt (`negative_controls.json`):
 Both controls fail closed. If the pristine `remark.pdf` is unavailable the
 control script itself exits 2 instead of reporting success.
 
+`claim_graph_negative_control.py` runs the dependency validator against six
+inputs: the untouched graph (must be accepted) and five corruptions (each must
+be refused).
+
+```powershell
+python reports\claim_audit_masullo_2026-11-23\claim_graph_negative_control.py
+```
+
+Observed receipt (`graph_negative_controls.json`):
+
+| Control | Expected | Observed | OK |
+|---|---|---:|---|
+| `baseline` | accept | 0 | yes |
+| `status_inflation` (open node relabelled formal) | refuse | 1 | yes |
+| `missing_evidence` (compiled lemma removed) | refuse | 1 | yes |
+| `cycle` (two nodes depend on each other) | refuse | 1 | yes |
+| `dangling_dependency` (edge to a missing node) | refuse | 1 | yes |
+| `forbidden_axiom` (`sorryAx` injected) | refuse | 1 | yes |
+
 ## Scope boundary
 
 Math 3.0 verifies finite-lattice objects. It cannot turn a finite window check
@@ -124,4 +195,6 @@ records this boundary in
 
 Any future upgrade of C1/C2 requires the 14-part Lean archive to be placed
 locally and checked with `lake env lean`, `#print axioms`, and the
-anti-circularity gate. Until then the classification stays `OPEN`.
+anti-circularity gate. Until then the classification stays `OPEN`. The graph
+validator enforces the same rule mechanically: relabelling `RMRH` as `formal`
+while `EXTLEAN` is open is rejected (control `status_inflation`).

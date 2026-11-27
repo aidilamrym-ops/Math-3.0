@@ -121,6 +121,14 @@ def main() -> int:
         print("FATAL: expected unfinished main-theorem markers are absent.")
         return 2
 
+    manuscript_text = " ".join(" ".join(manuscript_pages).split())
+    if "Conjecture 14.1.2.1" not in manuscript_text:
+        print("FATAL: GRH conjecture label not found in manuscript.")
+        return 2
+    if "Assuming Conjecture 14.1.2.1" not in manuscript_text:
+        print("FATAL: GRH assumption sentence not found in manuscript.")
+        return 2
+
     claims = {
         "audit_id": "masullo_rh_grh_claim_audit",
         "audit_date": "2026-11-23",
@@ -166,7 +174,21 @@ def main() -> int:
         "verdict": "UNVERIFIED",
         "rh_status": "OPEN",
         "grh_status": "OPEN",
+        "cross_check": {
+            "finding": (
+                "remark.pdf says the method resolves GRH, but the manuscript "
+                "labels GRH as Conjecture 14.1.2.1 and reasons 'Assuming "
+                "Conjecture 14.1.2.1'. The two documents disagree on GRH."
+            ),
+            "sources": ["remark.pdf p.1", "the-music-of-the-primes.pdf p.528"],
+            "verified_phrases": [
+                "Conjecture 14.1.2.1",
+                "Assuming Conjecture 14.1.2.1",
+            ],
+        },
         "finite_lean_certificate": "lean/spec_v4/ClaimAuditBoundary.lean",
+        "status_lattice_certificate": "lean/spec_v4/ClaimGraphStatus.lean",
+        "dependency_graph": "reports/claim_audit_masullo_2026-11-23/graph.json",
     }
 
     placeholder_scan = {
