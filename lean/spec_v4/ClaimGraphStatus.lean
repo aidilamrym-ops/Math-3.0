@@ -13,6 +13,9 @@ It does **not** prove the Riemann Hypothesis, the Grand Riemann Hypothesis, or
 any analytic statement about L-functions.  It is a three-element lattice and a
 fold over a finite list.
 
+Scope: the finite status lattice and the list fold only; no claim about zeros,
+L-functions, or any analytic object.
+
 Main results:
 
 1. `join_formal_iff` — the join of two statuses is `formal` iff both are.

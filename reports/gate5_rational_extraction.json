@@ -1,17 +1,17 @@
 {
   "gate": "GATE_5_EXACT_RATIONAL_EXTRACTION",
-  "timestamp": "2026-11-27T01:25:42.539390+00:00",
+  "timestamp": "2026-11-27T02:07:38.423410+00:00",
   "verdict": "PASSED",
   "sources": {
     "lte_spectral_validation": {
       "path": "reports\\lte_spectral_validation.json",
-      "sha256": "d9387b174abe8ea87fc31128a08bcc8d297063951ecbb87d5016f5354919a6c6",
+      "sha256": "2f8aada7f1f58bfe76d2f98434e49da0cefb00f840543a038c742efcb139a59a",
       "precision_bits": 24000,
       "pivots": 3
     },
     "topological_uniqueness": {
       "path": "reports\\topological_uniqueness.json",
-      "sha256": "784a223a6163d2f5a6077e8e1dc7dccba0837aa08820b3110927206528eadc6d",
+      "sha256": "712f9467fce81c5263befd8fe88df9c81fa139b3062024c3af7cee15989cb8ee",
       "precision_bits": 24000,
       "pivots": 3
     }
@@ -23,7 +23,7 @@
   },
   "certificate": {
     "path": "lean\\spec_v4\\Gate5RationalExtractionValidation.lean",
-    "sha256": "0664d4253b1e4a1d2c14e4409f0e9719dd88e56096f571de07a67a43843d51df",
+    "sha256": "1bf8fed6419b94fe21b3d40104f610afc8ae21a5ed3bf84f220099b6540acfee",
     "bytes": 402072,
     "lines": 326,
     "definitions": 18,
@@ -97,8 +97,8 @@
     "timed_out": false,
     "stdout": "",
     "stderr": "",
-    "elapsed_s": 21.14
+    "elapsed_s": 18.517
   },
-  "elapsed_s": 21.341,
+  "elapsed_s": 18.792,
   "scope_note": "This gate certifies exact transport of the Gate 4 interval endpoints and their signs. It does not certify the upstream floating-point matrix entries from which those balls were computed; that trust boundary remains the python-flint arb construction."
 }
