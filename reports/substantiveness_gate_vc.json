@@ -1,0 +1,64 @@
+{
+  "generated": "2026-11-29T17:23:54Z",
+  "surfaces": [
+    "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\toe_audit\\Vacuum_Catastrophe_Bounds.lean"
+  ],
+  "lean_files": 1,
+  "declarations": 9,
+  "predicates": 0,
+  "z3_available": true,
+  "waivers_applied": [],
+  "counts": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "verdict": "PASS",
+  "findings": [],
+  "mutations": [
+    {
+      "file": "lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean",
+      "declaration": "planck_length_pos",
+      "verdict": "KILLED",
+      "hypothesis": "hℏ"
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean",
+      "declaration": "planck_freq_eq_sqrt",
+      "verdict": "KILLED",
+      "hypothesis": "hℏ"
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean",
+      "declaration": "planck_vacuum_density_dimensions",
+      "verdict": "KILLED",
+      "hypothesis": "hℏ"
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean",
+      "declaration": "planck_vacuum_density_pos",
+      "verdict": "KILLED",
+      "hypothesis": "hℏ"
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean",
+      "declaration": "universe_pixel_scale_positive",
+      "verdict": "KILLED",
+      "hypothesis": "hℓP"
+    }
+  ],
+  "mutation_summary": {
+    "total": 5,
+    "killed": 5,
+    "survived": 0,
+    "survival_rate": 0.0
+  },
+  "scope": [
+    {
+      "file": "lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    }
+  ]
+}

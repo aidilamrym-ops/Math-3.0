@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-27T06:44:20.468640+00:00",
+  "generated": "2026-11-29T17:08:24.467641+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "b71e00cdf70997af459477af4fab9a07bbfbd19dc5bb8e0feeac646604af5758",
+  "readme_semantic_sha256": "d7c5238260c62ae114fc9db100623c6fd1023b84548e4b7ca0ffcc5867d4807e",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",

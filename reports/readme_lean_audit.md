@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-11-27T07:03:27.549030+00:00
+- Generated: 2026-11-29T17:14:02.801392+00:00
 - Workers: 1
-- Cited unique files: 46
+- Cited unique files: 53
 - Unresolved citations: 0
-- Counts: {'PASS': 46}
+- Counts: {'PASS': 53}
 
 | Status | File | Notes |
 |---|---|---|
@@ -54,3 +54,10 @@
 | PASS | `lean\spec_v4\smt_bridge\contraction_bound.lean` |  |
 | PASS | `lean\spec_v4\smt_bridge\ledger_cross_multiplication.lean` |  |
 | PASS | `lean\spec_v4\smt_bridge\sign_flip_absence.lean` |  |
+| PASS | `lean\spec_v4\toe_audit\Chebyshev_Psi_Core.lean` |  |
+| PASS | `lean\spec_v4\toe_audit\Planck_Landauer_Bounds.lean` |  |
+| PASS | `lean\spec_v4\toe_audit\TOE_Spectral.lean` |  |
+| PASS | `lean\spec_v4\toe_audit\TOE_Spectral_Triple.lean` |  |
+| PASS | `lean\spec_v4\toe_audit\TOE_Verified.lean` |  |
+| PASS | `lean\spec_v4\toe_audit\Vacuum_Catastrophe_Bounds.lean` |  |
+| PASS | `lean\spec_v4\toe_audit\Von_Koch_Bridge.lean` |  |

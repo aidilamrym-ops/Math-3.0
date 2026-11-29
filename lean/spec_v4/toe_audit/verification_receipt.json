@@ -1,0 +1,80 @@
+{
+  "artifact": "TOE_Verified.lean",
+  "artifact_sha256": "71e5923150d8dbd551a4515c49de9477506e7283cf95a0810948bea34e75e587",
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bad_axioms": {},
+  "checked_at": "2026-11-29T17:26:29.977099+00:00",
+  "command": "lake env lean D:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Verified.lean",
+  "declarations": {
+    "TOE.barrier_fails_off_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.barrier_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.barrier_schema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.collatz_drift_not_corpus_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.collatz_drift_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.dirac_toy_gap_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.harmonicEnergy_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.harmonicEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.harmonicEnergy_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.landauer_entropy_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.landauer_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.log_one_add_lt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE.unsat_boundary_not_sufficient": []
+  },
+  "exit_code": 0,
+  "forbidden_tokens": [],
+  "lean_dir": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean",
+  "output_tail": "'TOE.harmonicEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.harmonicEnergy_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.harmonicEnergy_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.log_one_add_lt_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.barrier_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.barrier_fails_off_line' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.barrier_schema' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.unsat_boundary_not_sufficient' does not depend on any axioms\n'TOE.dirac_toy_gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.collatz_drift_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.collatz_drift_not_corpus_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.landauer_entropy_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE.landauer_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "result": "PASS"
+}

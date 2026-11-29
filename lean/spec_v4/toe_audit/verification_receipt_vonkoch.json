@@ -1,0 +1,59 @@
+{
+  "artifact": "Von_Koch_Bridge.lean",
+  "artifact_sha256": "18c65f4b181f05242383bfc68001c10c7fcc3ca9df7f1c3380784cf0fbbcfd57",
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bad_axioms": {},
+  "checked_at": "2026-11-29T17:28:10.443579+00:00",
+  "command": "lake env lean D:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\Von_Koch_Bridge.lean",
+  "declarations": {
+    "VonKoch.L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VonKoch.VonKochBoundHolds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VonKoch.chebyshevError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VonKoch.chebyshevError_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VonKoch.log_sq_div_sqrt_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VonKoch.psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VonKoch.vonKoch_finite_sample_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VonKoch.vonKoch_implies_sublinear_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exit_code": 0,
+  "forbidden_tokens": [],
+  "lean_dir": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean",
+  "output_tail": "'VonKoch.L' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.psi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.chebyshevError' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.VonKochBoundHolds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.chebyshevError_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.log_sq_div_sqrt_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.vonKoch_implies_sublinear_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.vonKoch_finite_sample_check' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "result": "PASS"
+}

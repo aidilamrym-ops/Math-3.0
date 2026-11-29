@@ -1,0 +1,29 @@
+{
+  "artifact": "TOE_Spectral_Triple.lean",
+  "artifact_sha256": "6f71ae4293e09bdc0618cdd676a8443bdbda89c2e095e43a91d3ed5a410595a4",
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bad_axioms": {},
+  "checked_at": "2026-11-29T17:27:20.786591+00:00",
+  "command": "lake env lean D:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean",
+  "declarations": {
+    "TOE_Spectral_Triple.global_sum_gap_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TOE_Spectral_Triple.global_sum_skew_adjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exit_code": 0,
+  "forbidden_tokens": [],
+  "lean_dir": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean",
+  "output_tail": "ectral_Triple.lean:103:10: warning: Unused tactic linter: `ring_nf` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nD:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean:109:10: warning: Unused tactic linter: `ring_nf` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nD:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean:112:10: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nD:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean:122:8: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nD:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean:127:2: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nD:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean:124:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nD:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean:122:8: warning: Unused tactic linter: `ring_nf` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nD:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\TOE_Spectral_Triple.lean:127:2: warning: Unused tactic linter: `(try linarith [Real.pi_pos])` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'TOE_Spectral_Triple.global_sum_skew_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TOE_Spectral_Triple.global_sum_gap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "result": "PASS"
+}

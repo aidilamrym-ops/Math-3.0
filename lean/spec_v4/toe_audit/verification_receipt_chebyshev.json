@@ -1,0 +1,89 @@
+{
+  "artifact": "Chebyshev_Psi_Core.lean",
+  "artifact_sha256": "bae0e391b6758482e1b9fe4c648b941fa57bb10baf8bbfb9e869543435eea5dc",
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bad_axioms": {},
+  "checked_at": "2026-11-29T17:27:45.112313+00:00",
+  "command": "lake env lean D:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\Chebyshev_Psi_Core.lean",
+  "declarations": {
+    "ChebyshevPsi.Icc_subset_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.Icc_succ_eq_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_lcm_ge_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_lcm_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_lcm_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_lcm_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_lcm_ten": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_psi_exact_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_psi_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_psi_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_psi_step_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_psi_step_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.chebyshev_psi_step_ten": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChebyshevPsi.lcm_dvd_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exit_code": 0,
+  "forbidden_tokens": [],
+  "lean_dir": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean",
+  "output_tail": "'ChebyshevPsi.chebyshev_lcm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_lcm_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_psi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.Icc_subset_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.lcm_dvd_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_psi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.Icc_succ_eq_insert' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_lcm_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_psi_step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_psi_step_six' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_psi_step_ten' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_lcm_six' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_lcm_ten' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ChebyshevPsi.chebyshev_psi_exact_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "result": "PASS"
+}

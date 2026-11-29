@@ -1,0 +1,64 @@
+{
+  "artifact": "Vacuum_Catastrophe_Bounds.lean",
+  "artifact_sha256": "c217721fb45b00a1f11ac41ac45b98948bcb903b8af4756ba6c7fbe520d6f748",
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bad_axioms": {},
+  "checked_at": "2026-11-29T17:29:00.308005+00:00",
+  "command": "lake env lean D:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\Vacuum_Catastrophe_Bounds.lean",
+  "declarations": {
+    "VacuumCatastrophe.planckFreq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.planckLength": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.planckVacuumDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.planck_freq_eq_sqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.planck_length_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.planck_vacuum_density_dimensions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.planck_vacuum_density_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.universePixelRatio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VacuumCatastrophe.universe_pixel_scale_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exit_code": 0,
+  "forbidden_tokens": [],
+  "lean_dir": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean",
+  "output_tail": "'VacuumCatastrophe.planckLength' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.planckFreq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.planckVacuumDensity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.universePixelRatio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.planck_length_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.planck_freq_eq_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.planck_vacuum_density_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.planck_vacuum_density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VacuumCatastrophe.universe_pixel_scale_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "result": "PASS"
+}
