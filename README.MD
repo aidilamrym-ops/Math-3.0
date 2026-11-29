@@ -658,7 +658,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-b37e7fa0ef8e233c54730e869b9d74ab3adc445a5b4a34980d118b50e8cb0637
+50239b0e7a2a1a3932019096e9274daf2c64028fe1a7519e9b105c6c334c530f
 ```
 
 **Manifest Rows:** 1,797 files pinned  
@@ -835,7 +835,7 @@ python -m z3 smt/phase4/k_theory_classification.smt2
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,797 rows, SHA-256 locked: `b37e7fa0ef8e233c54730e869b9d74ab3adc445a5b4a34980d118b50e8cb0637`  
+> **Manifest:** 1,797 rows, SHA-256 locked: `50239b0e7a2a1a3932019096e9274daf2c64028fe1a7519e9b105c6c334c530f`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---
