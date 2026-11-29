@@ -16,8 +16,13 @@ audit.  Cycles and dangling edges fail closed.
 
 Compilation and a clean axiom footprint do not establish that a declaration's
 definitions carry the mathematics their names suggest.  The ``fidelity`` field
-records that a human compared the node's ``statement`` with the declaration's
-type.  The validator can check that the record exists, not that it is correct.
+records that a reviewer compared the node's ``statement`` with the declaration's
+type.  A receipt in ``fidelity_receipts.json`` binds that review to concrete
+bytes: the canonical digest of the Lean source (CRLF collapsed to LF), the
+declaration name, and the SHA-256 of the statement string.  The validator
+recomputes all three and refuses a ``formal`` label when any differs.  It can
+check that the review is recorded and that the reviewed bytes are unchanged; it
+cannot check that the comparison was correct.
 
 Exit codes:
   0  all structural, evidence and status checks passed
@@ -32,6 +37,7 @@ checks that a ``formal`` label is backed by compiled evidence and that no
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -45,11 +51,31 @@ LEAN_DIR = ROOT / "lean"
 AUDIT_DIR = ROOT / "reports" / "claim_audit_masullo_2026-11-23"
 DEFAULT_GRAPH = AUDIT_DIR / "graph.json"
 DEFAULT_EVIDENCE = AUDIT_DIR / "lean_evidence.json"
+DEFAULT_RECEIPTS = AUDIT_DIR / "fidelity_receipts.json"
 DEFAULT_OUT = AUDIT_DIR / "graph_audit.json"
 
 STATUSES = {"formal", "conditional", "open"}
 FIDELITIES = {"reviewed", "unreviewed"}
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+# Each item names a comparison the reviewer asserts.  The validator checks that
+# all three are recorded, not that the assertions are true.
+CHECKLIST = (
+    "statement_matches_type",
+    "hypotheses_match",
+    "definitions_nonvacuous",
+)
+
+
+def canonical_sha256(path: Path) -> str:
+    """SHA-256 with CRLF collapsed to LF (the repository sealing convention)."""
+    data = path.read_bytes()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def statement_sha256(statement: str) -> str:
+    """SHA-256 of the statement string as decoded from graph.json."""
+    return hashlib.sha256(statement.encode("utf-8")).hexdigest()
 
 DECL_RE = re.compile(
     r"(?m)^\s*(?:theorem|lemma|def)\s+(?P<name>[A-Za-z_][A-Za-z0-9_'.]*)"
@@ -135,8 +161,16 @@ def compile_files(files: list[str]) -> dict | None:
     }
 
 
-def validate(graph: dict, evidence: dict) -> tuple[list[str], dict[str, dict], dict[str, str]]:
+def validate(
+    graph: dict, evidence: dict, receipts: dict
+) -> tuple[list[str], dict[str, dict], dict[str, str]]:
     errors: list[str] = []
+    if receipts.get("hash_algorithm") != "sha256":
+        errors.append("receipts.hash_algorithm must be sha256")
+    receipts_map = receipts.get("receipts")
+    if not isinstance(receipts_map, dict):
+        errors.append("receipts.receipts must be an object")
+        receipts_map = {}
     raw_nodes = graph.get("nodes")
     if not isinstance(raw_nodes, list) or not raw_nodes:
         return ["graph.nodes must be a non-empty list"], {}, {}
@@ -220,6 +254,8 @@ def validate(graph: dict, evidence: dict) -> tuple[list[str], dict[str, dict], d
                 )
                 evidence_ok = False
             lean = node.get("lean")
+            rel = None
+            decl = None
             if not isinstance(lean, dict):
                 notes.append("formal node has no lean evidence block")
                 evidence_ok = False
@@ -266,6 +302,55 @@ def validate(graph: dict, evidence: dict) -> tuple[list[str], dict[str, dict], d
                                 notes.append(f"forbidden axioms for {decl}: {forbidden}")
                                 evidence_ok = False
 
+            statement = node.get("statement")
+            if not isinstance(statement, str) or not statement.strip():
+                notes.append("formal node has no statement to bind a receipt to")
+                evidence_ok = False
+
+            receipt = receipts_map.get(node_id)
+            if not isinstance(receipt, dict):
+                notes.append(
+                    f"no fidelity receipt for {node_id} "
+                    "(formal needs a recorded, digest-bound review)"
+                )
+                evidence_ok = False
+            elif isinstance(rel, str) and isinstance(decl, str):
+                if receipt.get("file") != rel:
+                    notes.append(
+                        f"receipt file mismatch: {receipt.get('file')!r} != {rel!r}"
+                    )
+                    evidence_ok = False
+                if receipt.get("decl") != decl:
+                    notes.append(
+                        f"receipt decl mismatch: {receipt.get('decl')!r} != {decl!r}"
+                    )
+                    evidence_ok = False
+                source = (ROOT / rel).resolve()
+                if source.is_file() and source.is_relative_to(ROOT.resolve()):
+                    if receipt.get("file_sha256") != canonical_sha256(source):
+                        notes.append(
+                            f"receipt file digest mismatch for {rel} "
+                            "(the reviewed bytes changed)"
+                        )
+                        evidence_ok = False
+                if isinstance(statement, str):
+                    if receipt.get("statement_sha256") != statement_sha256(statement):
+                        notes.append(
+                            "receipt statement digest mismatch "
+                            "(the reviewed statement changed)"
+                        )
+                        evidence_ok = False
+                reviewed_at = receipt.get("reviewed_at")
+                if not isinstance(reviewed_at, str) or not reviewed_at.strip():
+                    notes.append("receipt has no reviewed_at date")
+                    evidence_ok = False
+                checklist = receipt.get("checklist")
+                if not isinstance(checklist, list) or sorted(checklist) != sorted(CHECKLIST):
+                    notes.append(
+                        f"receipt checklist must be exactly {list(CHECKLIST)}"
+                    )
+                    evidence_ok = False
+
         details[node_id] = {
             "declared": node["status"],
             "effective": computed_status,
@@ -282,6 +367,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--graph", type=Path, default=DEFAULT_GRAPH)
     parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
+    parser.add_argument("--receipts", type=Path, default=DEFAULT_RECEIPTS)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument(
         "--compile",
@@ -315,13 +401,27 @@ def main() -> int:
         if evidence is None:
             return 2
 
-    errors, details, statuses = validate(graph, evidence)
+    receipts = load_json(args.receipts)
+    if receipts is None:
+        return 2
 
+    errors, details, statuses = validate(graph, evidence, receipts)
+
+    receipts_path = args.receipts.resolve()
+    receipts_label = (
+        str(receipts_path.relative_to(ROOT.resolve()))
+        if receipts_path.is_relative_to(ROOT.resolve())
+        else str(receipts_path)
+    )
     report = {
         "graph": graph.get("graph"),
         "audited_at": datetime.now(timezone.utc).isoformat(),
         "nodes": details,
         "effective_status": statuses,
+        "receipts": {
+            "file": receipts_label,
+            "count": len(receipts.get("receipts", {})),
+        },
         "errors": errors,
         "all_checks_ok": not errors,
     }

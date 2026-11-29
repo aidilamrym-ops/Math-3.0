@@ -1,0 +1,81 @@
+{
+  "control": "fidelity_receipts",
+  "file_canonicalization": "sha256 over file bytes with CRLF collapsed to LF",
+  "hash_algorithm": "sha256",
+  "receipts": {
+    "LN-AUDIT": {
+      "checklist": [
+        "statement_matches_type",
+        "hypotheses_match",
+        "definitions_nonvacuous"
+      ],
+      "decl": "Math3.ClaimAudit.finite_audit_not_global",
+      "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "file_sha256": "81239f3095fb8262d3222d8a94fa723b124978744fdf755bc45fb016b5034605",
+      "reviewed_at": "2026-11-27",
+      "statement_sha256": "a8804bd6960b033c288cb740cb37c6813b1945d5fb2a4e174766f1441f4d5416"
+    },
+    "LN-BLOCK": {
+      "checklist": [
+        "statement_matches_type",
+        "hypotheses_match",
+        "definitions_nonvacuous"
+      ],
+      "decl": "Math3.ClaimGraph.unresolved_dep_blocks_formal",
+      "file": "lean/spec_v4/ClaimGraphStatus.lean",
+      "file_sha256": "f1068869459af6d8202a167e272a8a28cc757063547ddcca9267ad500594b7b4",
+      "reviewed_at": "2026-11-27",
+      "statement_sha256": "dc9ff575098ad095812ed6a754deddf7ca1c81e550c07cd8b6b81d083a9532e9"
+    },
+    "LN-FIDELITY": {
+      "checklist": [
+        "statement_matches_type",
+        "hypotheses_match",
+        "definitions_nonvacuous"
+      ],
+      "decl": "Math3.ClaimGraph.foldClaim_formal_iff",
+      "file": "lean/spec_v4/ClaimGraphFidelity.lean",
+      "file_sha256": "f8ea0ae8db0cfab927f243dd71978f384ff81254ef43d66094465cf225d8d5d5",
+      "reviewed_at": "2026-11-27",
+      "statement_sha256": "8c9d40001bd9b6ac96f11419349a95f8fc3526711b1c495f1ad2d992a79ed993"
+    },
+    "LN-FOLD": {
+      "checklist": [
+        "statement_matches_type",
+        "hypotheses_match",
+        "definitions_nonvacuous"
+      ],
+      "decl": "Math3.ClaimGraph.fold_formal_iff",
+      "file": "lean/spec_v4/ClaimGraphStatus.lean",
+      "file_sha256": "f1068869459af6d8202a167e272a8a28cc757063547ddcca9267ad500594b7b4",
+      "reviewed_at": "2026-11-27",
+      "statement_sha256": "b3aa73a5f3019f9d8a9d2102360668a32263b77e01143bed84e37c3a9ccdfa15"
+    },
+    "LN-POS": {
+      "checklist": [
+        "statement_matches_type",
+        "hypotheses_match",
+        "definitions_nonvacuous"
+      ],
+      "decl": "Math3.ClaimAudit.strict_pos_lower_excludes_zero",
+      "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "file_sha256": "81239f3095fb8262d3222d8a94fa723b124978744fdf755bc45fb016b5034605",
+      "reviewed_at": "2026-11-27",
+      "statement_sha256": "41996ba6cf59c72110544d9cea1dce49f5879015ab32e196746b2158c3da00a3"
+    },
+    "LN-ZERO": {
+      "checklist": [
+        "statement_matches_type",
+        "hypotheses_match",
+        "definitions_nonvacuous"
+      ],
+      "decl": "Math3.ClaimAudit.zero_mem_Icc_iff",
+      "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "file_sha256": "81239f3095fb8262d3222d8a94fa723b124978744fdf755bc45fb016b5034605",
+      "reviewed_at": "2026-11-27",
+      "statement_sha256": "a62e01165c46c9d109c68dad0e53d283e278b5a3ca55d7a63b50b90f2b832142"
+    }
+  },
+  "statement_canonicalization": "sha256 over the UTF-8 bytes of the graph.json statement",
+  "version": 1
+}

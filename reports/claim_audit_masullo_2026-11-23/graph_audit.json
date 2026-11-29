@@ -1,6 +1,6 @@
 {
   "all_checks_ok": true,
-  "audited_at": "2026-11-27T05:30:31.530191+00:00",
+  "audited_at": "2026-11-27T06:31:08.427729+00:00",
   "effective_status": {
     "EXTLEAN": "open",
     "LN-AUDIT": "formal",
@@ -126,5 +126,9 @@
       "fidelity": null,
       "notes": []
     }
+  },
+  "receipts": {
+    "count": 6,
+    "file": "reports\\claim_audit_masullo_2026-11-23\\fidelity_receipts.json"
   }
 }

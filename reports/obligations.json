@@ -1,0 +1,38 @@
+[
+  {
+    "id": "OBLIG-001",
+    "pattern": "Theorem ??",
+    "page": 522,
+    "context": "Chapter 13, section discussing explicit formulas",
+    "type": "Missing formal statement",
+    "status": "unresolved",
+    "reference": "placeholder_scan.json"
+  },
+  {
+    "id": "OBLIG-002",
+    "pattern": "State and prove the Main Theorems",
+    "page": 522,
+    "context": "Chapter 13, section discussing explicit formulas",
+    "type": "Missing main theorem statement and proof",
+    "status": "unresolved",
+    "reference": "placeholder_scan.json"
+  },
+  {
+    "id": "OBLIG-003",
+    "pattern": "Insert statement",
+    "page": 522,
+    "context": "Chapter 13, section discussing explicit formulas",
+    "type": "Missing insertion of a statement",
+    "status": "unresolved",
+    "reference": "placeholder_scan.json"
+  },
+  {
+    "id": "OBLIG-004",
+    "pattern": "main-theorem statement and proof are absent",
+    "page": 522,
+    "context": "Chapter 13, section discussing explicit formulas",
+    "type": "Missing main theorem statement and proof",
+    "status": "unresolved",
+    "reference": "placeholder_scan.json"
+  }
+]

@@ -131,7 +131,7 @@ Observed axiom footprint: `[propext]` for the pointwise lemmas and
 
 ## Dependency graph
 
-`graph.json` records 14 nodes: the manuscript chain
+`graph.json` records 15 nodes: the manuscript chain
 (`MS12 → MS131`, `MS12 + MSWEIL → MS132 → MSCH13`), the GRH conjecture, the
 external Lean archive and the two claim-note conclusions, plus six compiled
 Lean declarations.
@@ -143,8 +143,9 @@ declared status with its dependencies. A node declared `formal` must have:
 - compile evidence with exit 0;
 - an axiom footprint within `[propext, Classical.choice, Quot.sound]`;
 - an effective status of `formal` (no open dependency anywhere upstream);
-- `fidelity: reviewed` — a recorded human comparison of the node's `statement`
-  with the declaration's type.
+- `fidelity: reviewed` — a recorded comparison of the node's `statement` with the
+  declaration's type, made by the auditor and bound to the reviewed bytes by a
+  receipt (next section).
 
 The last item exists because compilation and the axiom check do not establish
 that a declaration's definitions carry the mathematics their names suggest. A
@@ -152,6 +153,35 @@ predicate can be defined as `fun _ _ _ => True` and still typecheck. The
 validator cannot verify the comparison itself; it only refuses `formal` when the
 comparison is absent or marked `unreviewed`. That limitation is deliberate and
 is stated here rather than hidden behind the label.
+
+### Fidelity receipts
+
+`fidelity_receipts.json` binds each `fidelity: reviewed` label to concrete
+bytes:
+
+| Field | Meaning |
+|---|---|
+| `file`, `decl` | the reviewed Lean source and declaration |
+| `file_sha256` | SHA-256 of the source with CRLF collapsed to LF |
+| `statement_sha256` | SHA-256 of the node's statement string |
+| `reviewed_at` | date the comparison was recorded |
+| `checklist` | the three comparisons the reviewer asserts |
+
+`tools/claim_graph.py` recomputes both digests and refuses `formal` when the
+file, declaration, digest, date, or checklist is missing or differs. That proves
+the reviewed bytes are unchanged; it does not prove the review was correct, and
+the checklist is an assertion whose presence is checked, not its truth.
+
+Receipts are written only with an explicit flag:
+
+```powershell
+python tools\fidelity_receipts.py --re-review
+```
+
+Without `--re-review` the generator refuses to bless added or changed bytes, so
+an edit cannot silently refresh its own attestation. The script is idempotent
+when nothing changed, and `fidelity_receipts.json` is itself sealed in
+`manifest.json`, so a rewrite is visible in the ledger and in Git history.
 
 ```powershell
 python tools\claim_graph.py --compile
@@ -190,9 +220,9 @@ Observed receipt (`negative_controls.json`):
 Both controls fail closed. If the pristine `remark.pdf` is unavailable the
 control script itself exits 2 instead of reporting success.
 
-`claim_graph_negative_control.py` runs the dependency validator against seven
-inputs: the untouched graph (must be accepted) and six corruptions (each must
-be refused).
+`claim_graph_negative_control.py` runs the dependency validator against eleven
+inputs: the untouched graph (must be accepted) and ten corruptions (each must be
+refused with the expected reason, not merely a non-zero exit).
 
 ```powershell
 python reports\claim_audit_masullo_2026-11-23\claim_graph_negative_control.py
@@ -200,15 +230,22 @@ python reports\claim_audit_masullo_2026-11-23\claim_graph_negative_control.py
 
 Observed receipt (`graph_negative_controls.json`):
 
-| Control | Expected | Observed | OK |
+| Control | Expected | Observed | Refusal reason |
 |---|---|---:|---|
-| `baseline` | accept | 0 | yes |
-| `status_inflation` (open node relabelled formal) | refuse | 1 | yes |
-| `missing_evidence` (compiled lemma removed) | refuse | 1 | yes |
-| `cycle` (two nodes depend on each other) | refuse | 1 | yes |
-| `dangling_dependency` (edge to a missing node) | refuse | 1 | yes |
-| `forbidden_axiom` (`sorryAx` injected) | refuse | 1 | yes |
-| `unreviewed_fidelity` (formal node marked unreviewed) | refuse | 1 | yes |
+| `baseline` | accept | 0 | — |
+| `status_inflation` (formal node gains an open dependency) | refuse | 1 | `status inflation` |
+| `missing_evidence` (compiled lemma removed) | refuse | 1 | `no compile evidence` |
+| `cycle` (two nodes depend on each other) | refuse | 1 | `cycle detected` |
+| `dangling_dependency` (edge to a missing node) | refuse | 1 | `dangling dependency` |
+| `forbidden_axiom` (`sorryAx` injected) | refuse | 1 | `forbidden axioms` |
+| `unreviewed_fidelity` (formal node marked unreviewed) | refuse | 1 | `fidelity not reviewed` |
+| `tampered_receipt_file` (source digest altered) | refuse | 1 | `receipt file digest mismatch` |
+| `tampered_receipt_statement` (statement digest altered) | refuse | 1 | `receipt statement digest mismatch` |
+| `missing_receipt` (receipt removed) | refuse | 1 | `no fidelity receipt` |
+| `receipt_decl_mismatch` (receipt names another declaration) | refuse | 1 | `receipt decl mismatch` |
+
+Each row's reason is the error substring the script asserts, so a control cannot
+pass by failing for an unrelated reason.
 
 ## Scope boundary
 
@@ -223,5 +260,6 @@ records this boundary in
 Any future upgrade of C1/C2 requires the 14-part Lean archive to be placed
 locally and checked with `lake env lean`, `#print axioms`, and the
 anti-circularity gate. Until then the classification stays `OPEN`. The graph
-validator enforces the same rule mechanically: relabelling `RMRH` as `formal`
-while `EXTLEAN` is open is rejected (control `status_inflation`).
+validator enforces the same rule mechanically: a formal node that gains an open
+dependency is rejected (control `status_inflation`), and a `formal` label
+without a digest-bound receipt is rejected.

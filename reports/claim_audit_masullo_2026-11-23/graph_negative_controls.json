@@ -4,45 +4,91 @@
   "controls": [
     {
       "expect_accept": true,
+      "expect_reason": null,
       "id": "baseline",
       "observed_exit": 0,
-      "ok": true
+      "ok": true,
+      "reason": null
     },
     {
       "expect_accept": false,
+      "expect_reason": "status inflation",
       "id": "status_inflation",
       "observed_exit": 1,
-      "ok": true
+      "ok": true,
+      "reason": "LN-BLOCK: status inflation: declared formal, effective open"
     },
     {
       "expect_accept": false,
+      "expect_reason": "no compile evidence",
       "id": "missing_evidence",
       "observed_exit": 1,
-      "ok": true
+      "ok": true,
+      "reason": "LN-FOLD: no compile evidence for Math3.ClaimGraph.fold_formal_iff"
     },
     {
       "expect_accept": false,
+      "expect_reason": "cycle detected",
       "id": "cycle",
       "observed_exit": 1,
-      "ok": true
+      "ok": true,
+      "reason": "cycle detected at LN-BLOCK"
     },
     {
       "expect_accept": false,
+      "expect_reason": "dangling dependency",
       "id": "dangling_dependency",
       "observed_exit": 1,
-      "ok": true
+      "ok": true,
+      "reason": "LN-AUDIT: dangling dependency NO-SUCH-NODE"
     },
     {
       "expect_accept": false,
+      "expect_reason": "forbidden axioms",
       "id": "forbidden_axiom",
       "observed_exit": 1,
-      "ok": true
+      "ok": true,
+      "reason": "LN-POS: forbidden axioms for Math3.ClaimAudit.strict_pos_lower_excludes_zero: ['sorryAx']"
     },
     {
       "expect_accept": false,
+      "expect_reason": "fidelity not reviewed",
       "id": "unreviewed_fidelity",
       "observed_exit": 1,
-      "ok": true
+      "ok": true,
+      "reason": "LN-AUDIT: fidelity not reviewed: 'unreviewed' (formal needs a recorded statement/type comparison)"
+    },
+    {
+      "expect_accept": false,
+      "expect_reason": "receipt file digest mismatch",
+      "id": "tampered_receipt_file",
+      "observed_exit": 1,
+      "ok": true,
+      "reason": "LN-AUDIT: receipt file digest mismatch for lean/spec_v4/ClaimAuditBoundary.lean (the reviewed bytes changed)"
+    },
+    {
+      "expect_accept": false,
+      "expect_reason": "receipt statement digest mismatch",
+      "id": "tampered_receipt_statement",
+      "observed_exit": 1,
+      "ok": true,
+      "reason": "LN-FIDELITY: receipt statement digest mismatch (the reviewed statement changed)"
+    },
+    {
+      "expect_accept": false,
+      "expect_reason": "no fidelity receipt",
+      "id": "missing_receipt",
+      "observed_exit": 1,
+      "ok": true,
+      "reason": "LN-ZERO: no fidelity receipt for LN-ZERO (formal needs a recorded, digest-bound review)"
+    },
+    {
+      "expect_accept": false,
+      "expect_reason": "receipt decl mismatch",
+      "id": "receipt_decl_mismatch",
+      "observed_exit": 1,
+      "ok": true,
+      "reason": "LN-POS: receipt decl mismatch: 'Math3.ClaimAudit.finite_audit_not_global' != 'Math3.ClaimAudit.strict_pos_lower_excludes_zero'"
     }
   ],
   "date": "2026-11-27"

@@ -190,6 +190,7 @@ def main() -> int:
         "status_lattice_certificate": "lean/spec_v4/ClaimGraphStatus.lean",
         "fidelity_lattice_certificate": "lean/spec_v4/ClaimGraphFidelity.lean",
         "dependency_graph": "reports/claim_audit_masullo_2026-11-23/graph.json",
+        "fidelity_receipts": "reports/claim_audit_masullo_2026-11-23/fidelity_receipts.json",
     }
 
     placeholder_scan = {
