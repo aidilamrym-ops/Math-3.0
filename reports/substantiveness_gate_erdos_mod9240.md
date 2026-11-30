@@ -1,7 +1,7 @@
 # Substantiveness Gate
 
-- Generated: 2026-11-30T10:51:54Z
-- Lean files: **541**  declarations: **2367**  predicates: **35**
+- Generated: 2026-11-30T14:08:23Z
+- Lean files: **542**  declarations: **2375**  predicates: **36**
 - Z3 premise check: **available**
 - Findings: HIGH **0**, MEDIUM **0**, LOW **530**
 - Waived constant definitions: **4**

@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-30T10:51:54Z",
+  "generated": "2026-11-30T14:08:23Z",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "lean_files": 541,
-  "declarations": 2367,
-  "predicates": 35,
+  "lean_files": 542,
+  "declarations": 2375,
+  "predicates": 36,
   "z3_available": true,
   "waivers_applied": [
     {
@@ -4577,6 +4577,12 @@
       "class": "pure-theorem",
       "scope_declared": false,
       "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean",
+      "class": "pure-theorem",
+      "scope_declared": true,
+      "scope_text": "Scope: FORMAL_GENERAL_THEOREM (conditional reduction implication only) -- the"
     },
     {
       "file": "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean",

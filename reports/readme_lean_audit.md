@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-11-30T11:06:06.046906+00:00
+- Generated: 2026-11-30T14:25:14.058670+00:00
 - Workers: 1
-- Cited unique files: 57
+- Cited unique files: 58
 - Unresolved citations: 0
-- Counts: {'PASS': 57}
+- Counts: {'PASS': 58}
 
 | Status | File | Notes |
 |---|---|---|
@@ -42,6 +42,7 @@
 | PASS | `lean\spec_v4\certificates\ErdosStrausBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\ErdosStraus_Mod24_Expansion.lean` |  |
 | PASS | `lean\spec_v4\certificates\ErdosStraus_Mod840_Expansion.lean` |  |
+| PASS | `lean\spec_v4\certificates\ErdosStraus_RecursiveDescent.lean` |  |
 | PASS | `lean\spec_v4\certificates\GilbreathBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\GoldbachBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\LegendreBoundedVerification.lean` |  |

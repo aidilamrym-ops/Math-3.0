@@ -622,6 +622,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 | `ErdosStrausBoundedVerification.lean` | Even and n ≡ 3 (mod 4) parametric decompositions (FORMAL_GENERAL_THEOREMs, 75% of integers); bounded verification 2 ≤ n ≤ 200 (FORMAL_FINITE_THEOREM); full conjecture OPEN | ✅ Verified |
 | `ErdosStraus_Mod24_Expansion.lean` | Parametric expansion to 23 of 24 residue classes modulo 24 (95.83% density): n ≡ 5, 9, 13, 17, 21 (mod 24) (FORMAL_GENERAL_THEOREMs); n ≡ 1 (mod 24) and full conjecture OPEN | ✅ Verified |
 | `ErdosStraus_Mod840_Expansion.lean` | Parametric expansion to 834 of 840 residue classes (139/140, 99.2857%): seven Mordell identities covering the n ≡ 1 (mod 24) branch except the six quadratic-residue classes 1, 121, 169, 289, 361, 529 (mod 840) (FORMAL_GENERAL_THEOREMs); those six classes and full conjecture OPEN | ✅ Verified |
+| `ErdosStraus_RecursiveDescent.lean` | Mordell Prime Reduction Theorem: base lifting `erdos_straus_recursive_lift`, scaling descent `erdos_straus_scaling_descent`, composite divisor reduction `erdos_straus_of_decomposable_divisor` / `erdos_straus_of_non_mordell_divisor` via `IsMordellException`, strong-induction factorization `erdos_straus_mordell_prime_factor`, conditional master theorem `erdos_straus_reduces_to_mordell_primes` — if all Mordell-class primes are decomposable, then ∀ n ≥ 2, full conjecture OPEN (FORMAL_GENERAL_THEOREM for the reduction implication) | ✅ Verified |
 | `GilbreathBoundedVerification.lean` | Bounded Gilbreath head verification on the first 20 primes (19 iterated rows, FORMAL_FINITE_THEOREM); parity-lock invariant (FORMAL_GENERAL_THEOREM); full conjecture OPEN | ✅ Verified |
 | `LehmerTotientBoundedVerification.lean` | Bounded non-existence on 2 ≤ n ≤ 1000 (FORMAL_FINITE_THEOREM); universal oddness and squarefree obstructions (FORMAL_GENERAL_THEOREMs); full conjecture OPEN | ✅ Verified |
 | `RangeExpansionPack.lean` | Range Expansion Pack I: Gilbreath head condition on the first 50 primes (49 iterated rows) and all 35 twin-prime pairs below 1000 (FORMAL_FINITE_THEOREMs); full conjectures OPEN | ✅ Verified |
@@ -650,6 +651,8 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Erdős–Straus modulo-840 scope boundary:** `erdos_straus_mod840_covered` is a FORMAL_GENERAL_THEOREM: every `n ≥ 2` with `n % 840` outside `{1, 121, 169, 289, 361, 529}` is decomposable via seven exact polynomial families. This is 834 of 840 residue classes, exactly `834/840 = 139/140 = 99.2857...%` of classes; it is a residue-class density statement, not a proof of the remaining classes. The six exceptions are precisely `n ≡ 1 (mod 24)` with `n` a quadratic residue modulo both `5` and `7` (mod-5 residues 1 or 4; mod-7 residues 1, 2, or 4). They are not claimed impossible. A modulo-9240 mining attempt re-derived the same seven families (they lie outside the six Mordell classes, so they add no coverage); the searched Mordell sub-progressions `120k + 49` and `168k + 121` yielded no Type-A four-parameter family in the mined box. That is a negative search result, not an obstruction proof. Coverage stays at `834/840`; the six residual classes and the full Erdős–Straus Conjecture remain **OPEN**.
 
+**Erdős–Straus recursive descent scope boundary:** `erdos_straus_scaling_descent` is a FORMAL_GENERAL_THEOREM proving the multiplicative scaling principle: if `m` is decomposable, then `k * m` is decomposable for any `k ≥ 1`. `erdos_straus_reduces_to_mordell_primes` is a **conditional** FORMAL_GENERAL_THEOREM: it proves `(∀ p prime in Mordell classes, decomposable) → (∀ n ≥ 2, decomposable)`. This reduces the full Erdős–Straus Conjecture to the decomposability of primes in the six Mordell residue classes modulo 840. The hypothesis (all Mordell-class primes are decomposable) and the conclusion (the full Erdős–Straus Conjecture) both remain **OPEN**. This is a reduction theorem, not a solution.
+
 **Gilbreath scope boundary:** `gilbreath_parity_preservation_general` is a structural FORMAL_GENERAL_THEOREM: if `xs = 2 :: x :: rest` with odd x and every element of `rest` odd, then one `gilbreathStep` has an odd leading entry and every trailing entry even. `gilbreath_first_20_primes` is a FORMAL_FINITE_THEOREM verifying that all 19 iterated absolute-difference rows of the first 20 primes have leading entry 1. This one-step parity lock does not force the leading entry to remain 1. The full Gilbreath Conjecture (`∀ n ≥ 2, SatisfiesGilbreathHead (first_n_primes n)`) remains **OPEN**; no infinitude or all-rows claim is made.
 
 **Lehmer scope boundary:** `no_lehmer_composite_up_to_200` and `no_lehmer_composite_up_to_1000` are FORMAL_FINITE_THEOREMs verifying that no composite n in their stated ranges satisfies φ(n) ∣ (n − 1). The 1000-bound classifies every case: primes are excluded by hypothesis, even values by the oddness obstruction, odd multiples of a prime square by the squarefree obstruction, and the remaining odd squarefree composites by Euler's product formula for pairwise distinct prime lists, so the kernel never evaluates Nat.totient numeral by numeral. `lehmer_composite_must_be_odd` is a structural FORMAL_GENERAL_THEOREM: if `Nat.totient n ∣ (n - 1)` and n > 2, then n is odd. `lehmer_composite_must_be_squarefree` is a structural FORMAL_GENERAL_THEOREM: if `Nat.totient n ∣ (n - 1)` and n > 1, then p² ∤ n for every prime p. `lehmer_composite_odd_and_squarefree` combines both: every Lehmer counterexample is odd and squarefree. These obstructions are necessary but not sufficient. The full Lehmer Totient Conjecture (`∀ n > 1, Nat.totient n ∣ (n - 1) → Nat.Prime n`) remains **OPEN**.
@@ -662,7 +665,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-81d881cb32707484beafbf8a0c3185483916acba91106d0958c5609bb03589b9
+9c9361979473e5d307a311ee84a002879a42865b575b43b48afcb5a78e425f62
 ```
 
 **Manifest Rows:** 1,839 files pinned  
@@ -955,7 +958,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,839 rows, SHA-256 locked: `81d881cb32707484beafbf8a0c3185483916acba91106d0958c5609bb03589b9`  
+> **Manifest:** 1,839 rows, SHA-256 locked: `9c9361979473e5d307a311ee84a002879a42865b575b43b48afcb5a78e425f62`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

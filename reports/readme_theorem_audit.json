@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-30T10:46:43.503673+00:00",
+  "generated": "2026-11-30T13:55:30.311661+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "bcc6915ced187fad2c3893489c399bf346bfb682f4746ad7e5ae9d4d658f128e",
+  "readme_semantic_sha256": "213e7d7cb47ced412c18345678b8af11445b3520d4c431de1193aa2db2ae29c2",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 170,
-  "resolved": 170,
+  "cited_identifiers": 176,
+  "resolved": 176,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -178,6 +178,24 @@
     ],
     "erdos_straus_mod840_covered": [
       "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
+    ],
+    "erdos_straus_mordell_prime_factor": [
+      "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
+    ],
+    "erdos_straus_of_decomposable_divisor": [
+      "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
+    ],
+    "erdos_straus_of_non_mordell_divisor": [
+      "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
+    ],
+    "erdos_straus_recursive_lift": [
+      "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
+    ],
+    "erdos_straus_reduces_to_mordell_primes": [
+      "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
+    ],
+    "erdos_straus_scaling_descent": [
+      "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
     ],
     "erdos_szekeres_pair": [
       "lean/spec_v4/ErdosSzekeresRamsey.lean"
