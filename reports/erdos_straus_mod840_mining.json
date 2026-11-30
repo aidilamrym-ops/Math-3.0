@@ -1,0 +1,155 @@
+{
+  "generated": "2026-11-30T05:23:55Z",
+  "method": "Z3 linear coefficient solve + SymPy exact polynomial verification",
+  "families": [
+    {
+      "label": "120k+25",
+      "n": "120*k + 25",
+      "x": "10 + 48*k",
+      "y": "25 + 120*k",
+      "z": "50 + 240*k",
+      "exact_polynomial_identity": true,
+      "positive_for_k_ge_0": true,
+      "mod840_residues": [
+        25,
+        145,
+        265,
+        385,
+        505,
+        625,
+        745
+      ]
+    },
+    {
+      "label": "120k+73",
+      "n": "120*k + 73",
+      "x": "20 + 32*k",
+      "y": "292 + 480*k",
+      "z": "730 + 2368*k + 1920*k^2",
+      "exact_polynomial_identity": true,
+      "positive_for_k_ge_0": true,
+      "mod840_residues": [
+        73,
+        193,
+        313,
+        433,
+        553,
+        673,
+        793
+      ]
+    },
+    {
+      "label": "120k+97",
+      "n": "120*k + 97",
+      "x": "26 + 32*k",
+      "y": "388 + 480*k",
+      "z": "5044 + 12448*k + 7680*k^2",
+      "exact_polynomial_identity": true,
+      "positive_for_k_ge_0": true,
+      "mod840_residues": [
+        97,
+        217,
+        337,
+        457,
+        577,
+        697,
+        817
+      ]
+    },
+    {
+      "label": "168k+49",
+      "n": "168*k + 49",
+      "x": "14 + 48*k",
+      "y": "196 + 672*k",
+      "z": "196 + 672*k",
+      "exact_polynomial_identity": true,
+      "positive_for_k_ge_0": true,
+      "mod840_residues": [
+        49,
+        217,
+        385,
+        553,
+        721
+      ]
+    },
+    {
+      "label": "168k+73",
+      "n": "168*k + 73",
+      "x": "21 + 48*k",
+      "y": "146 + 336*k",
+      "z": "3066 + 14064*k + 16128*k^2",
+      "exact_polynomial_identity": true,
+      "positive_for_k_ge_0": true,
+      "mod840_residues": [
+        73,
+        241,
+        409,
+        577,
+        745
+      ]
+    },
+    {
+      "label": "168k+97",
+      "n": "168*k + 97",
+      "x": "28 + 48*k",
+      "y": "194 + 336*k",
+      "z": "2716 + 9360*k + 8064*k^2",
+      "exact_polynomial_identity": true,
+      "positive_for_k_ge_0": true,
+      "mod840_residues": [
+        97,
+        265,
+        433,
+        601,
+        769
+      ]
+    },
+    {
+      "label": "168k+145",
+      "n": "168*k + 145",
+      "x": "42 + 48*k",
+      "y": "290 + 336*k",
+      "z": "3045 + 7008*k + 4032*k^2",
+      "exact_polynomial_identity": true,
+      "positive_for_k_ge_0": true,
+      "mod840_residues": [
+        145,
+        313,
+        481,
+        649,
+        817
+      ]
+    }
+  ],
+  "coverage": {
+    "baseline_residues_mod840": 805,
+    "new_residues_mod840": 29,
+    "covered_residues_mod840": 834,
+    "total_residues_mod840": 840,
+    "exact_fraction": "139/140",
+    "percent": 99.2857,
+    "remaining_residues_mod840": [
+      1,
+      121,
+      169,
+      289,
+      361,
+      529
+    ]
+  },
+  "obstructed_subprogressions": [
+    {
+      "label": "120k+49",
+      "type_a_witnesses_in_box": 0,
+      "search_box": "1 <= a,b,d <= 300",
+      "interpretation": "No Type-A four-parameter polynomial family found in this box. This is a negative search result, not an impossibility proof."
+    },
+    {
+      "label": "168k+121",
+      "type_a_witnesses_in_box": 0,
+      "search_box": "1 <= a,b,d <= 300",
+      "interpretation": "No Type-A four-parameter polynomial family found in this box. This is a negative search result, not an impossibility proof."
+    }
+  ],
+  "note": "The seven proved families plus the 23/24 baseline cover 834 of 840 classes. The six remaining classes are 1, 121, 169, 289, 361, 529 modulo 840; they and the full Erd\u0151s--Straus conjecture remain OPEN."
+}

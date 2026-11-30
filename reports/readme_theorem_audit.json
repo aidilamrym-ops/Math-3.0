@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-30T04:14:08.630639+00:00",
+  "generated": "2026-11-30T07:24:12.005675+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "e1e9d430b1268356ffa52ff0b094556075b426c2ce78b6482c0618353faae83a",
+  "readme_semantic_sha256": "58ad8f9569c085592dcc470b4a80293d62ff41a92f77fa4892da6627c489ce2f",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 162,
-  "resolved": 162,
+  "cited_identifiers": 170,
+  "resolved": 170,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -140,11 +140,32 @@
     "erdos_straus_even_general": [
       "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean"
     ],
+    "erdos_straus_mod120_eq25_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
+    ],
+    "erdos_straus_mod120_eq73_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
+    ],
+    "erdos_straus_mod120_eq97_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
+    ],
     "erdos_straus_mod12_eq5_general": [
       "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
     ],
     "erdos_straus_mod12_eq9_general": [
       "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
+    ],
+    "erdos_straus_mod168_eq145_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
+    ],
+    "erdos_straus_mod168_eq49_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
+    ],
+    "erdos_straus_mod168_eq73_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
+    ],
+    "erdos_straus_mod168_eq97_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
     ],
     "erdos_straus_mod24_eq13_general": [
       "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
@@ -154,6 +175,9 @@
     ],
     "erdos_straus_mod4_eq3_general": [
       "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean"
+    ],
+    "erdos_straus_mod840_covered": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean"
     ],
     "erdos_szekeres_pair": [
       "lean/spec_v4/ErdosSzekeresRamsey.lean"

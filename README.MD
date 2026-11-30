@@ -577,8 +577,8 @@ Four active frontier modules extend the formalization to finite homotopy models 
 - **Individual Certificates:** 37 certified Lean 4 certificates (21 core entries + 6 regression-armor entries + 10 bridge modules) bound via cryptographic hash chains to Lean 4 kernel theorems.
 - **Certificate Index:** `reports/certificates/certificate_index.json` (legacy Phase 9 JSON-source registry: 25 entries, separate from the Lean inventory below).
 - **README claim audit:** `python tools/readme_lean_audit.py` resolves and type-checks every live Lean file cited in this README. Archived VACUOUS certificates are cited as plain-text paths under `reports/flawed_artifacts/` and are intentionally excluded from the compile audit. Latest run: **52/52 PASS, 0 unresolved**, single worker (sequential). The machine-readable result is `reports/readme_lean_audit.json`.
-- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`.
-- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **147/147 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
+- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`. The new `ErdosStraus_Mod840_Expansion.lean` was compiled separately (`lake build`, exit 0, 0 warnings) and is covered by the README claim audit below; the 526-file figure records the last canonical full-surface run.
+- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **170/170 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
 - **Substantiveness gate:** `python tools/omega_audit/substantiveness_gate.py` implements the five controls in `reports/AUDIT_METHODOLOGY.md`: Z3 inhabitance/counter-model checks, hypothesis mutation, constant-definition and tautology scanning, and pure-theorem versus bounded-model scope separation. Latest full-suite substantiveness run: **526 files, 2,219 declarations, HIGH=0, MEDIUM=0, verdict PASS** (`reports/substantiveness_gate_full526.json`); BRIDGE-01 through BRIDGE-10 and Batch 10-24 targeted runs: **HIGH=0, MEDIUM=0, all mutants killed** (Batch 13: 3 declarations, LOW=2, 2/2 killed; Batch 14: 4 declarations, LOW=1, 2/2 killed; Batch 15: 4 declarations, LOW=0, 3/3 killed; Batch 16: 5 declarations, LOW=1, 2/2 killed; Batch 17: 3 declarations, LOW=1, 2/2 killed; Batch 18: 6 declarations, LOW=0, 4/4 killed; Batch 19: 2 declarations, LOW=0, 2/2 killed; Batch 20: 13 declarations, LOW=3 pre-existing, 10/10 killed; Batch 21: 8 declarations, LOW=0, 6/6 killed; Batch 22: 3 declarations, LOW=0, 3/3 killed; Batch 23: 24 declarations, LOW=0, 5/5 killed; Batch 24: 29 declarations, LOW=0, 9/9 killed); the audited compile surface totals **526 files / 2,219 declarations**. Negative control over `reports/flawed_artifacts/` detects the archived vacuous certificates (`reports/substantiveness_gate_regression.json`). Scope classes are recorded in `reports/model_scope_manifest.json`. The Unicode hypothesis lexer, including divisibility and non-divisibility signs, is pinned by an executable regression in tools/omega_audit/mutation_parser_selftest.py.
 
 ### Lean 4 Certificate Inventory (sorry-free)
@@ -621,6 +621,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 | `AbcConjectureBoundedVerification.lean` | Bounded Reyssat abc witness (2 + 3^10·109 = 23^5, rad = 15042, c^10 > rad^16) (FORMAL_FINITE_THEOREM); coprime radical multiplicativity (FORMAL_GENERAL_THEOREM); full conjecture OPEN | ✅ Verified |
 | `ErdosStrausBoundedVerification.lean` | Even and n ≡ 3 (mod 4) parametric decompositions (FORMAL_GENERAL_THEOREMs, 75% of integers); bounded verification 2 ≤ n ≤ 200 (FORMAL_FINITE_THEOREM); full conjecture OPEN | ✅ Verified |
 | `ErdosStraus_Mod24_Expansion.lean` | Parametric expansion to 23 of 24 residue classes modulo 24 (95.83% density): n ≡ 5, 9, 13, 17, 21 (mod 24) (FORMAL_GENERAL_THEOREMs); n ≡ 1 (mod 24) and full conjecture OPEN | ✅ Verified |
+| `ErdosStraus_Mod840_Expansion.lean` | Parametric expansion to 834 of 840 residue classes (139/140, 99.2857%): seven Mordell identities covering the n ≡ 1 (mod 24) branch except the six quadratic-residue classes 1, 121, 169, 289, 361, 529 (mod 840) (FORMAL_GENERAL_THEOREMs); those six classes and full conjecture OPEN | ✅ Verified |
 | `GilbreathBoundedVerification.lean` | Bounded Gilbreath head verification on the first 20 primes (19 iterated rows, FORMAL_FINITE_THEOREM); parity-lock invariant (FORMAL_GENERAL_THEOREM); full conjecture OPEN | ✅ Verified |
 | `LehmerTotientBoundedVerification.lean` | Bounded non-existence on 2 ≤ n ≤ 1000 (FORMAL_FINITE_THEOREM); universal oddness and squarefree obstructions (FORMAL_GENERAL_THEOREMs); full conjecture OPEN | ✅ Verified |
 | `RangeExpansionPack.lean` | Range Expansion Pack I: Gilbreath head condition on the first 50 primes (49 iterated rows) and all 35 twin-prime pairs below 1000 (FORMAL_FINITE_THEOREMs); full conjectures OPEN | ✅ Verified |
@@ -647,6 +648,8 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Erdős–Straus scope boundary:** `erdos_straus_even_general` is a FORMAL_GENERAL_THEOREM covering every even `n = 2k` with `k ≥ 1` via the division-free witness `x = k`, `y = z = 2k`; `erdos_straus_mod4_eq3_general` is a FORMAL_GENERAL_THEOREM covering every `n = 4k + 3` via `x = k + 1`, `y = z = 2(k+1)(4k+3)`. Together they cover 18 of the 24 residue classes modulo 24 (75% density: `n ≡ 0, 2, 3 (mod 4)`). `erdos_straus_mod12_eq5_general` covers `n = 12k + 5` (residues 5 and 17 modulo 24), `erdos_straus_mod12_eq9_general` covers `n = 12k + 9` (residues 9 and 21), and `erdos_straus_mod24_eq13_general` covers `n = 24k + 13`. The separate theorem `erdos_straus_mod24_eq17_general` is a sub-progression of `12k + 5` (take `k = 2m + 1`) and therefore adds no new residue class. `erdos_straus_23_of_24_covered` combines these with the baseline to prove every `n ≥ 2` with `n % 24 ≠ 1` is decomposable: **23 of 24 residue classes, natural density 95.83%**. `erdos_straus_bounded_up_to_50` and `erdos_straus_bounded_up_to_200` are FORMAL_FINITE_THEOREMs sealing their ranges by explicit division-free witnesses. The remaining class `n ≡ 1 (mod 24)` and the full Erdős–Straus Conjecture (`∀ n ≥ 2, IsErdosStrausDecomposable n`) remain **OPEN**; no general claim for the last residue class is made.
 
+**Erdős–Straus modulo-840 scope boundary:** `erdos_straus_mod840_covered` is a FORMAL_GENERAL_THEOREM: every `n ≥ 2` with `n % 840` outside `{1, 121, 169, 289, 361, 529}` is decomposable via seven exact polynomial families. This is 834 of 840 residue classes, exactly `139/140 = 99.2857...%` of classes; it is a residue-class density statement, not a proof of the remaining classes. The six exceptions are precisely `n ≡ 1 (mod 24)` with `n` a quadratic residue modulo both `5` and `7` (mod-5 residues 1 or 4; mod-7 residues 1, 2, or 4). They are not claimed impossible. The searched sub-progressions `120k + 49` and `168k + 121` yielded no Type-A four-parameter family in the mined box; that is a negative search result, not an obstruction proof. The six residual classes and the full Erdős–Straus Conjecture remain **OPEN**.
+
 **Gilbreath scope boundary:** `gilbreath_parity_preservation_general` is a structural FORMAL_GENERAL_THEOREM: if `xs = 2 :: x :: rest` with odd x and every element of `rest` odd, then one `gilbreathStep` has an odd leading entry and every trailing entry even. `gilbreath_first_20_primes` is a FORMAL_FINITE_THEOREM verifying that all 19 iterated absolute-difference rows of the first 20 primes have leading entry 1. This one-step parity lock does not force the leading entry to remain 1. The full Gilbreath Conjecture (`∀ n ≥ 2, SatisfiesGilbreathHead (first_n_primes n)`) remains **OPEN**; no infinitude or all-rows claim is made.
 
 **Lehmer scope boundary:** `no_lehmer_composite_up_to_200` and `no_lehmer_composite_up_to_1000` are FORMAL_FINITE_THEOREMs verifying that no composite n in their stated ranges satisfies φ(n) ∣ (n − 1). The 1000-bound classifies every case: primes are excluded by hypothesis, even values by the oddness obstruction, odd multiples of a prime square by the squarefree obstruction, and the remaining odd squarefree composites by Euler's product formula for pairwise distinct prime lists, so the kernel never evaluates Nat.totient numeral by numeral. `lehmer_composite_must_be_odd` is a structural FORMAL_GENERAL_THEOREM: if `Nat.totient n ∣ (n - 1)` and n > 2, then n is odd. `lehmer_composite_must_be_squarefree` is a structural FORMAL_GENERAL_THEOREM: if `Nat.totient n ∣ (n - 1)` and n > 1, then p² ∤ n for every prime p. `lehmer_composite_odd_and_squarefree` combines both: every Lehmer counterexample is odd and squarefree. These obstructions are necessary but not sufficient. The full Lehmer Totient Conjecture (`∀ n > 1, Nat.totient n ∣ (n - 1) → Nat.Prime n`) remains **OPEN**.
@@ -659,10 +662,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-cf035d0dec1ef95a9a5e6746f03f798b1598d55316b869aadcf1fd0522c647f8
+d23e9105286ded55034bd12c8e93f3b302883084b13c3789437e202a4f8aa432
 ```
 
-**Manifest Rows:** 1,825 files pinned  
+**Manifest Rows:** 1,830 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -709,7 +712,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,825-row SHA-256 ledger
+├── manifest.json                  # 1,830-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -875,6 +878,25 @@ Axiom footprint: `[propext, Classical.choice, Quot.sound]` (the `12k + 9` family
 
 Epistemic boundary: the single remaining class `n ≡ 1 (mod 24)` and the full Erdős–Straus Conjecture (`∀ n ≥ 2, IsErdosStrausDecomposable n`) remain **OPEN**. The 95.83% figure is the natural density of the 23 covered residue classes; it is not a proof of the last class or of the full conjecture.
 
+### Erdős–Straus modulo-840 Mordell expansion
+
+`lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean` imports the exact predicate from `ErdosStrausBoundedVerification.lean` and the 23/24 baseline from `ErdosStraus_Mod24_Expansion.lean`. It proves seven families with positive witnesses for every `k ≥ 0`:
+
+- `erdos_straus_mod120_eq25_general`: `n = 120k + 25` via `x = 48k + 10`, `y = n`, `z = 2n`.
+- `erdos_straus_mod120_eq73_general`: `n = 120k + 73` via `x = 32k + 20`, `y = 480k + 292`, `z = 2n(8k + 5)`.
+- `erdos_straus_mod120_eq97_general`: `n = 120k + 97` via `x = 32k + 26`, `y = 480k + 388`, `z = 4n(16k + 13)`.
+- `erdos_straus_mod168_eq49_general`: `n = 168k + 49` via `x = 48k + 14`, `y = z = 4n`.
+- `erdos_straus_mod168_eq73_general`: `n = 168k + 73` via `x = 48k + 21`, `y = 336k + 146`, `z = 2n(48k + 21)`.
+- `erdos_straus_mod168_eq97_general`: `n = 168k + 97` via `x = 48k + 28`, `y = 336k + 194`, `z = 2n(24k + 14)`.
+- `erdos_straus_mod168_eq145_general`: `n = 168k + 145` via `x = 48k + 42`, `y = 336k + 290`, `z = n(24k + 21)`.
+- `erdos_straus_mod840_covered`: every `n ≥ 2` whose residue modulo `840` is not `1, 121, 169, 289, 361, 529` is decomposable -- 805 baseline classes plus 29 new classes = 834/840, exact fraction `139/140` (99.2857%).
+
+The mining script `tools/erdos_straus_mod840_mining.py` solves the coefficient system with Z3, verifies each identity exactly with SymPy, checks positivity of all coefficients, and enumerates the union of residue classes without hard-coded counts. Its receipt is `reports/erdos_straus_mod840_mining.json`: seven exact identities, `834/840`, remaining residues `[1, 121, 169, 289, 361, 529]`. The two requested sub-progressions `120k + 49` and `168k + 121` were searched in Mordell's four-parameter Type-A family over `1 ≤ a,b,d ≤ 300` and produced zero witnesses; no identity is claimed for either.
+
+Axiom footprint: `[propext, Classical.choice, Quot.sound]` (`120k + 25` and `168k + 49` use only `[propext, Quot.sound]`); zero `sorry`, `admit`, `native_decide`, `axiom`, `constant`, `opaque`, or `partial def`. Compile: exit 0, 0 warnings. Strict gate + anti-circularity: PASS, 0 findings. Substantiveness gate: `HIGH=0`, `MEDIUM=0`, `LOW=0`, mutation 1/1 killed (`reports/substantiveness_gate_erdos_straus_mod840.json`).
+
+Epistemic boundary: the six Mordell quadratic-residue classes modulo `840` and the full Erdős–Straus Conjecture remain **OPEN**. The `139/140` figure is the exact fraction of covered residue classes; it does not establish any of the six exceptions or the full conjecture.
+
 ### Turing zero-completeness certificate
 
 `lean/spec_v4/certificates/Turing_Method_Bound.lean` formalises Alan Turing's 1953 finite-height zero-completeness method. It defines `turingUpperBound`, `missedZeroAreaShift`, and `TuringAreaBounded`, then proves:
@@ -933,7 +955,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,825 rows, SHA-256 locked: `cf035d0dec1ef95a9a5e6746f03f798b1598d55316b869aadcf1fd0522c647f8`  
+> **Manifest:** 1,830 rows, SHA-256 locked: `d23e9105286ded55034bd12c8e93f3b302883084b13c3789437e202a4f8aa432`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---
