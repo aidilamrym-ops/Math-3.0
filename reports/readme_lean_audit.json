@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-29T17:14:02.801392+00:00",
+  "generated": "2026-11-30T03:14:57.342907+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 53,
+  "cited_unique_files": 54,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 53
+    "PASS": 54
   },
   "results": [
     {
@@ -329,6 +329,14 @@
       "stderr": ""
     },
     {
+      "path": "lean\\spec_v4\\certificates\\Turing_Method_Bound.lean",
+      "lean_path": "spec_v4\\certificates\\Turing_Method_Bound.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'TuringMethod.turingUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turingUpperBoundRat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missedZeroAreaShift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.TuringAreaBounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_area_bounded_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_even_miss_shift_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_area_contradiction_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_minimum_window_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_window_dominates_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turingUpperBound_eq_rat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_gt_288' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_ge_288' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_zero_area_shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_zero_area_shift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_zero_area_shift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.no_missed_pairs_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_pair_forces_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.no_missed_pairs_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
       "path": "lean\\spec_v4\\certificates\\TwinPrimeBoundedVerification.lean",
       "lean_path": "spec_v4\\certificates\\TwinPrimeBoundedVerification.lean",
       "rc": 0,
@@ -389,7 +397,7 @@
       "lean_path": "spec_v4\\toe_audit\\Planck_Landauer_Bounds.lean",
       "rc": 0,
       "status": "PASS",
-      "stdout": "spec_v4\\toe_audit\\Planck_Landauer_Bounds.lean:73:61: warning: Variable name `hhbar` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hhbar\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nspec_v4\\toe_audit\\Planck_Landauer_Bounds.lean:73:80: warning: Variable name `hG` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hG\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nspec_v4\\toe_audit\\Planck_Landauer_Bounds.lean:74:5: warning: Variable name `hc` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hc\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'PlanckLandauer.planckLength' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.planckFreq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauerEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.planck_freq_mul_length_eq_c' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauer_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauer_energy_additive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauer_planck_temperature_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stdout": "'PlanckLandauer.planckLength' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.planckFreq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauerEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.planck_freq_mul_length_eq_c' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauer_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauer_energy_additive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PlanckLandauer.landauer_planck_temperature_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {

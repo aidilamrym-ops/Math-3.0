@@ -658,10 +658,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-10b6246edece6a645a4d1f272632ad1dba57ca9c85799f73d260fc5b179a62de
+86f83c254823369673ffbaf87da8fc7e82e4ef0a4fafc66975664d163490c605
 ```
 
-**Manifest Rows:** 1,813 files pinned  
+**Manifest Rows:** 1,817 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -708,7 +708,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,813-row SHA-256 ledger
+├── manifest.json                  # 1,817-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -858,6 +858,30 @@ lake env lean lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean
 
 The receipts are `lean/spec_v4/toe_audit/verification_receipt.json` and its six suffixed siblings.
 
+### Turing zero-completeness certificate
+
+`lean/spec_v4/certificates/Turing_Method_Bound.lean` formalises Alan Turing's 1953 finite-height zero-completeness method. It defines `turingUpperBound`, `missedZeroAreaShift`, and `TuringAreaBounded`, then proves:
+
+- `turing_even_miss_shift_ge_two`: one missed zero pair shifts the counting function by at least two.
+- `turing_area_contradiction_witness`: a window longer than `(B + |I_est|) / 2` makes any missed zero pair contradictory.
+- `turing_minimum_window_length`: at `B = 2.88`, every window longer than `1.5` satisfies `2L > 2.88 + 0.12`.
+- `turing_window_dominates_estimate`: if `|I_est| <= 0.12` and `L > 1.5` then `2L > 2.88 + |I_est|`.
+- `turingUpperBound_eq_rat`: the decimal bound equals the exact rational bound `72/25 + (3/25) log(T2/T1)`.
+- `turing_bound_self`: the bound equals `2.88` at `T2 = T1`.
+- `turing_bound_gt_288`: any strict increase `T1 < T2` pushes the bound strictly above `2.88`.
+- `turing_bound_ge_288`: the bound is at least `2.88` on `528 <= T1 < T2`.
+- `turing_bound_mono`: the bound is monotone in `T2`.
+- `missed_zero_area_shift_zero`, `missed_zero_area_shift_nonneg`, `missed_zero_area_shift_pos`: the missed-pair shift is zero at `k = 0`, nonnegative for `L >= 0`, and strictly positive for `k >= 1`, `L > 0`.
+- `turing_bound_pos`: the Turing upper bound is positive on `528 <= T1 < T2`.
+- `turing_area_bounded_witness`: the completeness predicate is inhabited at the origin.
+- `no_missed_pairs_of_window`: the general no-missed-pair theorem with an explicit estimate bound `E`.
+- `missed_pair_forces_window_bound`: any actual missed pair forces `L <= (B + |I_est|) / 2`.
+- `no_missed_pairs_of_shift`: the no-missed-pair theorem expressed through `missedZeroAreaShift`.
+
+Axiom footprint: `[propext, Classical.choice, Quot.sound]`; zero `sorry`, `admit`, `native_decide`, `axiom`, `constant`, `opaque`, or `partial def`. Substantiveness gate: `HIGH=0`, `MEDIUM=0`, `LOW=0`, mutation 12/12 killed. The receipt is `lean/spec_v4/certificates/verification_receipt_turing_method.json`.
+
+Epistemic boundary: this certificate proves **finite-height zero completeness** only -- given a verified remainder bound over `[T1, T2]`, a missed zero pair is contradictory. The global Riemann Hypothesis (`forall s, zeta s = 0 -> Re s = 1 / 2`) remains OPEN and is not asserted here.
+
 ---
 
 ## 15. License
@@ -873,7 +897,7 @@ The receipts are `lean/spec_v4/toe_audit/verification_receipt.json` and its six 
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,813 rows, SHA-256 locked: `10b6246edece6a645a4d1f272632ad1dba57ca9c85799f73d260fc5b179a62de`  
+> **Manifest:** 1,817 rows, SHA-256 locked: `86f83c254823369673ffbaf87da8fc7e82e4ef0a4fafc66975664d163490c605`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-29T17:08:24.467641+00:00",
+  "generated": "2026-11-30T02:58:59.647165+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "d7c5238260c62ae114fc9db100623c6fd1023b84548e4b7ca0ffcc5867d4807e",
+  "readme_semantic_sha256": "59134bb9370fa66b421b9c9252b8a19a95e22399f4fe6e2bb987cff67fed9119",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 129,
-  "resolved": 129,
+  "cited_identifiers": 146,
+  "resolved": 146,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -292,6 +292,18 @@
     "masullo_gap_isolation_enclosure": [
       "lean/spec_v4/bridges/GrhCharacterLatticeBridge.lean"
     ],
+    "missed_pair_forces_window_bound": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "missed_zero_area_shift_nonneg": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "missed_zero_area_shift_pos": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "missed_zero_area_shift_zero": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
     "no_cloning_finite": [
       "lean/spec_v4/NoCloningFiniteDim.lean"
     ],
@@ -309,6 +321,12 @@
     ],
     "no_lehmer_composite_up_to_200": [
       "lean/spec_v4/certificates/LehmerTotientBoundedVerification.lean"
+    ],
+    "no_missed_pairs_of_shift": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "no_missed_pairs_of_window": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
     ],
     "no_surjection_finite": [
       "lean/spec_v4/InfiniteInFiniteSpace.lean"
@@ -392,6 +410,39 @@
     ],
     "truncation_error_vanishes": [
       "lean/spec_v4/bridges/SkewSymmetricAdvectionBridge.lean"
+    ],
+    "turingUpperBound_eq_rat": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_area_bounded_witness": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_area_contradiction_witness": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_bound_ge_288": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_bound_gt_288": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_bound_mono": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_bound_pos": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_bound_self": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_even_miss_shift_ge_two": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_minimum_window_length": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
+    ],
+    "turing_window_dominates_estimate": [
+      "lean/spec_v4/certificates/Turing_Method_Bound.lean"
     ],
     "twin_prime_mod6_and_diff_sq_24": [
       "lean/spec_v4/certificates/TwinPrimeBoundedVerification.lean"

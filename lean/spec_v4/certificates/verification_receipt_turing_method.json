@@ -1,0 +1,124 @@
+{
+  "artifact": "Turing_Method_Bound.lean",
+  "artifact_sha256": "465285047a000bf6a0c2ad79d0e9d422329b084ec369ca75b022d43c71b7243d",
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bad_axioms": {},
+  "checked_at": "2026-11-30T02:58:27.291959+00:00",
+  "command": "lake env lean D:\\THE ASYMMETRIC WAGER\\Theory_of_Everything_Derivations\\verified\\Turing_Method_Bound.lean",
+  "declarations": {
+    "TuringMethod.TuringAreaBounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.missedZeroAreaShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.missed_pair_forces_window_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.missed_zero_area_shift_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.missed_zero_area_shift_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.missed_zero_area_shift_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.no_missed_pairs_of_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.no_missed_pairs_of_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turingUpperBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turingUpperBoundRat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turingUpperBound_eq_rat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_area_bounded_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_area_contradiction_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_bound_ge_288": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_bound_gt_288": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_bound_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_bound_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_bound_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_even_miss_shift_ge_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_minimum_window_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TuringMethod.turing_window_dominates_estimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exit_code": 0,
+  "forbidden_tokens": [],
+  "lean_dir": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean",
+  "output_tail": "l.choice, Quot.sound]\n'TuringMethod.turingUpperBoundRat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missedZeroAreaShift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.TuringAreaBounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_area_bounded_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_even_miss_shift_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_area_contradiction_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_minimum_window_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_window_dominates_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turingUpperBound_eq_rat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_gt_288' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_ge_288' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.turing_bound_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_zero_area_shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_zero_area_shift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_zero_area_shift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.no_missed_pairs_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.missed_pair_forces_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TuringMethod.no_missed_pairs_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "result": "PASS"
+}

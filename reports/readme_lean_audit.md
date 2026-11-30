@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-11-29T17:14:02.801392+00:00
+- Generated: 2026-11-30T03:14:57.342907+00:00
 - Workers: 1
-- Cited unique files: 53
+- Cited unique files: 54
 - Unresolved citations: 0
-- Counts: {'PASS': 53}
+- Counts: {'PASS': 54}
 
 | Status | File | Notes |
 |---|---|---|
@@ -48,6 +48,7 @@
 | PASS | `lean\spec_v4\certificates\RangeExpansionPack.lean` |  |
 | PASS | `lean\spec_v4\certificates\RiemannZetaInvariantCertificate.lean` |  |
 | PASS | `lean\spec_v4\certificates\SophieGermainFermatTheorem.lean` |  |
+| PASS | `lean\spec_v4\certificates\Turing_Method_Bound.lean` |  |
 | PASS | `lean\spec_v4\certificates\TwinPrimeBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\VolumeConjectureBoundary.lean` |  |
 | PASS | `lean\spec_v4\smt_bridge\box_feasibility_witness.lean` |  |
