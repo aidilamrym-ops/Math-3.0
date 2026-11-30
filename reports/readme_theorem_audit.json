@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-30T02:58:59.647165+00:00",
+  "generated": "2026-11-30T04:14:08.630639+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "59134bb9370fa66b421b9c9252b8a19a95e22399f4fe6e2bb987cff67fed9119",
+  "readme_semantic_sha256": "e1e9d430b1268356ffa52ff0b094556075b426c2ce78b6482c0618353faae83a",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 146,
-  "resolved": 146,
+  "cited_identifiers": 162,
+  "resolved": 162,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -75,6 +75,9 @@
     "compact_support_tail_vanishes": [
       "lean/spec_v4/bridges/GuinandWeilSpectralBridge.lean"
     ],
+    "constant_zero_undecidable": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
     "continuity_forces_constant_in_finite_lattice": [
       "lean/spec_v4/ContinuityRefutation.lean"
     ],
@@ -125,6 +128,9 @@
     "energy_nonincreasing": [
       "lean/spec_v4/bridges/ScaleInvariantEnergyBridge.lean"
     ],
+    "erdos_straus_23_of_24_covered": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
+    ],
     "erdos_straus_bounded_up_to_200": [
       "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean"
     ],
@@ -133,6 +139,18 @@
     ],
     "erdos_straus_even_general": [
       "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean"
+    ],
+    "erdos_straus_mod12_eq5_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
+    ],
+    "erdos_straus_mod12_eq9_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
+    ],
+    "erdos_straus_mod24_eq13_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
+    ],
+    "erdos_straus_mod24_eq17_general": [
+      "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
     ],
     "erdos_straus_mod4_eq3_general": [
       "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean"
@@ -145,6 +163,9 @@
     ],
     "even_unimodular_not_diagonalizable": [
       "lean/spec_v4/EvenUnimodularObstruction.lean"
+    ],
+    "exists_misclassified_instance": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
     ],
     "exponential_dominates_linear_bound": [
       "lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean"
@@ -229,6 +250,12 @@
     "grid_sequential_compactness": [
       "lean/spec_v4/bridges/ContinuumCompactnessBridge.lean"
     ],
+    "halting_enumeraable": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
+    "halting_not_computable": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
     "hilbert_hotel_obstruction": [
       "lean/spec_v4/ActualInfinityRefutation.lean"
     ],
@@ -307,6 +334,12 @@
     "no_cloning_finite": [
       "lean/spec_v4/NoCloningFiniteDim.lean"
     ],
+    "no_complete_halting_certifier": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
+    "no_computable_halting_oracle": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
     "no_continuous_injection_from_continuum": [
       "lean/spec_v4/ContinuityRefutation.lean"
     ],
@@ -330,6 +363,15 @@
     ],
     "no_surjection_finite": [
       "lean/spec_v4/InfiniteInFiniteSpace.lean"
+    ],
+    "no_uniform_halting_decider": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
+    "no_universal_halting_certifier": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
+    "nonhalting_not_enumeraable": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
     ],
     "oppermann_bounded_up_to_100": [
       "lean/spec_v4/certificates/NewConjectureBatchI.lean"
@@ -369,6 +411,9 @@
     "reyssat_abc_triple_witness": [
       "lean/spec_v4/certificates/AbcConjectureBoundedVerification.lean"
     ],
+    "rice_barrier": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
     "shifted_pigeonhole": [
       "lean/spec_v4/FiniteLimitBoundary.lean"
     ],
@@ -407,6 +452,9 @@
     ],
     "torus_pi1_free_rank_two": [
       "lean/spec_v4/HigherInductivePushout.lean"
+    ],
+    "totality_not_computable": [
+      "lean/spec_v4/certificates/Permanent_Barrier.lean"
     ],
     "truncation_error_vanishes": [
       "lean/spec_v4/bridges/SkewSymmetricAdvectionBridge.lean"

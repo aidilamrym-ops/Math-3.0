@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-30T03:14:57.342907+00:00",
+  "generated": "2026-11-30T04:33:19.561013+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 54,
+  "cited_unique_files": 56,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 54
+    "PASS": 56
   },
   "results": [
     {
@@ -265,6 +265,14 @@
       "stderr": ""
     },
     {
+      "path": "lean\\spec_v4\\certificates\\ErdosStraus_Mod24_Expansion.lean",
+      "lean_path": "spec_v4\\certificates\\ErdosStraus_Mod24_Expansion.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.erdos_straus_mod12_eq5_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod12_eq9_general' depends on axioms: [propext, Quot.sound]\n'Math30.Certificates.erdos_straus_mod24_eq13_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod24_eq17_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_23_of_24_covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
       "path": "lean\\spec_v4\\certificates\\GilbreathBoundedVerification.lean",
       "lean_path": "spec_v4\\certificates\\GilbreathBoundedVerification.lean",
       "rc": 0,
@@ -302,6 +310,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "\"NewConjectureBatchI certificate compiled with zero placeholders.\"\n",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\certificates\\Permanent_Barrier.lean",
+      "lean_path": "spec_v4\\certificates\\Permanent_Barrier.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'PermanentBarrier.halting_enumeraable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.halting_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.nonhalting_not_enumeraable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.totality_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.rice_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.constant_zero_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_complete_halting_certifier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.exists_misclassified_instance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_universal_halting_certifier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_computable_halting_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_uniform_halting_decider' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {

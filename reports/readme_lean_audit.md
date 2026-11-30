@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-11-30T03:14:57.342907+00:00
+- Generated: 2026-11-30T04:33:19.561013+00:00
 - Workers: 1
-- Cited unique files: 54
+- Cited unique files: 56
 - Unresolved citations: 0
-- Counts: {'PASS': 54}
+- Counts: {'PASS': 56}
 
 | Status | File | Notes |
 |---|---|---|
@@ -40,11 +40,13 @@
 | PASS | `lean\spec_v4\certificates\DiscreteInertiaBoundaryDeterminant.lean` |  |
 | PASS | `lean\spec_v4\certificates\DiscreteSylvesterInertiaTraceNormInvariant.lean` |  |
 | PASS | `lean\spec_v4\certificates\ErdosStrausBoundedVerification.lean` |  |
+| PASS | `lean\spec_v4\certificates\ErdosStraus_Mod24_Expansion.lean` |  |
 | PASS | `lean\spec_v4\certificates\GilbreathBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\GoldbachBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\LegendreBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\LehmerTotientBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\NewConjectureBatchI.lean` |  |
+| PASS | `lean\spec_v4\certificates\Permanent_Barrier.lean` |  |
 | PASS | `lean\spec_v4\certificates\RangeExpansionPack.lean` |  |
 | PASS | `lean\spec_v4\certificates\RiemannZetaInvariantCertificate.lean` |  |
 | PASS | `lean\spec_v4\certificates\SophieGermainFermatTheorem.lean` |  |
