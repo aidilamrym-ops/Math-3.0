@@ -1,0 +1,46 @@
+{
+  "generated": "2026-11-30T10:34:55Z",
+  "method": "exact integer coefficient algebra; SymPy-free full coefficient verification",
+  "modulus": 840,
+  "bmax": 500,
+  "amax": 0,
+  "results": [
+    {
+      "r": 121,
+      "case_q": [],
+      "case_l": [],
+      "found": false
+    },
+    {
+      "r": 169,
+      "case_q": [],
+      "case_l": [],
+      "found": false
+    },
+    {
+      "r": 289,
+      "case_q": [],
+      "case_l": [],
+      "found": false
+    },
+    {
+      "r": 361,
+      "case_q": [],
+      "case_l": [],
+      "found": false
+    },
+    {
+      "r": 529,
+      "case_q": [],
+      "case_l": [],
+      "found": false
+    },
+    {
+      "r": 841,
+      "case_q": [],
+      "case_l": [],
+      "found": false
+    }
+  ],
+  "note": "Negative search in these boxes is not an impossibility proof."
+}
