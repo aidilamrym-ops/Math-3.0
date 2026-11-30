@@ -648,7 +648,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Erdős–Straus scope boundary:** `erdos_straus_even_general` is a FORMAL_GENERAL_THEOREM covering every even `n = 2k` with `k ≥ 1` via the division-free witness `x = k`, `y = z = 2k`; `erdos_straus_mod4_eq3_general` is a FORMAL_GENERAL_THEOREM covering every `n = 4k + 3` via `x = k + 1`, `y = z = 2(k+1)(4k+3)`. Together they cover 18 of the 24 residue classes modulo 24 (75% density: `n ≡ 0, 2, 3 (mod 4)`). `erdos_straus_mod12_eq5_general` covers `n = 12k + 5` (residues 5 and 17 modulo 24), `erdos_straus_mod12_eq9_general` covers `n = 12k + 9` (residues 9 and 21), and `erdos_straus_mod24_eq13_general` covers `n = 24k + 13`. The separate theorem `erdos_straus_mod24_eq17_general` is a sub-progression of `12k + 5` (take `k = 2m + 1`) and therefore adds no new residue class. `erdos_straus_23_of_24_covered` combines these with the baseline to prove every `n ≥ 2` with `n % 24 ≠ 1` is decomposable: **23 of 24 residue classes, natural density 95.83%**. `erdos_straus_bounded_up_to_50` and `erdos_straus_bounded_up_to_200` are FORMAL_FINITE_THEOREMs sealing their ranges by explicit division-free witnesses. The remaining class `n ≡ 1 (mod 24)` and the full Erdős–Straus Conjecture (`∀ n ≥ 2, IsErdosStrausDecomposable n`) remain **OPEN**; no general claim for the last residue class is made.
 
-**Erdős–Straus modulo-840 scope boundary:** `erdos_straus_mod840_covered` is a FORMAL_GENERAL_THEOREM: every `n ≥ 2` with `n % 840` outside `{1, 121, 169, 289, 361, 529}` is decomposable via seven exact polynomial families. This is 834 of 840 residue classes, exactly `139/140 = 99.2857...%` of classes; it is a residue-class density statement, not a proof of the remaining classes. The six exceptions are precisely `n ≡ 1 (mod 24)` with `n` a quadratic residue modulo both `5` and `7` (mod-5 residues 1 or 4; mod-7 residues 1, 2, or 4). They are not claimed impossible. The searched sub-progressions `120k + 49` and `168k + 121` yielded no Type-A four-parameter family in the mined box; that is a negative search result, not an obstruction proof. The six residual classes and the full Erdős–Straus Conjecture remain **OPEN**.
+**Erdős–Straus modulo-840 scope boundary:** `erdos_straus_mod840_covered` is a FORMAL_GENERAL_THEOREM: every `n ≥ 2` with `n % 840` outside `{1, 121, 169, 289, 361, 529}` is decomposable via seven exact polynomial families. This is 834 of 840 residue classes, exactly `834/840 = 139/140 = 99.2857...%` of classes; it is a residue-class density statement, not a proof of the remaining classes. The six exceptions are precisely `n ≡ 1 (mod 24)` with `n` a quadratic residue modulo both `5` and `7` (mod-5 residues 1 or 4; mod-7 residues 1, 2, or 4). They are not claimed impossible. A modulo-9240 mining attempt re-derived the same seven families (they lie outside the six Mordell classes, so they add no coverage); the searched Mordell sub-progressions `120k + 49` and `168k + 121` yielded no Type-A four-parameter family in the mined box. That is a negative search result, not an obstruction proof. Coverage stays at `834/840`; the six residual classes and the full Erdős–Straus Conjecture remain **OPEN**.
 
 **Gilbreath scope boundary:** `gilbreath_parity_preservation_general` is a structural FORMAL_GENERAL_THEOREM: if `xs = 2 :: x :: rest` with odd x and every element of `rest` odd, then one `gilbreathStep` has an odd leading entry and every trailing entry even. `gilbreath_first_20_primes` is a FORMAL_FINITE_THEOREM verifying that all 19 iterated absolute-difference rows of the first 20 primes have leading entry 1. This one-step parity lock does not force the leading entry to remain 1. The full Gilbreath Conjecture (`∀ n ≥ 2, SatisfiesGilbreathHead (first_n_primes n)`) remains **OPEN**; no infinitude or all-rows claim is made.
 
@@ -662,10 +662,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-d23e9105286ded55034bd12c8e93f3b302883084b13c3789437e202a4f8aa432
+596d3a3e7e036af40cc07f947d70448cd3ca5792f7256ecb15e755ca8792507e
 ```
 
-**Manifest Rows:** 1,830 files pinned  
+**Manifest Rows:** 1,836 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -712,7 +712,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,830-row SHA-256 ledger
+├── manifest.json                  # 1,836-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -955,7 +955,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,830 rows, SHA-256 locked: `d23e9105286ded55034bd12c8e93f3b302883084b13c3789437e202a4f8aa432`  
+> **Manifest:** 1,836 rows, SHA-256 locked: `596d3a3e7e036af40cc07f947d70448cd3ca5792f7256ecb15e755ca8792507e`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-30T04:33:19.561013+00:00",
+  "generated": "2026-11-30T10:14:03.021419+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 56,
+  "cited_unique_files": 57,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 56
+    "PASS": 57
   },
   "results": [
     {
@@ -270,6 +270,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "'Math30.Certificates.erdos_straus_mod12_eq5_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod12_eq9_general' depends on axioms: [propext, Quot.sound]\n'Math30.Certificates.erdos_straus_mod24_eq13_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod24_eq17_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_23_of_24_covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\certificates\\ErdosStraus_Mod840_Expansion.lean",
+      "lean_path": "spec_v4\\certificates\\ErdosStraus_Mod840_Expansion.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.erdos_straus_mod120_eq25_general' depends on axioms: [propext, Quot.sound]\n'Math30.Certificates.erdos_straus_mod120_eq73_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod120_eq97_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq49_general' depends on axioms: [propext, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq73_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq97_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq145_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod840_covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {
