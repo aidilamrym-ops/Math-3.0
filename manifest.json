@@ -148,6 +148,7 @@
   "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean": "2a665e247ebc9e48512785b81f8c7c26f7f1596464ce64cd17ad3202b0ad6678",
   "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean": "ded75bffa361ea4ac702d6af27898f86b6104d35f4e51ecbd7c179acfc3518f6",
   "lean/spec_v4/certificates/ErdosStraus_Mod9240_Expansion.lean": "ea897cb7be9d05943e5032f302383a673760502d98771ae9d7fc692735665a02",
+  "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean": "b05e9d51dd63d0d1f83ca5494903b643c0a653f2fca69210f28b90f7a47a6a48",
   "lean/spec_v4/certificates/ExactRationalExtractionBridge.lean": "a12ad5a2e995e7d77aa1eb767e201cdbcda803059c19ea86acead843be0963cc",
   "lean/spec_v4/certificates/FailedWorldTraceCertificate.lean": "5d67b6ea50b56ac70dbab66896198a46808ef8cd110550ca376f21bbd3cb613d",
   "lean/spec_v4/certificates/FtcCollapseStressTestCertificate.lean": "bd17151474b236490112199fe915f1198ada2f3b3a709a819fcd5a55812a0976",
