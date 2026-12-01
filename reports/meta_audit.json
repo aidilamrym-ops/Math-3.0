@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-01T08:19:57.869971+00:00",
-  "run_id": "20261201T081950Z-5822ccbc",
-  "commit": "8fb216e7c0b46bf7cec59e81d09ff38b7d8c3081",
+  "generated": "2026-12-01T12:09:10.032298+00:00",
+  "run_id": "20261201T120903Z-2c753125",
+  "commit": "afbf4a760e086859b89a08bbe1ac2c5f5fc33c2a",
   "tree_dirty": true,
   "reproduce": "python tools/meta_audit/run_meta_audit.py",
   "python": "3.14.4",
   "platform": "win32",
   "driver": "tools/meta_audit/run_meta_audit.py",
-  "driver_sha256": "a047297461a7f28dacbb58efa80c3d92364c847a8208995f903166671d191762",
+  "driver_sha256": "55ccfb79c357e296d664fb66fe17b84f1e749640f5672d7aa50fb86584b90ea1",
   "contract": "Every case invokes the real gate as a subprocess. A negative fixture must be rejected; a positive fixture must be accepted. The canary proves the comparator detects an injected mismatch.",
   "cases": [
     {
@@ -19,13 +19,13 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
         "check",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\Clean.lean"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\Clean.lean"
       ],
       "cwd": ".",
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 0.327,
+      "duration_seconds": 0.297,
       "stdout_sha256": "d18825592d77b22fc6667888ff779f27dff059c435a276ba206e490d2cc5c94f",
       "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  lean files scanned: 1\n  result: FINDINGS=0  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: PASS",
       "stderr_tail": "",
@@ -36,7 +36,7 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/strict_clean.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/strict/Clean.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/strict/Clean.lean",
           "sha256": "d69702c06a797a633c9f9566399a9c8696d337bd0acbdc940a98fc8a5cc5fda3",
           "role": "fixture"
         }
@@ -53,15 +53,15 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
         "check",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\rejects_plain_sorry.lean"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\rejects_plain_sorry.lean"
       ],
       "cwd": ".",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.34,
-      "stdout_sha256": "e3769d4e7900da607004d452e2ef523e7845e37b945198111fbfc48335bb02dc",
-      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\rejects_plain_sorry.lean:3: sorry placeholder\n  result: FAIL=1  NOT_RUN=0  SKIP=0\n  verdict: FAIL\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\rejects_plain_sorry.lean:3: sorry trust token :: theorem meta_plain_sorry : 1 = 1 := by sorry\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=1\n  verdict: FAIL",
+      "duration_seconds": 0.289,
+      "stdout_sha256": "9622f955fd775f6618978ca6ec3ab2b17f81bb306e7de33ae7515bd4d1c3d47e",
+      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\rejects_plain_sorry.lean:3: sorry placeholder\n  result: FAIL=1  NOT_RUN=0  SKIP=0\n  verdict: FAIL\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\rejects_plain_sorry.lean:3: sorry trust token :: theorem meta_plain_sorry : 1 = 1 := by sorry\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=1\n  verdict: FAIL",
       "stderr_tail": "",
       "expect": [
         "verdict: FAIL",
@@ -71,7 +71,7 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/strict_sorry.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/strict/rejects_plain_sorry.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/strict/rejects_plain_sorry.lean",
           "sha256": "f4837ca8c364a2ada0d82dc98b5adcbe3771723f5be5cf2d465e44cd2b1e2c16",
           "role": "fixture"
         }
@@ -88,15 +88,15 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
         "check",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\rejects_sorryax.lean"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\rejects_sorryax.lean"
       ],
       "cwd": ".",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.321,
-      "stdout_sha256": "5dd477b3634f5be1407063a9b856bfcf1db30454536f1af9af348cd2fc042af4",
-      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\rejects_sorryax.lean:3: sorryAx trust token :: theorem meta_sorryax_evasion : False := @sorryAx False true\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: FAIL",
+      "duration_seconds": 0.303,
+      "stdout_sha256": "8bfa6bd6b2b11e1dfa946cae1122db0c097ba16583c0194b4d5e368721a020ee",
+      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\rejects_sorryax.lean:3: sorryAx trust token :: theorem meta_sorryax_evasion : False := @sorryAx False true\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: FAIL",
       "stderr_tail": "",
       "expect": [
         "verdict: FAIL",
@@ -106,7 +106,7 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/strict_sorryax.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/strict/rejects_sorryax.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/strict/rejects_sorryax.lean",
           "sha256": "d46b73a1dd347e206c8594bf1772d53ee9f111102bb97861e645397494009a18",
           "role": "fixture"
         }
@@ -123,15 +123,15 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
         "check",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\rejects_private_axiom.lean"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\rejects_private_axiom.lean"
       ],
       "cwd": ".",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.31,
-      "stdout_sha256": "de89d9a842b4a06407761a4de6d6a671dbae55ce50d41687e286a4138a860d01",
-      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\strict\\rejects_private_axiom.lean:3: axiom trust token :: private axiom meta_private_cheat : False\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: FAIL",
+      "duration_seconds": 0.301,
+      "stdout_sha256": "e5097d59e138af20533277340273b663a70aa4b1cf2369ad19a5bdd78ad489e6",
+      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\strict\\rejects_private_axiom.lean:3: axiom trust token :: private axiom meta_private_cheat : False\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: FAIL",
       "stderr_tail": "",
       "expect": [
         "verdict: FAIL",
@@ -141,7 +141,7 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/strict_private_axiom.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/strict/rejects_private_axiom.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/strict/rejects_private_axiom.lean",
           "sha256": "21205a1f5f01d3e7440961a72661635bcf8dcb2ad1b31c028e3144c5d935900c",
           "role": "fixture"
         }
@@ -158,9 +158,9 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\substantiveness_gate.py",
         "--surface",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\substantiveness\\vacuous",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\substantiveness\\vacuous",
         "--out-dir",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\substantiveness\\out_vacuous",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\substantiveness\\out_vacuous",
         "--no-waivers",
         "--no-report"
       ],
@@ -168,7 +168,7 @@
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.247,
+      "duration_seconds": 0.236,
       "stdout_sha256": "9685507152ca14f3af125d1c5a16f411faf66f76475d465db709d04a857850f4",
       "stdout_tail": "substantiveness: files=1 decls=1 HIGH=1 MEDIUM=0 LOW=0 waived=0 z3=on verdict=FAIL",
       "stderr_tail": "",
@@ -181,7 +181,7 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/subst_vacuous.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/substantiveness/vacuous/Vacuous.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/substantiveness/vacuous/Vacuous.lean",
           "sha256": "5abbbaeb190dd3085e666c073da14e2183cc2432d11f69cad5325813f7efcba3",
           "role": "fixture"
         }
@@ -198,9 +198,9 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\substantiveness_gate.py",
         "--surface",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\substantiveness\\substantive",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\substantiveness\\substantive",
         "--out-dir",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\substantiveness\\out_substantive",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\substantiveness\\out_substantive",
         "--no-waivers",
         "--no-report"
       ],
@@ -208,7 +208,7 @@
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 0.276,
+      "duration_seconds": 0.272,
       "stdout_sha256": "6faff818cc593590ba7d57e9003427bd567c7da92f88f84522ab1b3c2fc2f7cd",
       "stdout_tail": "substantiveness: files=1 decls=2 HIGH=0 MEDIUM=0 LOW=0 waived=0 z3=on verdict=PASS",
       "stderr_tail": "",
@@ -222,7 +222,7 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/subst_substantive.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/substantiveness/substantive/Substantive.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/substantiveness/substantive/Substantive.lean",
           "sha256": "a4ddb179cbcc155b1828a30615b57f52f11031f1cdcdfc29be79d571ac936e0c",
           "role": "fixture"
         }
@@ -239,9 +239,9 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\substantiveness_gate.py",
         "--surface",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\substantiveness\\constant",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\substantiveness\\constant",
         "--out-dir",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\substantiveness\\out_constant",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\substantiveness\\out_constant",
         "--no-waivers",
         "--no-report",
         "--strict"
@@ -250,7 +250,7 @@
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.267,
+      "duration_seconds": 0.229,
       "stdout_sha256": "f0269905d3b2673f820f7a8db71c0f7a843fda262273f27595d90a0d0c5f109b",
       "stdout_tail": "substantiveness: files=1 decls=1 HIGH=0 MEDIUM=1 LOW=0 waived=0 z3=on verdict=FAIL",
       "stderr_tail": "",
@@ -263,7 +263,7 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/subst_constant.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/substantiveness/constant/Constant.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/substantiveness/constant/Constant.lean",
           "sha256": "b0d2ba5ad5e7c021ba0b64c09ea2a4bdf612a61c7a7eda233f70d9a8f0e8d16a",
           "role": "fixture"
         }
@@ -280,17 +280,17 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\readme_theorem_audit.py",
         "--readme",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\theorem_readme_present.md",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\theorem_readme_present.md",
         "--surface",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\surface",
         "--out-dir",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\out_theorem_readme_present"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\out_theorem_readme_present"
       ],
       "cwd": ".",
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 0.154,
+      "duration_seconds": 0.155,
       "stdout_sha256": "0acd2d21633e5c639036648780ab7a90e63810413f532d497025261884776930",
       "stdout_tail": "cited=1 resolved=1 missing=0",
       "stderr_tail": "",
@@ -302,13 +302,13 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/theorem_present.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/theorem_audit/surface/Surface.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/theorem_audit/surface/Surface.lean",
           "sha256": "aecbee15be86ec91061e8da09e1c377206386be0bf70900146e6a746965a3b57",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/theorem_readme_present.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/theorem_audit/theorem_readme_present.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/theorem_audit/theorem_readme_present.md",
           "sha256": "169457b64debed2dd1f699654bec888f1746edfa24811ad37a723f4eaef971f3",
           "role": "fixture"
         }
@@ -325,17 +325,17 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\readme_theorem_audit.py",
         "--readme",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\theorem_readme_missing.md",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\theorem_readme_missing.md",
         "--surface",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\surface",
         "--out-dir",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\out_theorem_readme_missing"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\out_theorem_readme_missing"
       ],
       "cwd": ".",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.163,
+      "duration_seconds": 0.143,
       "stdout_sha256": "1c790ea66a296458a01d48031f0ae45c526ba67038de17422c54993c7ac03ac6",
       "stdout_tail": "cited=1 resolved=0 missing=1\nMISSING: meta_missing_theorem",
       "stderr_tail": "",
@@ -346,13 +346,13 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/theorem_present.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/theorem_audit/surface/Surface.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/theorem_audit/surface/Surface.lean",
           "sha256": "aecbee15be86ec91061e8da09e1c377206386be0bf70900146e6a746965a3b57",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/theorem_readme_missing.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/theorem_audit/theorem_readme_missing.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/theorem_audit/theorem_readme_missing.md",
           "sha256": "1fbdd64424e0205e0e767cf803ad677e873f764ecd3efec22a326651fada66c2",
           "role": "fixture"
         }
@@ -369,17 +369,17 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\readme_theorem_audit.py",
         "--readme",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\theorem_readme_negative.md",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\theorem_readme_negative.md",
         "--surface",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\surface",
         "--out-dir",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\theorem_audit\\out_theorem_readme_negative"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\theorem_audit\\out_theorem_readme_negative"
       ],
       "cwd": ".",
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 0.152,
+      "duration_seconds": 0.141,
       "stdout_sha256": "571fda49c1dbec8b06039f55ee7e309a8464bc0585814324b36f8c5c360a5bb6",
       "stdout_tail": "cited=0 resolved=0 missing=0",
       "stderr_tail": "",
@@ -391,13 +391,13 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/theorem_present.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/theorem_audit/surface/Surface.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/theorem_audit/surface/Surface.lean",
           "sha256": "aecbee15be86ec91061e8da09e1c377206386be0bf70900146e6a746965a3b57",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/theorem_readme_negative.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/theorem_audit/theorem_readme_negative.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/theorem_audit/theorem_readme_negative.md",
           "sha256": "4abf888fa7c461d8487fa2372c514c23a206b1068301d7923860e5eb61f79efa",
           "role": "fixture"
         }
@@ -412,13 +412,13 @@
       "note": "A cited file that type-checks must be accepted.",
       "command": [
         "C:\\Python314\\python.exe",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\readme_lean\\accepts_compiling_file\\tools\\readme_lean_audit.py"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\readme_lean\\accepts_compiling_file\\tools\\readme_lean_audit.py"
       ],
-      "cwd": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/accepts_compiling_file",
+      "cwd": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/accepts_compiling_file",
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 1.606,
+      "duration_seconds": 1.408,
       "stdout_sha256": "b6f42a88742b7ccf57221ba044bdc10329359abb9a32d5e93d8f95d458942880",
       "stdout_tail": "cited_unique_files=1\nunresolved_citations=0\ncounts={'PASS': 1}",
       "stderr_tail": "",
@@ -430,25 +430,25 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/lean_readme_good.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/accepts_compiling_file/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/accepts_compiling_file/README.MD",
           "sha256": "5dabdda16729c65fd0b2f2c161d33f0a1ebbe6cc047e582b7603576c630a49ed",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/lean_lakefile.toml",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/accepts_compiling_file/lean/lakefile.toml",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/accepts_compiling_file/lean/lakefile.toml",
           "sha256": "fd3713564a3f9fc3b5e2c43e23dac3840a307bd62ec47357aabb19a80479d82c",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/lean_good.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/accepts_compiling_file/lean/Good.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/accepts_compiling_file/lean/Good.lean",
           "sha256": "8f77ead8dbb0e1a2cea0d354e4ab884d18edda5cd875da48b2d793d861b31bd5",
           "role": "fixture"
         },
         {
           "source": "tools/readme_lean_audit.py",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/accepts_compiling_file/tools/readme_lean_audit.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/accepts_compiling_file/tools/readme_lean_audit.py",
           "sha256": "4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112",
           "role": "gate_copy"
         }
@@ -463,13 +463,13 @@
       "note": "A cited file that exists but does not compile must fail.",
       "command": [
         "C:\\Python314\\python.exe",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\readme_lean\\rejects_noncompiling_file\\tools\\readme_lean_audit.py"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\readme_lean\\rejects_noncompiling_file\\tools\\readme_lean_audit.py"
       ],
-      "cwd": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_noncompiling_file",
+      "cwd": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_noncompiling_file",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 1.496,
+      "duration_seconds": 1.378,
       "stdout_sha256": "ae1be4112d114968702d72ccb0f9f2b6943704fa690f796b5532f233ddc35da7",
       "stdout_tail": "cited_unique_files=1\nunresolved_citations=0\ncounts={'FAIL': 1}\nFAIL: lean\\Bad.lean",
       "stderr_tail": "",
@@ -480,25 +480,25 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/lean_readme_bad.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_noncompiling_file/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_noncompiling_file/README.MD",
           "sha256": "fec707ff9e8c406b23de7a4a26b4660a7081c2ced70b2786e9f823b731dbbe78",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/lean_lakefile.toml",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_noncompiling_file/lean/lakefile.toml",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_noncompiling_file/lean/lakefile.toml",
           "sha256": "fd3713564a3f9fc3b5e2c43e23dac3840a307bd62ec47357aabb19a80479d82c",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/lean_bad.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_noncompiling_file/lean/Bad.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_noncompiling_file/lean/Bad.lean",
           "sha256": "27e33b820b70e4a29d09f101c2592be9e806674c60a672e55931aae03579e1f4",
           "role": "fixture"
         },
         {
           "source": "tools/readme_lean_audit.py",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_noncompiling_file/tools/readme_lean_audit.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_noncompiling_file/tools/readme_lean_audit.py",
           "sha256": "4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112",
           "role": "gate_copy"
         }
@@ -513,13 +513,13 @@
       "note": "A cited file that does not exist must fail.",
       "command": [
         "C:\\Python314\\python.exe",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\readme_lean\\rejects_missing_file\\tools\\readme_lean_audit.py"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\readme_lean\\rejects_missing_file\\tools\\readme_lean_audit.py"
       ],
-      "cwd": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_missing_file",
+      "cwd": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_missing_file",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.185,
+      "duration_seconds": 0.179,
       "stdout_sha256": "f32e19976bf13606637b95fe8d85e2bddaa6e73d4b849ee2248765524c79a1b3",
       "stdout_tail": "cited_unique_files=0\nunresolved_citations=1\ncounts={}",
       "stderr_tail": "",
@@ -530,13 +530,13 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/lean_readme_missing.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_missing_file/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_missing_file/README.MD",
           "sha256": "12e5a7219394b513b624ba945749e43fb234403645126bd30858b9abb0a85c8d",
           "role": "fixture"
         },
         {
           "source": "tools/readme_lean_audit.py",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/readme_lean/rejects_missing_file/tools/readme_lean_audit.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/readme_lean/rejects_missing_file/tools/readme_lean_audit.py",
           "sha256": "4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112",
           "role": "gate_copy"
         }
@@ -553,13 +553,13 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\manifest_verify.py",
         "--root",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\ledger\\matching"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\ledger\\matching"
       ],
       "cwd": ".",
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 0.141,
+      "duration_seconds": 0.191,
       "stdout_sha256": "b3194cf5fdff7a7bf0022cb004e22187c5692a4c0058e5c937588ac132bce62d",
       "stdout_tail": "[1] manifest parsed: 4 entries\n[2] unique normalized keys: 4 (duplicates: 0)\n[3/4] verifying existence and canonical SHA-256 for every recorded path...\n[4] hashes checked: 4; mismatched: 0\n[5] files on disk not recorded in manifest: 0\n[6] manifest.json SHA-256 (raw)       = df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72\n    manifest.json SHA-256 (CRLF->LF)   = df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72\n[7] README.MD seal: OK\n    elapsed: 0.0s\n\nSUMMARY: recorded=4 duplicate_keys=0 missing=0 mismatched=0 bad_digest=0 unpinned=0 readme_stale=0\nVERDICT: PASS",
       "stderr_tail": "",
@@ -571,38 +571,38 @@
       "expect_regex": [],
       "fixtures": [
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/data/input.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/data/input.txt",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/data/input.txt",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/data/input.txt",
           "sha256": "0deef55dccd3953ae0303ce4b4dda066799a3b86cd2bbcffe17cdea9c055b716",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/lean/Probe.lean",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/lean/Probe.lean",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/lean/Probe.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/lean/Probe.lean",
           "sha256": "ceb01474a2417301f98a6fde62253eacd1ae5a415c0bd14bd5e666300424a406",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/manifest.json",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/manifest.json",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/manifest.json",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/manifest.json",
           "sha256": "df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/notes.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/notes.md",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/notes.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/notes.md",
           "sha256": "51617a37d6a12ddf215367e5c7310f7d63c8993c144922d7fd7a13a51af92294",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/pkg/mod.py",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/pkg/mod.py",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/pkg/mod.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/pkg/mod.py",
           "sha256": "61ba1654f56e8634debcfe7d757c3f917e2067af4a258ed77f38d67277e163bf",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/README.MD",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/matching/README.MD",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/matching/README.MD",
           "sha256": "ab0ca8fcad246b59ee1517bd4de7b5b567d8a7e672d92a504f14b29981df0d6d",
           "role": "mini_repo"
         }
@@ -619,13 +619,13 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\manifest_verify.py",
         "--root",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\ledger\\mutated"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\ledger\\mutated"
       ],
       "cwd": ".",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.148,
+      "duration_seconds": 0.144,
       "stdout_sha256": "1969d0bc0dfc48cc14115c594b7e8b6a52761c2f0be6d9cfdae9874e9d25e4c6",
       "stdout_tail": "[1] manifest parsed: 4 entries\n[2] unique normalized keys: 4 (duplicates: 0)\n[3/4] verifying existence and canonical SHA-256 for every recorded path...\n[4] hashes checked: 4; mismatched: 1\n[5] files on disk not recorded in manifest: 0\n[6] manifest.json SHA-256 (raw)       = df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72\n    manifest.json SHA-256 (CRLF->LF)   = df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72\n[7] README.MD seal: OK\n    elapsed: 0.0s\n\nMISMATCHED (1):\n    pkg/mod.py\n      recorded 61ba1654f56e8634debcfe7d757c3f917e2067af4a258ed77f38d67277e163bf\n      actual   12fd8bf90279b25840eeb747da488d628904c249e4e62fcbb5e7d5908646bf58\n\nSUMMARY: recorded=4 duplicate_keys=0 missing=0 mismatched=1 bad_digest=0 unpinned=0 readme_stale=0\nVERDICT: FAIL",
       "stderr_tail": "",
@@ -636,38 +636,38 @@
       "expect_regex": [],
       "fixtures": [
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/data/input.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/data/input.txt",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/data/input.txt",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/data/input.txt",
           "sha256": "0deef55dccd3953ae0303ce4b4dda066799a3b86cd2bbcffe17cdea9c055b716",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/lean/Probe.lean",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/lean/Probe.lean",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/lean/Probe.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/lean/Probe.lean",
           "sha256": "ceb01474a2417301f98a6fde62253eacd1ae5a415c0bd14bd5e666300424a406",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/manifest.json",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/manifest.json",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/manifest.json",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/manifest.json",
           "sha256": "df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/notes.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/notes.md",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/notes.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/notes.md",
           "sha256": "51617a37d6a12ddf215367e5c7310f7d63c8993c144922d7fd7a13a51af92294",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/pkg/mod.py",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/pkg/mod.py",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/pkg/mod.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/pkg/mod.py",
           "sha256": "9270570b787084f8a2f2c3b94576aa5dff901f086d004b52dbcc438d597c4014",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/README.MD",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/mutated/README.MD",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/mutated/README.MD",
           "sha256": "ab0ca8fcad246b59ee1517bd4de7b5b567d8a7e672d92a504f14b29981df0d6d",
           "role": "mini_repo"
         }
@@ -685,13 +685,13 @@
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\mcp\\t2n\\core\\repokeeper.py",
         "--verify",
         "--root",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\ledger\\repokeeper_clean"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\ledger\\repokeeper_clean"
       ],
       "cwd": ".",
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 0.119,
+      "duration_seconds": 0.116,
       "stdout_sha256": "3f0ef9e8be9df5d787adf89bee6c82851f09c946e1f755da1ea768263a9981c5",
       "stdout_tail": "checked:   4\nmissing:   0\nmismatch:  0\nunpinned:  0\nreadme:    OK\nVERDICT: PASS",
       "stderr_tail": "",
@@ -703,38 +703,38 @@
       "expect_regex": [],
       "fixtures": [
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/data/input.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/data/input.txt",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/data/input.txt",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/data/input.txt",
           "sha256": "0deef55dccd3953ae0303ce4b4dda066799a3b86cd2bbcffe17cdea9c055b716",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/lean/Probe.lean",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/lean/Probe.lean",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/lean/Probe.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/lean/Probe.lean",
           "sha256": "ceb01474a2417301f98a6fde62253eacd1ae5a415c0bd14bd5e666300424a406",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/manifest.json",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/manifest.json",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/manifest.json",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/manifest.json",
           "sha256": "df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/notes.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/notes.md",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/notes.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/notes.md",
           "sha256": "51617a37d6a12ddf215367e5c7310f7d63c8993c144922d7fd7a13a51af92294",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/pkg/mod.py",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/pkg/mod.py",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/pkg/mod.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/pkg/mod.py",
           "sha256": "61ba1654f56e8634debcfe7d757c3f917e2067af4a258ed77f38d67277e163bf",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/README.MD",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_clean/README.MD",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_clean/README.MD",
           "sha256": "ab0ca8fcad246b59ee1517bd4de7b5b567d8a7e672d92a504f14b29981df0d6d",
           "role": "mini_repo"
         }
@@ -752,13 +752,13 @@
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\mcp\\t2n\\core\\repokeeper.py",
         "--verify",
         "--root",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\ledger\\repokeeper_dirty"
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\ledger\\repokeeper_dirty"
       ],
       "cwd": ".",
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.132,
+      "duration_seconds": 0.116,
       "stdout_sha256": "2e55ee9e47a10dca8057647c97c2f32ce7c4321cee196580e9cc4ffcdca5fe6c",
       "stdout_tail": "checked:   4\nmissing:   0\nmismatch:  1\nunpinned:  1\n  MISMATCH: data/input.txt\n  UNPINNED: extra.txt\nreadme:    OK\nVERDICT: FAIL",
       "stderr_tail": "",
@@ -770,45 +770,104 @@
       "expect_regex": [],
       "fixtures": [
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/data/input.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/data/input.txt",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/data/input.txt",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/data/input.txt",
           "sha256": "cd99c22e5dca27ea24008e892b805cb7b4dcbac1989aeb9f3c395642b5ebd474",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/extra.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/extra.txt",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/extra.txt",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/extra.txt",
           "sha256": "3760c297f31e883e196ccf32a3ff036c3af3ce4202ed3b765b836c50f098877b",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/lean/Probe.lean",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/lean/Probe.lean",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/lean/Probe.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/lean/Probe.lean",
           "sha256": "ceb01474a2417301f98a6fde62253eacd1ae5a415c0bd14bd5e666300424a406",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/manifest.json",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/manifest.json",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/manifest.json",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/manifest.json",
           "sha256": "df02c363cb9397cdbe0daa941ab3ddbaa0f0471845e4f2ceb23713e029d7ab72",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/notes.md",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/notes.md",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/notes.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/notes.md",
           "sha256": "51617a37d6a12ddf215367e5c7310f7d63c8993c144922d7fd7a13a51af92294",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/pkg/mod.py",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/pkg/mod.py",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/pkg/mod.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/pkg/mod.py",
           "sha256": "61ba1654f56e8634debcfe7d757c3f917e2067af4a258ed77f38d67277e163bf",
           "role": "mini_repo"
         },
         {
-          "source": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/README.MD",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/ledger/repokeeper_dirty/README.MD",
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_dirty/README.MD",
           "sha256": "ab0ca8fcad246b59ee1517bd4de7b5b567d8a7e672d92a504f14b29981df0d6d",
+          "role": "mini_repo"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "repokeeper.preserves_witness_digest_on_prose_seals",
+      "gate": "mcp/t2n/core/repokeeper.py --reseal",
+      "kind": "control",
+      "note": "A prose line containing the verb `seals` and a witness SHA-256 must keep that digest; only the explicit ledger-signature line may be rewritten to the new manifest digest.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\mcp\\t2n\\core\\repokeeper.py",
+        "--reseal",
+        "--root",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\ledger\\repokeeper_witness_digest"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "exit": 0,
+      "timed_out": false,
+      "duration_seconds": 0.137,
+      "stdout_sha256": "41192c1d1886dfaccd8ffa9c3702a38e9baaa8973403d8fd6f2eeb5baabda3d4",
+      "stdout_tail": "SEALED: manifest.json rewritten with 4 rows in 0.0s\nREADME synced: 4 rows, seal df02c363cb9397cd...",
+      "stderr_tail": "",
+      "expect": [
+        "README synced:"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/data/input.txt",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/data/input.txt",
+          "sha256": "0deef55dccd3953ae0303ce4b4dda066799a3b86cd2bbcffe17cdea9c055b716",
+          "role": "mini_repo"
+        },
+        {
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/lean/Probe.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/lean/Probe.lean",
+          "sha256": "ceb01474a2417301f98a6fde62253eacd1ae5a415c0bd14bd5e666300424a406",
+          "role": "mini_repo"
+        },
+        {
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/notes.md",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/notes.md",
+          "sha256": "51617a37d6a12ddf215367e5c7310f7d63c8993c144922d7fd7a13a51af92294",
+          "role": "mini_repo"
+        },
+        {
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/pkg/mod.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/pkg/mod.py",
+          "sha256": "61ba1654f56e8634debcfe7d757c3f917e2067af4a258ed77f38d67277e163bf",
+          "role": "mini_repo"
+        },
+        {
+          "source": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/README.MD",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/ledger/repokeeper_witness_digest/README.MD",
+          "sha256": "1cc190ed46e98d90b7c619e5583e5d7126c92922e2dfa096c2e4437c91280f5b",
           "role": "mini_repo"
         }
       ],
@@ -824,7 +883,7 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\audit_hardcoded_nodes.py",
         "--root",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\hardcoded_nodes\\bypass",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\hardcoded_nodes\\bypass",
         "--py-target",
         "surfaces/bypass.py",
         "--lean-dir",
@@ -834,9 +893,9 @@
       "expected_exit": 1,
       "exit": 1,
       "timed_out": false,
-      "duration_seconds": 0.135,
-      "stdout_sha256": "51af56ebd9db4599c5165e7622d459df6768ceecfb0eb46d2809769873dfdc08",
-      "stdout_tail": "[HARDENED AUDITOR] Python AST scan + Lean corpus scan\n[HARDENED AUDITOR] python targets: 1\n[HARDENED AUDITOR] lean certificates: 1\n[AUDIT ALERT] 2 finding(s):\n  File: D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\hardcoded_nodes\\bypass\\surfaces\\bypass.py | Location: bypassed_gate | Detail: Constant return: True\n  File: D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\hardcoded_nodes\\bypass\\surfaces\\bypass.py | Location: static_threshold | Detail: Constant return: 0",
+      "duration_seconds": 0.132,
+      "stdout_sha256": "ff87e3cdd0cca07a9e37ac9c8ca8dcd2d7d2a38cf244b93a130866f81252314b",
+      "stdout_tail": "[HARDENED AUDITOR] Python AST scan + Lean corpus scan\n[HARDENED AUDITOR] python targets: 1\n[HARDENED AUDITOR] lean certificates: 1\n[AUDIT ALERT] 2 finding(s):\n  File: D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\hardcoded_nodes\\bypass\\surfaces\\bypass.py | Location: bypassed_gate | Detail: Constant return: True\n  File: D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\hardcoded_nodes\\bypass\\surfaces\\bypass.py | Location: static_threshold | Detail: Constant return: 0",
       "stderr_tail": "",
       "expect": [
         "[AUDIT ALERT] 2 finding(s)",
@@ -847,13 +906,13 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/hardcode_bypass.py.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/hardcoded_nodes/bypass/surfaces/bypass.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/hardcoded_nodes/bypass/surfaces/bypass.py",
           "sha256": "87f32ef79bf377a1908e9dbd52ee1304e8724296cce616bb6e61e4c9c092babc",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/mini_repo/lean/Probe.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/hardcoded_nodes/bypass/lean/Probe.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/hardcoded_nodes/bypass/lean/Probe.lean",
           "sha256": "ceb01474a2417301f98a6fde62253eacd1ae5a415c0bd14bd5e666300424a406",
           "role": "fixture"
         }
@@ -870,7 +929,7 @@
         "C:\\Python314\\python.exe",
         "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\audit_hardcoded_nodes.py",
         "--root",
-        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T081950Z-5822ccbc\\hardcoded_nodes\\dynamic",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T120903Z-2c753125\\hardcoded_nodes\\dynamic",
         "--py-target",
         "surfaces/dynamic.py",
         "--lean-dir",
@@ -880,7 +939,7 @@
       "expected_exit": 0,
       "exit": 0,
       "timed_out": false,
-      "duration_seconds": 0.141,
+      "duration_seconds": 0.151,
       "stdout_sha256": "c345aa5ad4e893120fab874560e77f9f2b06e18a3cea7b7fbfa6b8a3249d18d1",
       "stdout_tail": "[HARDENED AUDITOR] Python AST scan + Lean corpus scan\n[HARDENED AUDITOR] python targets: 1\n[HARDENED AUDITOR] lean certificates: 1\n[AUDIT SUCCESS] No static seals, placeholders, or constant returns detected.",
       "stderr_tail": "",
@@ -893,13 +952,13 @@
       "fixtures": [
         {
           "source": "tools/meta_audit/fixtures/hardcode_dynamic.py.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/hardcoded_nodes/dynamic/surfaces/dynamic.py",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/hardcoded_nodes/dynamic/surfaces/dynamic.py",
           "sha256": "84f4b9a26fd69c79ac8be8903a9d01e377ace37ac5bbe9a61f765b226832a4a4",
           "role": "fixture"
         },
         {
           "source": "tools/meta_audit/fixtures/mini_repo/lean/Probe.lean.txt",
-          "materialized": "staging/meta_audit/runs/20261201T081950Z-5822ccbc/hardcoded_nodes/dynamic/lean/Probe.lean",
+          "materialized": "staging/meta_audit/runs/20261201T120903Z-2c753125/hardcoded_nodes/dynamic/lean/Probe.lean",
           "sha256": "ceb01474a2417301f98a6fde62253eacd1ae5a415c0bd14bd5e666300424a406",
           "role": "fixture"
         }
@@ -943,7 +1002,7 @@
     },
     {
       "path": "mcp/t2n/core/repokeeper.py",
-      "sha256": "cd32a38abe6ef598feb42f0ae319c6724e107cffdb266ca2581e779222557e85"
+      "sha256": "100b585e5cfa5fd08da640ebcb3aacd8275bc4dbc51092e51e551b5b2218cdc2"
     },
     {
       "path": "tools/audit_hardcoded_nodes.py",
@@ -975,20 +1034,26 @@
     {
       "gate": "mcp/t2n/core/repokeeper.py --verify; manifest_verify.py",
       "boundary": "The positive mini-repository ledgers are written by repokeeper.py --reseal, so they prove that the sealer and the verifier agree; they do not prove that the digest algorithm matches an external specification. The negative cases mutate the tree after sealing, so rejection does not depend on the sealer being correct."
+    },
+    {
+      "gate": "mcp/t2n/core/repokeeper.py",
+      "boundary": "The seal-line predicate recognises explicit anchors only: the `Definitive Verified Ledger Signature` marker, lines beginning with `Manifest:` or `Manifest seal`, and `Manifest ... locked` lines. A prose sentence that deliberately begins with one of those anchors and carries an unrelated digest would still be rewritten. The Amendment A2 regression case pins the ordinary verb-`seals` prose form, not that adversarial phrasing."
     }
   ],
   "method_notes": [
     "Every case invokes the real gate as a subprocess with sys.executable; the driver never imports the gate's decision logic.",
     "Fixtures are stored as inert templates (`.lean.txt`, `.py.txt`, `.md`) under `tools/meta_audit/fixtures/`, materialized under staging/meta_audit/runs/<id>/ and deleted after the run. No trust-token fixture is ever stored as a .lean file in the pinned tree.",
     "The mini repositories are sealed by the real `repokeeper.py --reseal --root`; the receipt hashes the tree after any post-seal mutation, so it pins the state the gate actually saw.",
-    "The engine canary re-runs the comparator with an inverted exit code and an injected impossible token; it must report both mismatches."
+    "The engine canary re-runs the comparator with an inverted exit code and an injected impossible token; it must report both mismatches.",
+    "The reseal-preservation case records the pre-seal tree and asserts the post-seal README: the prose witness digest is preserved, the placeholder seal is replaced, and the new seal equals the manifest digest computed from the sealed bytes."
   ],
   "summary": {
-    "cases": 19,
-    "passed": 19,
+    "cases": 20,
+    "passed": 20,
     "failed": 0,
     "not_covered": 0,
     "gates_covered": [
+      "mcp/t2n/core/repokeeper.py --reseal",
       "mcp/t2n/core/repokeeper.py --verify",
       "tools/audit_hardcoded_nodes.py",
       "tools/omega_audit/gate_strict.py",

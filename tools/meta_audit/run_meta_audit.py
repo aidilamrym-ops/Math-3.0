@@ -42,6 +42,7 @@ import subprocess
 import sys
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -133,6 +134,18 @@ KNOWN_BOUNDARIES = [
             "depend on the sealer being correct."
         ),
     },
+    {
+        "gate": "mcp/t2n/core/repokeeper.py",
+        "boundary": (
+            "The seal-line predicate recognises explicit anchors only: the "
+            "`Definitive Verified Ledger Signature` marker, lines beginning with "
+            "`Manifest:` or `Manifest seal`, and `Manifest ... locked` lines. A "
+            "prose sentence that deliberately begins with one of those anchors and "
+            "carries an unrelated digest would still be rewritten. The Amendment A2 "
+            "regression case pins the ordinary verb-`seals` prose form, not that "
+            "adversarial phrasing."
+        ),
+    },
 ]
 
 METHOD_NOTES = [
@@ -147,6 +160,10 @@ METHOD_NOTES = [
     "the gate actually saw.",
     "The engine canary re-runs the comparator with an inverted exit code and an "
     "injected impossible token; it must report both mismatches.",
+    "The reseal-preservation case records the pre-seal tree and asserts the "
+    "post-seal README: the prose witness digest is preserved, the placeholder "
+    "seal is replaced, and the new seal equals the manifest digest computed from "
+    "the sealed bytes.",
 ]
 
 
@@ -171,10 +188,20 @@ class Case:
     fixtures: list[Fixture] = field(default_factory=list)
     note: str = ""
     kind: str = "control"
+    post_check: Callable[[], list[str]] | None = field(default=None, repr=False)
 
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def canonical_digest(path: Path) -> str:
+    """SHA-256 with CRLF collapsed to LF (the sealer's documented convention)."""
+    hasher = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            hasher.update(block.replace(b"\r\n", b"\n"))
+    return hasher.hexdigest()
 
 
 def rel(path: Path) -> str:
@@ -543,6 +570,54 @@ def build_cases(run_dir: Path) -> list[Case]:
         )
     )
 
+    # Regression (Amendment A2): a prose sentence that says "seals" and carries
+    # a witness SHA-256 must keep that digest; only the explicit ledger-signature
+    # anchor may be rewritten.
+    witness_digest = (
+        "0561f46a70ef94a08c5ea00ff19ec256f4e7f7a99d6a0925b820b334b1015a4f"
+    )
+    witness_repo = ledger_dir / "repokeeper_witness_digest"
+    for source_rel, dest_rel in MINI_REPO_FILES:
+        if dest_rel == "README.MD":
+            continue
+        materialize(FIXTURES / source_rel, witness_repo / dest_rel)
+    materialize(
+        FIXTURES / "repokeeper_witness_digest.md", witness_repo / "README.MD"
+    )
+
+    def witness_digest_post_check() -> list[str]:
+        problems: list[str] = []
+        readme_text = (witness_repo / "README.MD").read_text(encoding="utf-8")
+        manifest_path = witness_repo / "manifest.json"
+        if not manifest_path.is_file():
+            return ["reseal did not create manifest.json"]
+        digest = canonical_digest(manifest_path)
+        if witness_digest not in readme_text:
+            problems.append("prose witness digest was overwritten by reseal")
+        if "0" * 64 in readme_text:
+            problems.append("manifest seal placeholder was not updated")
+        if digest not in readme_text:
+            problems.append("README seal does not match the manifest digest")
+        return problems
+
+    cases.append(
+        Case(
+            case_id="repokeeper.preserves_witness_digest_on_prose_seals",
+            gate="mcp/t2n/core/repokeeper.py --reseal",
+            argv=[PY, str(REPOKEEPER), "--reseal", "--root", str(witness_repo)],
+            cwd=ROOT,
+            expected_exit=0,
+            expect=("README synced:",),
+            fixtures=hash_tree(witness_repo),
+            note=(
+                "A prose line containing the verb `seals` and a witness SHA-256 "
+                "must keep that digest; only the explicit ledger-signature line "
+                "may be rewritten to the new manifest digest."
+            ),
+            post_check=witness_digest_post_check,
+        )
+    )
+
     # --- audit_hardcoded_nodes.py: constant returns ------------------------
     hard_dir = run_dir / "hardcoded_nodes"
     bypass_root = hard_dir / "bypass"
@@ -684,6 +759,8 @@ def check(result: dict, case: Case, combined: str) -> list[str]:
     for token in case.absent:
         if token in combined:
             problems.append(f"unexpected output token {token!r}")
+    if case.post_check is not None:
+        problems.extend(case.post_check())
     return problems
 
 

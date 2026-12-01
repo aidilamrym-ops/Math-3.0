@@ -659,7 +659,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Erdős–Straus bounded Mordell scope boundary:** `erdos_straus_mordell_primes_up_to_10000` seals the 27 Mordell-class primes `p ≤ 10000` with exact division-free witnesses, and `erdos_straus_all_integers_up_to_10000` is a FORMAL_FINITE_THEOREM: `∀ n, 2 ≤ n → n ≤ 10000 → IsErdosStrausDecomposable n`. Every integer in the range is handled either by a non-Mordell prime divisor (mod-840 coverage) or by scaling a witness from a Mordell-class prime factor. This is a 50× range upgrade over the legacy `n ≤ 200` certificate; it is not evidence for the unbounded conjecture, and `∀ n ≥ 2, IsErdosStrausDecomposable n` remains **OPEN**.
 
-**Erdős–Straus 100k Mordell scope boundary:** `erdos_straus_mordell_primes_up_to_100000` seals the 273 Mordell-class primes `p ≤ 100000` with exact division-free witnesses (witness receipt `reports/erdos_straus_mordell_primes_100k.json` records the witness-list digest and exactness flag), and `erdos_straus_all_integers_up_to_100000` is a FORMAL_FINITE_THEOREM: `∀ n, 2 ≤ n → n ≤ 100000 → IsErdosStrausDecomposable n`. Every integer in the range is handled either by a non-Mordell prime divisor (mod-840 coverage) or by scaling a witness from a Mordell-class prime factor. This is a 10× range upgrade over the `n ≤ 10000` certificate and 500× over the legacy `n ≤ 200` certificate; it is not evidence for the unbounded conjecture, and `∀ n ≥ 2, IsErdosStrausDecomposable n` remains **OPEN**. Population-scoped mutation evidence for this file only: 3 witness-coordinate mutants (`x` of `p = 1009`, `y` of `p = 2521`, `z` of `p = 99961`) and 3 range-bound mutants (`hn100 → True`, `hn100 → 100001`, `hp_le → True`) were all KILLED (6/6, 0 TIMEOUT), and the standard first-hypothesis pass killed 8/8 declarations; these counts do not extend to the 526-file surface.
+**Erdős–Straus 100k Mordell scope boundary:** `erdos_straus_mordell_primes_up_to_100000` seals the 273 Mordell-class primes `p ≤ 100000` with exact division-free witnesses (witness digest `0561f46a70ef94a08c5ea00ff19ec256f4e7f7a99d6a0925b820b334b1015a4f`; receipt `reports/erdos_straus_mordell_primes_100k.json`), and `erdos_straus_all_integers_up_to_100000` is a FORMAL_FINITE_THEOREM: `∀ n, 2 ≤ n → n ≤ 100000 → IsErdosStrausDecomposable n`. Every integer in the range is handled either by a non-Mordell prime divisor (mod-840 coverage) or by scaling a witness from a Mordell-class prime factor. This is a 10× range upgrade over the `n ≤ 10000` certificate and 500× over the legacy `n ≤ 200` certificate; it is not evidence for the unbounded conjecture, and `∀ n ≥ 2, IsErdosStrausDecomposable n` remains **OPEN**. Population-scoped mutation evidence for this file only: 3 witness-coordinate mutants (`x` of `p = 1009`, `y` of `p = 2521`, `z` of `p = 99961`) and 3 range-bound mutants (`hn100 → True`, `hn100 → 100001`, `hp_le → True`) were all KILLED (6/6, 0 TIMEOUT), and the standard first-hypothesis pass killed 8/8 declarations; these counts do not extend to the 526-file surface.
 
 **Gilbreath scope boundary:** `gilbreath_parity_preservation_general` is a structural FORMAL_GENERAL_THEOREM: if `xs = 2 :: x :: rest` with odd x and every element of `rest` odd, then one `gilbreathStep` has an odd leading entry and every trailing entry even. `gilbreath_first_20_primes` is a FORMAL_FINITE_THEOREM verifying that all 19 iterated absolute-difference rows of the first 20 primes have leading entry 1. This one-step parity lock does not force the leading entry to remain 1. The full Gilbreath Conjecture (`∀ n ≥ 2, SatisfiesGilbreathHead (first_n_primes n)`) remains **OPEN**; no infinitude or all-rows claim is made.
 
@@ -673,10 +673,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-a39b35ee679f8a9ca2206fc9e26f6d97c34f33e73ace75947ba8b8a14f4c5be0
+45b8c57bffc30b27a334a772fee65d4068a9d9dbba5559aa7e28ad9488b52901
 ```
 
-**Manifest Rows:** 1,881 files pinned  
+**Manifest Rows:** 1,882 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -723,7 +723,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,881-row SHA-256 ledger
+├── manifest.json                  # 1,882-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -966,7 +966,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,881 rows, SHA-256 locked: `a39b35ee679f8a9ca2206fc9e26f6d97c34f33e73ace75947ba8b8a14f4c5be0`  
+> **Manifest:** 1,882 rows, SHA-256 locked: `45b8c57bffc30b27a334a772fee65d4068a9d9dbba5559aa7e28ad9488b52901`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

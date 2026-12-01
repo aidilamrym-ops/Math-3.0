@@ -141,11 +141,17 @@ ROW_PATTERNS = (
     (re.compile(r"\b\d{1,3}(?:,\d{3})+(?=-row\b)"), "{rows:,}"),
 )
 DIGEST_LINE = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")
-SEAL_CONTEXT = ("sha-256", "seal", "ledger signature", "manifest")
 # Any 64-hex token is a potential certificate hash.  Only tokens on, or directly
-# below, a line that identifies itself as the manifest seal may be rewritten.
-# The previous implementation replaced *every* 64-hex token in README.MD, which
-# would have silently destroyed unrelated certificate digests.
+# below, an explicit manifest/ledger seal anchor may be rewritten.  A bare
+# occurrence of the verb "seals" or of the string "sha-256" is NOT an anchor:
+# prose such as "This theorem seals 273 witnesses (sha256: <digest>)" must keep
+# its digest.  Amendment A2 and the meta-audit case
+# `repokeeper.preserves_witness_digest_on_prose_seals` pin this behavior.
+SEAL_ANCHOR_RE = re.compile(
+    r"(?i)(definitive\s+verified\s+ledger\s+signature"
+    r"|^[ \t>*_`-]*manifest(?:\s+seal)?\s*(?:\(sha-?256\)|sha-?256)?\s*:"
+    r"|^[ \t>*_`-]*manifest\b[^\n]{0,60}\blocked\b)"
+)
 SEAL_LOOKBACK = 2
 
 
@@ -154,8 +160,16 @@ def manifest_digest(path: str) -> str:
 
 
 def _is_seal_line(line: str) -> bool:
-    lowered = line.lower()
-    return any(marker in lowered for marker in SEAL_CONTEXT)
+    """True only for an explicit manifest/ledger seal anchor line."""
+    return SEAL_ANCHOR_RE.search(line.strip()) is not None
+
+
+def _has_seal_anchor(lines: list[str], index: int) -> bool:
+    """True if line `index`, or the two lines above it, is a seal anchor."""
+    for back in range(SEAL_LOOKBACK + 1):
+        if index - back >= 0 and _is_seal_line(lines[index - back]):
+            return True
+    return False
 
 
 def seal_digests(text: str) -> list[str]:
@@ -165,11 +179,7 @@ def seal_digests(text: str) -> list[str]:
     for index, line in enumerate(lines):
         if not DIGEST_LINE.search(line):
             continue
-        context = line
-        for back in range(1, SEAL_LOOKBACK + 1):
-            if index - back >= 0:
-                context += " " + lines[index - back]
-        if _is_seal_line(context):
+        if _has_seal_anchor(lines, index):
             found.extend(DIGEST_LINE.findall(line))
     return found
 
@@ -190,11 +200,7 @@ def sync_readme(root: str, rows: int) -> None:
     for index, line in enumerate(lines):
         if not DIGEST_LINE.search(line):
             continue
-        context = line
-        for back in range(1, SEAL_LOOKBACK + 1):
-            if index - back >= 0:
-                context += " " + lines[index - back]
-        if _is_seal_line(context):
+        if _has_seal_anchor(lines, index):
             lines[index] = DIGEST_LINE.sub(digest, line)
     updated = "".join(lines)
 

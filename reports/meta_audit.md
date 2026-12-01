@@ -1,10 +1,10 @@
 # Meta-Audit of the Gate Suite
 
-- Generated: 2026-12-01T08:19:57.869971+00:00
-- Run id: `20261201T081950Z-5822ccbc`
-- Commit: `8fb216e7c0b46bf7cec59e81d09ff38b7d8c3081`
+- Generated: 2026-12-01T12:09:10.032298+00:00
+- Run id: `20261201T120903Z-2c753125`
+- Commit: `afbf4a760e086859b89a08bbe1ac2c5f5fc33c2a`
 - Verdict: **PASS**
-- Cases: **19** (passed **19**, failed **0**)
+- Cases: **20** (passed **20**, failed **0**)
 - Engine canary: **PASS**
 
 ## Cases
@@ -28,6 +28,7 @@
 | **PASS** | `manifest_verify.rejects_mutated_file` | `tools/omega_audit/manifest_verify.py` | 1 | 1 |
 | **PASS** | `repokeeper.accepts_clean_repo` | `mcp/t2n/core/repokeeper.py --verify` | 0 | 0 |
 | **PASS** | `repokeeper.rejects_unpinned_and_corrupt` | `mcp/t2n/core/repokeeper.py --verify` | 1 | 1 |
+| **PASS** | `repokeeper.preserves_witness_digest_on_prose_seals` | `mcp/t2n/core/repokeeper.py --reseal` | 0 | 0 |
 | **PASS** | `hardcoded_nodes.rejects_constant_return` | `tools/audit_hardcoded_nodes.py` | 1 | 1 |
 | **PASS** | `hardcoded_nodes.accepts_dynamic_surface` | `tools/audit_hardcoded_nodes.py` | 0 | 0 |
 
@@ -40,7 +41,7 @@
 | `tools/readme_theorem_audit.py` | `79491b540c4227dfda544cb2f073e9d3f874582c0052a5d0fc876dec96d90870` |
 | `tools/readme_lean_audit.py` | `4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112` |
 | `tools/omega_audit/manifest_verify.py` | `9f120e108ff861980a356536afe50b0d671e4bb74c38474e62b7f5956378a83a` |
-| `mcp/t2n/core/repokeeper.py` | `cd32a38abe6ef598feb42f0ae319c6724e107cffdb266ca2581e779222557e85` |
+| `mcp/t2n/core/repokeeper.py` | `100b585e5cfa5fd08da640ebcb3aacd8275bc4dbc51092e51e551b5b2218cdc2` |
 | `tools/audit_hardcoded_nodes.py` | `6fd8de132f4ce06fbda0220a745c983f9b49749964954623cad18bcd53585809` |
 
 ## Not Covered
@@ -54,6 +55,7 @@
 - `tools/readme_lean_audit.py` — On Windows, subprocess.run(['lake', ...]) resolves lake.exe through CreateProcess and does not execute a lake.bat shim placed earlier on PATH. A negative fixture must fail at the Lean level (a cited file that does not compile), not by shimming the toolchain.
 - `tools/omega_audit/substantiveness_gate.py (--mutate)` — compile_mutant returns False on any exception, including a 600 s TimeoutExpired, so a timed-out mutant is recorded as KILLED. The 12/12 run completed without a timeout, but the code path does not distinguish a compile error from a timeout. This is a mutation-evidence boundary, not a soundness claim.
 - `mcp/t2n/core/repokeeper.py --verify; manifest_verify.py` — The positive mini-repository ledgers are written by repokeeper.py --reseal, so they prove that the sealer and the verifier agree; they do not prove that the digest algorithm matches an external specification. The negative cases mutate the tree after sealing, so rejection does not depend on the sealer being correct.
+- `mcp/t2n/core/repokeeper.py` — The seal-line predicate recognises explicit anchors only: the `Definitive Verified Ledger Signature` marker, lines beginning with `Manifest:` or `Manifest seal`, and `Manifest ... locked` lines. A prose sentence that deliberately begins with one of those anchors and carries an unrelated digest would still be rewritten. The Amendment A2 regression case pins the ordinary verb-`seals` prose form, not that adversarial phrasing.
 
 ## Method Notes
 
@@ -61,6 +63,7 @@
 - Fixtures are stored as inert templates (`.lean.txt`, `.py.txt`, `.md`) under `tools/meta_audit/fixtures/`, materialized under staging/meta_audit/runs/<id>/ and deleted after the run. No trust-token fixture is ever stored as a .lean file in the pinned tree.
 - The mini repositories are sealed by the real `repokeeper.py --reseal --root`; the receipt hashes the tree after any post-seal mutation, so it pins the state the gate actually saw.
 - The engine canary re-runs the comparator with an inverted exit code and an injected impossible token; it must report both mismatches.
+- The reseal-preservation case records the pre-seal tree and asserts the post-seal README: the prose witness digest is preserved, the placeholder seal is replaced, and the new seal equals the manifest digest computed from the sealed bytes.
 
 ## Canary
 

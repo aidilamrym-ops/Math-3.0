@@ -281,6 +281,63 @@ The Owner approved Step 1 and directed this enactment on 2026-12-01: “Step 1 i
 
 **Boundary #6 (recorded with this amendment).** The positive mini-ledgers are written by `repokeeper.py --reseal`, so they prove that the sealer and the verifiers agree, not that the digest algorithm matches an external specification. The negative cases mutate the tree after sealing, so rejection does not depend on the sealer being correct.
 
+### Amendment A2 — Seal-line anchoring and witness-digest preservation (Owner-approved 2026-12-01)
+
+**Rule IDs:** S6 (receipts over narratives), S8 (atomic seals), and §7 (meta-audit gate maintenance). This amendment fixes `mcp/t2n/core/repokeeper.py::_is_seal_line`, adds one regression case to the §7 meta-audit (19 → 20), and records the new receipt. It does not change the text of S4, S6, S8, or S9; it makes the existing rules effective for README prose that contains a digest.
+
+**1. Rule IDs and exact old text.**
+
+- `mcp/t2n/core/repokeeper.py`, `_is_seal_line`:
+  ```python
+  SEAL_CONTEXT = ("sha-256", "seal", "ledger signature", "manifest")
+
+  def _is_seal_line(line: str) -> bool:
+      lowered = line.lower()
+      return any(marker in lowered for marker in SEAL_CONTEXT)
+  ```
+  The caller concatenated the digest line with the two lines above it, so any occurrence of the substring `seal` — including the verb `seals` — made every 64-hex token on that line eligible for rewriting.
+- §6, S9 row: “**enforced** — 19 cases (18 control, 1 boundary) + engine canary PASS; 7/7 gates; `NOT_COVERED = 0` (Amendment A1)”
+- §7: “It runs 19 cases (18 control, 1 boundary)”
+- §10: “covering 19 cases (18 control, 1 boundary)” and “under Amendment A1 (§5)”
+
+**2. New text.**
+
+- `_is_seal_line` matches explicit anchors only:
+  ```python
+  SEAL_ANCHOR_RE = re.compile(
+      r"(?i)(definitive\s+verified\s+ledger\s+signature"
+      r"|^[ \t>*_`-]*manifest(?:\s+seal)?\s*(?:\(sha-?256\)|sha-?256)?\s*:"
+      r"|^[ \t>*_`-]*manifest\b[^\n]{0,60}\blocked\b)"
+  )
+
+  def _is_seal_line(line: str) -> bool:
+      return SEAL_ANCHOR_RE.search(line.strip()) is not None
+  ```
+  `seal_digests` and `sync_readme` now test the candidate line and its two predecessors independently through `_has_seal_anchor`, instead of concatenating them into one substring window.
+- §6, S9 row: “**enforced** — 20 cases (19 control, 1 boundary) + engine canary PASS; 7/7 gates; `NOT_COVERED = 0` (Amendment A2)”
+- §7: “It runs 20 cases (19 control, 1 boundary)”, with the new case named.
+- §10: “covering 20 cases (19 control, 1 boundary)” and “under Amendments A1 and A2 (§5)”, with the new receipt digest.
+
+**3. Reason.**
+
+During the 100k certificate seal, a README sentence of the form “`…seals` the 273 Mordell-class primes … (witness digest `<64-hex>`) …” was silently rewritten: the old predicate saw the verb `seals` and replaced the witness digest with the manifest digest on the next reseal. The failure mode is the same class as the earlier “replace every 64-hex token” defect: a word in prose is not a seal declaration. The pre-fix and post-fix behaviors were measured on the same fixture: with the old predicate the suite is 19/20 and the new case fails with `prose witness digest was overwritten by reseal`; with the fix it is 20/20.
+
+**4. Negative and positive fixture.**
+
+- `repokeeper.preserves_witness_digest_on_prose_seals` (control) — a mini-repository `README.MD` contains (a) the prose line `This theorem seals the 273 witnesses (sha256: 0561f46a70ef94a08c5ea00ff19ec256f4e7f7a99d6a0925b820b334b1015a4f).` and (b) an explicit `**Definitive Verified Ledger Signature (SHA-256):**` anchor with a 64-zero placeholder. After `repokeeper.py --reseal --root`, the prose digest must remain `0561…`, the placeholder must be replaced, and the new seal must equal the manifest digest.
+- Pre-fix control — the same fixture with the old predicate yields 19/20; the new case fails with the overwrite problem above.
+- Fixture template: `tools/meta_audit/fixtures/repokeeper_witness_digest.md`, canonical SHA-256 `1cc190ed46e98d90b7c619e5583e5d7126c92922e2dfa096c2e4437c91280f5b`.
+
+**5. Receipt.**
+
+`python tools/meta_audit/run_meta_audit.py` → exit 0; 20/20 cases PASS; engine canary PASS (`strict.accepts_clean`); `NOT_COVERED = 0`; all seven gate hashes pinned. `reports/meta_audit.json` canonical SHA-256 `4cb840cf94bfdb60b258046b4358287775134efa417fbaf085933fb48b155c84` (raw `685bc70b923f2c0c4d4fb0b5adab72e2f182fb6e0af52a6b6fc1dbd165ee7369`). The pre-fix run was not committed; its failing receipt recorded 19/20 with the problem text above.
+
+**6. Owner sign-off.**
+
+The Owner authorized this enactment on 2026-12-01: “OWNER SIGN-OFF & CONSTITUTIONAL AMENDMENT A2 AUTHORIZATION: Proceed to fix the defect in `mcp/t2n/core/repokeeper.py::_is_seal_line` under `SOVEREIGNTY.md` §5 Amendment Protocol, expand the meta-audit suite to 20 cases, enact Amendment A2, and reseal the repository.”
+
+**Boundary #7 (recorded with this amendment).** The predicate still treats a prose line that deliberately begins with `Manifest:` or the ledger-signature marker and carries an unrelated 64-hex token as a seal. The regression pins the ordinary verb-`seals` prose form, not adversarial phrasing that mimics the anchor. The post-check also computes the manifest digest with the same CRLF→LF convention as the sealer, so it proves README/sealer agreement, not an external digest specification.
+
 ---
 
 ## 6. Enforcement Map
@@ -297,7 +354,7 @@ This map is deliberately honest about what is automated and what is human-enforc
 | S6 Receipts over narratives | seal pipeline, manifest verifier, pre-commit | **enforced** for files; **partial** for prose claims |
 | S7 Open-problem quarantine | README boundaries, `FORMAL_*` declarations, human review | **human-enforced** |
 | S8 Atomic seals | `seal_pipeline.py`, pre-commit, manifest verifier | **enforced** |
-| S9 Meta-audit of gates | `tools/meta_audit/run_meta_audit.py` (19 cases + engine canary) | **enforced** — 19 cases (18 control, 1 boundary) + engine canary PASS; 7/7 gates; `NOT_COVERED = 0` (Amendment A1) |
+| S9 Meta-audit of gates | `tools/meta_audit/run_meta_audit.py` (20 cases + engine canary) | **enforced** — 20 cases (19 control, 1 boundary) + engine canary PASS; 7/7 gates; `NOT_COVERED = 0` (Amendment A2) |
 | S10 Human sovereignty | Owner review, this document | **human-enforced** |
 
 A rule may not be marked `enforced` merely because a script exists. It is `enforced` only when a negative fixture demonstrates that the script rejects the failure mode and a positive fixture demonstrates that it accepts a valid case.
@@ -329,7 +386,7 @@ The scope is the full gate suite, each with an isolated-fixture interface:
 
 The last three gates previously had no isolated-fixture interface and were recorded as `NOT_COVERED`. They now expose opt-in flags; their default invocations are unchanged, so production behavior is not altered by the fixture interface. No gate is recorded as `NOT_COVERED` (Amendment A1).
 
-The driver is `tools/meta_audit/run_meta_audit.py`; its receipt is `reports/meta_audit.json`. It runs 19 cases (18 control, 1 boundary) across the seven gates above, plus an engine canary that inverts a passing case and injects an impossible token; the canary must detect both. Fixtures are stored as inert templates (`.lean.txt`, `.py.txt`, `.md`) under `tools/meta_audit/fixtures/`, materialized under `staging/meta_audit/runs/<id>/`, and deleted after the run, so no trust-token fixture is ever stored as a `.lean` file in the pinned tree. Mini-repositories are sealed by the real `repokeeper.py --reseal --root`, and the receipt hashes the tree after any post-seal mutation. The first run found a real gate defect (§8.6); the defect is now a regression case.
+The driver is `tools/meta_audit/run_meta_audit.py`; its receipt is `reports/meta_audit.json`. It runs 20 cases (19 control, 1 boundary) across the seven gates above, plus an engine canary that inverts a passing case and injects an impossible token; the canary must detect both. Fixtures are stored as inert templates (`.lean.txt`, `.py.txt`, `.md`) under `tools/meta_audit/fixtures/`, materialized under `staging/meta_audit/runs/<id>/`, and deleted after the run, so no trust-token fixture is ever stored as a `.lean` file in the pinned tree. Mini-repositories are sealed by the real `repokeeper.py --reseal --root`, and the receipt hashes the tree after any post-seal mutation. The first run found a real gate defect (§8.6); the seal-line overwrite found during the 100k seal is §8.7; both defects are now regression cases.
 
 ---
 
@@ -361,6 +418,10 @@ A README Lean audit reported `FAIL` for one file and `TIMEOUT` for another under
 
 The first meta-audit run found that `substantiveness_gate.py` did not flag a `def` inside `namespace ... end`. `parse_file` captures everything up to the next declaration, so the namespace's closing `end` was included in the declaration body and the constant-body match failed. A top-level probe was flagged (`MEDIUM=1`); the namespaced fixture was not (`MEDIUM=0`). The fix was `strip_scope_end` in `static_findings`: it removes only trailing `end <scope>` lines before the constant-body checks. The failing fixture became the regression case `substantiveness.strict_rejects_constant_def`. The repo-wide gate is unchanged at `HIGH=0 MEDIUM=0 LOW=530 waived=4`, which is the evidence that the fix closes a latent hole without inflating the audit.
 
+### 8.7 The prose-`seals` overwrite
+
+During the 100k certificate seal, `repokeeper.py::_is_seal_line` treated any 64-hex token within two lines of the substring `seal` as a manifest seal. A README sentence that said the theorem “seals the 273 … witnesses (sha256: …)” therefore had its witness digest replaced by the manifest digest on the next reseal. The fix anchors the predicate to explicit ledger/manifest markers (`SEAL_ANCHOR_RE`) and tests each context line separately. The regression case is `repokeeper.preserves_witness_digest_on_prose_seals`; against the old predicate it fails with `prose witness digest was overwritten by reseal` (19/20), and against the fix it passes (20/20).
+
 ---
 
 ## 9. What This Document Does Not Claim
@@ -378,4 +439,4 @@ The mathematical status of the repository is unchanged by this document. Erdős�
 
 ## 10. Sign-Off
 
-This constitution is in force when it is sealed into `manifest.json` and the README carries the matching seal. The meta-audit receipt required by S4/S9 is `reports/meta_audit.json`; it exists with a `PASS` verdict covering 19 cases (18 control, 1 boundary) across seven gates, with the engine canary passing and `NOT_COVERED = 0`. S4 and S9 are therefore `enforced` under Amendment A1 (§5). This promotion applies only to the gate suite enumerated in §7; it does not promote S1, S2, S5, S6, S7, or S10, and it does not change the mathematical status of any theorem. A `PASS` receipt is not a promotion of a rule's status; only an Owner-approved amendment is.
+This constitution is in force when it is sealed into `manifest.json` and the README carries the matching seal. The meta-audit receipt required by S4/S9 is `reports/meta_audit.json`; it exists with a `PASS` verdict covering 20 cases (19 control, 1 boundary) across seven gates, with the engine canary passing and `NOT_COVERED = 0`; its canonical SHA-256 is `4cb840cf94bfdb60b258046b4358287775134efa417fbaf085933fb48b155c84`. S4 and S9 are therefore `enforced` under Amendments A1 and A2 (§5). This promotion applies only to the gate suite enumerated in §7; it does not promote S1, S2, S5, S6, S7, or S10, and it does not change the mathematical status of any theorem. A `PASS` receipt is not a promotion of a rule's status; only an Owner-approved amendment is.
