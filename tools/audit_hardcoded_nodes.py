@@ -14,13 +14,14 @@ Exit codes:
     1  at least one finding (fail-closed shutdown)
 """
 
+import argparse
 import ast
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LEAN_DIR = ROOT / "staging" / "user_disertasi" / "lean" / "certificates"
+LEAN_SUBDIR = Path("staging") / "user_disertasi" / "lean" / "certificates"
 
 PY_TARGETS = [
     "mcp/t2n/core/user_disertasi_gatekeeper.py",
@@ -100,18 +101,53 @@ def audit_lean(path):
     return findings
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Scan Python solver sources and Lean certificates for static seals."
+    )
+    parser.add_argument(
+        "--root",
+        default=str(ROOT),
+        help="repository root for relative targets (default: this repository)",
+    )
+    parser.add_argument(
+        "--py-target",
+        action="append",
+        default=None,
+        metavar="PATH",
+        help="Python target relative to --root; repeatable (default: built-in list)",
+    )
+    parser.add_argument(
+        "--lean-dir",
+        default=None,
+        metavar="DIR",
+        help="Lean certificate directory; relative paths resolve against --root",
+    )
+    args = parser.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    py_targets = args.py_target if args.py_target is not None else PY_TARGETS
+    if args.lean_dir is not None:
+        lean_dir = Path(args.lean_dir)
+        if not lean_dir.is_absolute():
+            lean_dir = root / lean_dir
+    else:
+        lean_dir = root / LEAN_SUBDIR
+
     print("[HARDENED AUDITOR] Python AST scan + Lean corpus scan")
     findings = []
 
-    for rel in PY_TARGETS:
-        findings.extend(audit_python(ROOT / rel))
+    for rel in py_targets:
+        target = Path(rel)
+        if not target.is_absolute():
+            target = root / target
+        findings.extend(audit_python(target))
 
-    lean_files = sorted(LEAN_DIR.glob("*.lean"))
+    lean_files = sorted(lean_dir.glob("*.lean"))
     for path in lean_files:
         findings.extend(audit_lean(path))
 
-    print(f"[HARDENED AUDITOR] python targets: {len(PY_TARGETS)}")
+    print(f"[HARDENED AUDITOR] python targets: {len(py_targets)}")
     print(f"[HARDENED AUDITOR] lean certificates: {len(lean_files)}")
 
     if findings:

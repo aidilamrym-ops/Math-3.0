@@ -670,10 +670,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-7fe8a715a98ffcc373131db7138e16908ce6f4085cc9a645bd2de2ce66e36ae4
+7cc5de2957ea626980704c3625998ff73928ef89c383a166ec6369647b611e36
 ```
 
-**Manifest Rows:** 1,863 files pinned  
+**Manifest Rows:** 1,870 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -720,7 +720,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,863-row SHA-256 ledger
+├── manifest.json                  # 1,870-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -963,7 +963,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,863 rows, SHA-256 locked: `7fe8a715a98ffcc373131db7138e16908ce6f4085cc9a645bd2de2ce66e36ae4`  
+> **Manifest:** 1,870 rows, SHA-256 locked: `7cc5de2957ea626980704c3625998ff73928ef89c383a166ec6369647b611e36`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

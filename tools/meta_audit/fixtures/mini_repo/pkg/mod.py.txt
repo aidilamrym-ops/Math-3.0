@@ -1,0 +1,8 @@
+"""Fixture module pinned by the mini manifest."""
+
+
+def total(values):
+    result = 0
+    for value in values:
+        result += value
+    return result

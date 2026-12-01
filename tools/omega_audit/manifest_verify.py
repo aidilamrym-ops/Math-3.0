@@ -21,11 +21,15 @@ Checks, in order:
   6. Reports canonical SHA-256 of manifest.json so the README seal can be
      compared against ground truth.
 
+`--root <dir>` verifies a different repository root. Without it the tool
+verifies this repository, so production behavior is unchanged.
+
 No parallelism. No network access. Writes nothing.
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -33,16 +37,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MANIFEST = os.path.join(ROOT, "manifest.json")
 
 EXCLUDED_DIR_NAMES = {".git", "__pycache__", "staging", ".lake"}
-EXCLUDED_DIR_PREFIXES = {
-    os.path.normcase(os.path.join(ROOT, "mcp", "out")),
-}
-SELF_EXCLUDE = {
-    os.path.normcase(MANIFEST),
-    os.path.normcase(os.path.join(ROOT, "README.MD")),
-}
 
 
 def canonical_sha256(path: str) -> str:
@@ -52,13 +48,33 @@ def canonical_sha256(path: str) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
-def rel(path: str) -> str:
-    return os.path.relpath(path, ROOT)
+def rel(path: str, root: str) -> str:
+    return os.path.relpath(path, root)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Verify a manifest.json ledger and its README seal."
+    )
+    parser.add_argument(
+        "--root",
+        default=ROOT,
+        help="repository root to verify (default: this repository)",
+    )
+    args = parser.parse_args(argv)
+    root = os.path.abspath(args.root)
+    manifest_path = os.path.join(root, "manifest.json")
+    excluded_dir_prefixes = {os.path.normcase(os.path.join(root, "mcp", "out"))}
+    self_exclude = {
+        os.path.normcase(manifest_path),
+        os.path.normcase(os.path.join(root, "README.MD")),
+    }
+
     t0 = time.time()
-    with open(MANIFEST, "r", encoding="utf-8") as fh:
+    if not os.path.isfile(manifest_path):
+        print(f"FATAL: manifest not found: {manifest_path}")
+        return 2
+    with open(manifest_path, "r", encoding="utf-8") as fh:
         manifest = json.load(fh)
 
     if not isinstance(manifest, dict):
@@ -87,7 +103,7 @@ def main() -> int:
         if not isinstance(digest, str) or len(digest) != 64:
             bad_digest_format.append(key)
             continue
-        path = os.path.join(ROOT, key.replace("\\", os.sep))
+        path = os.path.join(root, key.replace("\\", os.sep))
         if not os.path.isfile(path):
             missing.append(key)
             continue
@@ -103,33 +119,33 @@ def main() -> int:
 
     recorded = {os.path.normcase(os.path.normpath(k)) for k in manifest}
     extra = []
-    for dirpath, dirnames, filenames in os.walk(ROOT):
+    for dirpath, dirnames, filenames in os.walk(root):
         norm_dir = os.path.normcase(dirpath)
-        if any(norm_dir.startswith(p) for p in EXCLUDED_DIR_PREFIXES):
+        if any(norm_dir.startswith(p) for p in excluded_dir_prefixes):
             continue
         dirnames[:] = [d for d in dirnames if d not in EXCLUDED_DIR_NAMES]
         for name in filenames:
             if name.endswith(".pyc"):
                 continue
             full = os.path.join(dirpath, name)
-            if os.path.normcase(full) in SELF_EXCLUDE:
+            if os.path.normcase(full) in self_exclude:
                 continue
-            key = os.path.normcase(os.path.normpath(rel(full)))
+            key = os.path.normcase(os.path.normpath(rel(full, root)))
             if key in recorded:
                 continue
-            extra.append(rel(full))
+            extra.append(rel(full, root))
 
     print(f"[5] files on disk not recorded in manifest: {len(extra)}")
     for path in sorted(extra)[:60]:
         print(f"    EXTRA {path}")
 
-    with open(MANIFEST, "rb") as fh:
+    with open(manifest_path, "rb") as fh:
         manifest_raw_sha = hashlib.sha256(fh.read()).hexdigest()
-    manifest_canon_sha = canonical_sha256(MANIFEST)
+    manifest_canon_sha = canonical_sha256(manifest_path)
     print(f"[6] manifest.json SHA-256 (raw)       = {manifest_raw_sha}")
     print(f"    manifest.json SHA-256 (CRLF->LF)   = {manifest_canon_sha}")
 
-    readme_path = os.path.join(ROOT, "README.MD")
+    readme_path = os.path.join(root, "README.MD")
     readme_problems = []
     try:
         with open(readme_path, "r", encoding="utf-8") as fh:

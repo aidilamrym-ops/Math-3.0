@@ -237,6 +237,50 @@ A valid amendment contains:
 
 The amendment is committed with the fixture and the receipt. Agents may draft amendments; agents may not enact them. There is no emergency waiver. If a rule blocks an urgent fix, the fix is staged and the rule is amended through this protocol; the rule is not bypassed.
 
+### Amendment A1 — S4/S9 coverage (Owner-approved 2026-12-01)
+
+This amendment changes the recorded enforcement status and the §7 scope, not the text of S4 or S9. It is enacted under this protocol with the Owner sign-off in item 6.
+
+**1. Rule IDs and exact old text.**
+
+- §6, S4 row: “**partial** — 4 gates covered by isolated negative fixtures; 3 recorded `NOT_COVERED` (`manifest_verify`, `repokeeper --verify`, `audit_hardcoded_nodes`)”
+- §6, S9 row: “**partial** — canary passes; 3 gates remain `NOT_COVERED`, so the suite is not fully audited”
+- §7: “Gates without an isolated-fixture interface (`manifest_verify.py`, `repokeeper.py --verify`, `audit_hardcoded_nodes.py`) are recorded as `NOT_COVERED` with the reason, not silently omitted.”
+- §7: “It runs 13 cases (12 control, 1 boundary) across the four gates above”
+- §10: “S4 and S9 nevertheless remain `partial`, because `manifest_verify.py`, `repokeeper.py --verify`, and `audit_hardcoded_nodes.py` are recorded as `NOT_COVERED` rather than silently omitted.”
+
+**2. New text.**
+
+- §6, S4 row: “**enforced** — 7/7 gates covered by isolated negative and positive fixtures; `NOT_COVERED = 0`; receipt `reports/meta_audit.json`”
+- §6, S9 row: “**enforced** — 19 cases (18 control, 1 boundary) + engine canary PASS; 7/7 gates; `NOT_COVERED = 0`”
+- §7: the seven gates are enumerated; the `NOT_COVERED` paragraph is removed; the driver runs 19 cases.
+- §10: S4 and S9 are `enforced` under this amendment, limited to the enumerated gate suite.
+
+**3. Reason.**
+
+The 13-case meta-audit left three gates without an isolated-fixture interface. On those surfaces a gate that always returned `PASS` would have been invisible to the meta-audit; `NOT_COVERED` was honest but not mechanized. The fix adds opt-in fixture flags (`--root` for `manifest_verify.py` and `repokeeper.py`; `--root`, `--py-target`, `--lean-dir` for `audit_hardcoded_nodes.py`) without changing any default invocation. The old behavior is distinguishable: before the change, `audit_hardcoded_nodes.py` ignored the flags and scanned the production corpus (exit 0 on the clean repository), so the negative fixture would have survived; `repokeeper.py --root` was an unknown flag (exit 2); `manifest_verify.py` ignored `--root` and verified the live repository, not the fixture.
+
+**4. Negative and positive fixtures that distinguish old and new behavior.**
+
+- `manifest_verify.rejects_mutated_file` — one byte of a tracked file changes after the seal; the gate must exit 1 with `mismatched=1`.
+- `manifest_verify.accepts_matching_manifest` — a matching mini-ledger must exit 0 with `unpinned=0` and `readme_stale=0`.
+- `repokeeper.rejects_unpinned_and_corrupt` — an unrecorded `extra.txt` and a corrupted pinned `data/input.txt`; the gate must exit 1 with `unpinned:  1` and `mismatch:  1`.
+- `repokeeper.accepts_clean_repo` — a clean mini-repository must exit 0 with `readme:    OK`.
+- `hardcoded_nodes.rejects_constant_return` — `return True` (bypassed gate) and `return 0` (static threshold); the gate must exit 1 with two constant-return findings.
+- `hardcoded_nodes.accepts_dynamic_surface` — input-derived verdicts and a clean Lean probe must exit 0 with `[AUDIT SUCCESS]`.
+
+The mini-repositories are sealed by the real `repokeeper.py --reseal --root`; the receipt hashes the tree after any post-seal mutation.
+
+**5. Receipt.**
+
+`python tools/meta_audit/run_meta_audit.py` → exit 0; 19/19 cases PASS; engine canary PASS (`strict.accepts_clean`); `NOT_COVERED = 0`; all seven gate hashes pinned. `reports/meta_audit.json` canonical SHA-256 `279321717c95ad83131af43e6d5b77a5920de0825b1e6b5c15fbe9fb72af2fac` (raw `a9388fa51b2b84a791c4bac9aa49512e41a874079c4c64b60befa178a1420cb8`).
+
+**6. Owner sign-off.**
+
+The Owner approved Step 1 and directed this enactment on 2026-12-01: “Step 1 is approved. Proceed with Step 2 (Constitutional Amendment of `SOVEREIGNTY.md`).”
+
+**Boundary #6 (recorded with this amendment).** The positive mini-ledgers are written by `repokeeper.py --reseal`, so they prove that the sealer and the verifiers agree, not that the digest algorithm matches an external specification. The negative cases mutate the tree after sealing, so rejection does not depend on the sealer being correct.
+
 ---
 
 ## 6. Enforcement Map
@@ -248,12 +292,12 @@ This map is deliberately honest about what is automated and what is human-enforc
 | S1 No self-issued PASS | kernel/solver exit codes, receipts, pre-commit, human review | **partial** — artifacts are checked; narrative can still overclaim |
 | S2 Scope before proof | scope manifest, README boundaries, theorem audit | **partial** — scope is declared, not always machine-enforced |
 | S3 Zero trust tokens | `gate_strict.py`, anti-circularity gate, pre-commit | **enforced** for the Lean surface |
-| S4 Negative controls | `gate_selftest.py`; `tools/meta_audit/run_meta_audit.py` | **partial** — 4 gates covered by isolated negative fixtures; 3 recorded `NOT_COVERED` (`manifest_verify`, `repokeeper --verify`, `audit_hardcoded_nodes`) |
+| S4 Negative controls | `gate_selftest.py`; `tools/meta_audit/run_meta_audit.py` | **enforced** — 7/7 gates covered by isolated negative and positive fixtures; `NOT_COVERED = 0`; receipt `reports/meta_audit.json` (Amendment A1) |
 | S5 Population-scoped metrics | report fields, meta-audit receipt, human review | **partial** — reports carry counts; summaries can conflate |
 | S6 Receipts over narratives | seal pipeline, manifest verifier, pre-commit | **enforced** for files; **partial** for prose claims |
 | S7 Open-problem quarantine | README boundaries, `FORMAL_*` declarations, human review | **human-enforced** |
 | S8 Atomic seals | `seal_pipeline.py`, pre-commit, manifest verifier | **enforced** |
-| S9 Meta-audit of gates | `tools/meta_audit/run_meta_audit.py` (13 cases + engine canary) | **partial** — canary passes; 3 gates remain `NOT_COVERED`, so the suite is not fully audited |
+| S9 Meta-audit of gates | `tools/meta_audit/run_meta_audit.py` (19 cases + engine canary) | **enforced** — 19 cases (18 control, 1 boundary) + engine canary PASS; 7/7 gates; `NOT_COVERED = 0` (Amendment A1) |
 | S10 Human sovereignty | Owner review, this document | **human-enforced** |
 
 A rule may not be marked `enforced` merely because a script exists. It is `enforced` only when a negative fixture demonstrates that the script rejects the failure mode and a positive fixture demonstrates that it accepts a valid case.
@@ -273,16 +317,19 @@ S4 and S9 require a repository-level meta-audit. Its contract is:
 
 The meta-audit is not allowed to test a gate by re-implementing the gate. It must invoke the real command. It is not allowed to store live trust-token fixtures in a path that the repository's own strict gate would scan as production code; fixtures are materialized in an isolated temporary directory and removed after the run.
 
-The initial scope is the gate suite that can be invoked on an isolated fixture:
+The scope is the full gate suite, each with an isolated-fixture interface:
 
 1. `tools/omega_audit/gate_strict.py` — trust tokens;
 2. `tools/omega_audit/substantiveness_gate.py` — vacuous/trivial declarations;
 3. `tools/readme_theorem_audit.py` — unresolved README identifiers;
-4. `tools/readme_lean_audit.py` — unresolved README file citations.
+4. `tools/readme_lean_audit.py` — unresolved README file citations;
+5. `tools/omega_audit/manifest_verify.py` — ledger digests and completeness (`--root`);
+6. `mcp/t2n/core/repokeeper.py --verify` — ledger and README seal (`--root`);
+7. `tools/audit_hardcoded_nodes.py` — constant returns and static seals (`--root`, `--py-target`, `--lean-dir`).
 
-Gates without an isolated-fixture interface (`manifest_verify.py`, `repokeeper.py --verify`, `audit_hardcoded_nodes.py`) are recorded as `NOT_COVERED` with the reason, not silently omitted. They remain covered by their own end-to-end runs and by the seal pipeline.
+The last three gates previously had no isolated-fixture interface and were recorded as `NOT_COVERED`. They now expose opt-in flags; their default invocations are unchanged, so production behavior is not altered by the fixture interface. No gate is recorded as `NOT_COVERED` (Amendment A1).
 
-The driver is `tools/meta_audit/run_meta_audit.py`; its receipt is `reports/meta_audit.json`. It runs 13 cases (12 control, 1 boundary) across the four gates above, plus an engine canary that inverts a passing case and injects an impossible token; the canary must detect both. Fixtures are stored as `.lean.txt` templates under `tools/meta_audit/fixtures/`, materialized under `staging/meta_audit/runs/<id>/`, and deleted after the run, so no trust-token fixture is ever stored as a `.lean` file in the pinned tree. The first run found a real gate defect (§8.6); the defect is now a regression case.
+The driver is `tools/meta_audit/run_meta_audit.py`; its receipt is `reports/meta_audit.json`. It runs 19 cases (18 control, 1 boundary) across the seven gates above, plus an engine canary that inverts a passing case and injects an impossible token; the canary must detect both. Fixtures are stored as inert templates (`.lean.txt`, `.py.txt`, `.md`) under `tools/meta_audit/fixtures/`, materialized under `staging/meta_audit/runs/<id>/`, and deleted after the run, so no trust-token fixture is ever stored as a `.lean` file in the pinned tree. Mini-repositories are sealed by the real `repokeeper.py --reseal --root`, and the receipt hashes the tree after any post-seal mutation. The first run found a real gate defect (§8.6); the defect is now a regression case.
 
 ---
 
@@ -331,4 +378,4 @@ The mathematical status of the repository is unchanged by this document. Erdős�
 
 ## 10. Sign-Off
 
-This constitution is in force when it is sealed into `manifest.json` and the README carries the matching seal. The first meta-audit receipt required by S4/S9 is `reports/meta_audit.json`; it exists with a `PASS` verdict covering 13 cases across four gates, with the engine canary passing. S4 and S9 nevertheless remain `partial`, because `manifest_verify.py`, `repokeeper.py --verify`, and `audit_hardcoded_nodes.py` are recorded as `NOT_COVERED` rather than silently omitted. A `PASS` receipt is not a promotion of the rule's status.
+This constitution is in force when it is sealed into `manifest.json` and the README carries the matching seal. The meta-audit receipt required by S4/S9 is `reports/meta_audit.json`; it exists with a `PASS` verdict covering 19 cases (18 control, 1 boundary) across seven gates, with the engine canary passing and `NOT_COVERED = 0`. S4 and S9 are therefore `enforced` under Amendment A1 (§5). This promotion applies only to the gate suite enumerated in §7; it does not promote S1, S2, S5, S6, S7, or S10, and it does not change the mathematical status of any theorem. A `PASS` receipt is not a promotion of a rule's status; only an Owner-approved amendment is.

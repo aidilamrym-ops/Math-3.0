@@ -1,0 +1,13 @@
+"""Positive fixture: every verdict is computed from its inputs."""
+
+
+def is_positive(value):
+    return value > 0
+
+
+def scaled(values, factor):
+    return [value * factor for value in values]
+
+
+def all_positive(values):
+    return all(is_positive(value) for value in values)

@@ -1,0 +1,3 @@
+theorem probe_add_comm (a b : Nat) : a + b = b + a := by omega
+
+theorem probe_two : 1 + 1 = 2 := by decide

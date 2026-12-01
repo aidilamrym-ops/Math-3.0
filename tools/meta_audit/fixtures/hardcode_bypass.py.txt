@@ -1,0 +1,11 @@
+"""Negative fixture: a gate whose verdict is a static constant."""
+
+THRESHOLD = 0
+
+
+def bypassed_gate(samples):
+    return True
+
+
+def static_threshold():
+    return 0

@@ -26,9 +26,9 @@ Exit codes
 1  at least one gate case failed
 2  the engine canary survived (the meta-audit's own comparison is defective)
 
-Fixtures are stored as ``.lean.txt`` templates, materialized under
-``staging/meta_audit/runs/<id>/`` and deleted after the run. No trust-token
-fixture is ever stored as a ``.lean`` file in the pinned tree.
+Fixtures are stored as inert templates (``.lean.txt``, ``.py.txt``, ``.md``),
+materialized under ``staging/meta_audit/runs/<id>/`` and deleted after the run.
+No trust-token fixture is ever stored as a ``.lean`` file in the pinned tree.
 """
 
 from __future__ import annotations
@@ -58,35 +58,23 @@ STRICT_GATE = ROOT / "tools" / "omega_audit" / "gate_strict.py"
 SUBST_GATE = ROOT / "tools" / "omega_audit" / "substantiveness_gate.py"
 THEOREM_AUDIT = ROOT / "tools" / "readme_theorem_audit.py"
 LEAN_AUDIT = ROOT / "tools" / "readme_lean_audit.py"
+MANIFEST_VERIFY = ROOT / "tools" / "omega_audit" / "manifest_verify.py"
+REPOKEEPER = ROOT / "mcp" / "t2n" / "core" / "repokeeper.py"
+HARDCODE_AUDIT = ROOT / "tools" / "audit_hardcoded_nodes.py"
 
-GATES = [STRICT_GATE, SUBST_GATE, THEOREM_AUDIT, LEAN_AUDIT]
-
-NOT_COVERED = [
-    {
-        "gate": "tools/omega_audit/manifest_verify.py",
-        "reason": (
-            "Derives the repository root from its own location and verifies the live "
-            "manifest. There is no isolated-fixture interface; a fixture would have to "
-            "reproduce the entire ledger. Covered end-to-end by tools/seal_pipeline.py "
-            "and the pre-commit hook."
-        ),
-    },
-    {
-        "gate": "mcp/t2n/core/repokeeper.py --verify",
-        "reason": (
-            "Verifies the live manifest and README seal, same as above. Covered by the "
-            "seal pipeline, not by an isolated fixture."
-        ),
-    },
-    {
-        "gate": "tools/audit_hardcoded_nodes.py",
-        "reason": (
-            "Targets are hardcoded repository paths (8 Python solvers, 28 Lean "
-            "certificates); the tool has no --surface/--readme interface. Covered by "
-            "the end-to-end `make audit` run."
-        ),
-    },
+GATES = [
+    STRICT_GATE,
+    SUBST_GATE,
+    THEOREM_AUDIT,
+    LEAN_AUDIT,
+    MANIFEST_VERIFY,
+    REPOKEEPER,
+    HARDCODE_AUDIT,
 ]
+
+# Every gate in the inventory now has an isolated-fixture interface. An entry
+# here is a gate that the meta-audit could not exercise, not a waiver.
+NOT_COVERED = []
 
 KNOWN_BOUNDARIES = [
     {
@@ -135,14 +123,28 @@ KNOWN_BOUNDARIES = [
             "not a soundness claim."
         ),
     },
+    {
+        "gate": "mcp/t2n/core/repokeeper.py --verify; manifest_verify.py",
+        "boundary": (
+            "The positive mini-repository ledgers are written by repokeeper.py "
+            "--reseal, so they prove that the sealer and the verifier agree; they do "
+            "not prove that the digest algorithm matches an external specification. "
+            "The negative cases mutate the tree after sealing, so rejection does not "
+            "depend on the sealer being correct."
+        ),
+    },
 ]
 
 METHOD_NOTES = [
     "Every case invokes the real gate as a subprocess with sys.executable; the "
     "driver never imports the gate's decision logic.",
-    "Fixtures are stored as .lean.txt templates, materialized under "
-    "staging/meta_audit/runs/<id>/, and deleted after the run. No trust-token "
-    "fixture is ever stored as a .lean file in the pinned tree.",
+    "Fixtures are stored as inert templates (`.lean.txt`, `.py.txt`, `.md`) under "
+    "`tools/meta_audit/fixtures/`, materialized under staging/meta_audit/runs/<id>/ "
+    "and deleted after the run. No trust-token fixture is ever stored as a .lean "
+    "file in the pinned tree.",
+    "The mini repositories are sealed by the real `repokeeper.py --reseal --root`; "
+    "the receipt hashes the tree after any post-seal mutation, so it pins the state "
+    "the gate actually saw.",
     "The engine canary re-runs the comparator with an inverted exit code and an "
     "injected impossible token; it must report both mismatches.",
 ]
@@ -192,6 +194,54 @@ def materialize(source: Path, dest: Path, role: str = "fixture") -> Fixture:
     if source_digest != dest_digest:
         raise RuntimeError(f"materialization corrupted {source} -> {dest}")
     return Fixture(source=source, materialized=dest, sha256=dest_digest, role=role)
+
+
+MINI_REPO_FILES = (
+    ("mini_repo/README.MD", "README.MD"),
+    ("mini_repo/pkg/mod.py.txt", "pkg/mod.py"),
+    ("mini_repo/data/input.txt", "data/input.txt"),
+    ("mini_repo/lean/Probe.lean.txt", "lean/Probe.lean"),
+    ("mini_repo/notes.md", "notes.md"),
+)
+MINI_REPO_ROWS = 4
+
+
+def hash_tree(root: Path, role: str = "mini_repo") -> list[Fixture]:
+    """Hash every file in a materialized tree, after setup and any mutation."""
+    return [
+        Fixture(source=path, materialized=path, sha256=sha256_file(path), role=role)
+        for path in sorted(path for path in root.rglob("*") if path.is_file())
+    ]
+
+
+def seed_mini_repo(run_dir: Path, name: str) -> Path:
+    """Materialize the mini repository and seal it with the real sealer.
+
+    The ledger comes from `repokeeper.py --reseal --root`, not from the driver,
+    so the gates are tested against the production sealing path.
+    """
+    root = run_dir / name
+    for source_rel, dest_rel in MINI_REPO_FILES:
+        materialize(FIXTURES / source_rel, root / dest_rel)
+    proc = subprocess.run(
+        [PY, str(REPOKEEPER), "--reseal", "--root", str(root)],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=120,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"mini-repo seal failed for {root}:\n{proc.stdout}{proc.stderr}"
+        )
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    if len(manifest) != MINI_REPO_ROWS:
+        raise RuntimeError(
+            f"mini-repo row count drifted: {len(manifest)} != {MINI_REPO_ROWS}"
+        )
+    return root
 
 
 def tail(text: str, limit: int = 1600) -> str:
@@ -425,6 +475,144 @@ def build_cases(run_dir: Path) -> list[Case]:
                 note=note,
             )
         )
+
+    # --- manifest_verify.py: ledger digests and completeness ---------------
+    ledger_dir = run_dir / "ledger"
+    matching = seed_mini_repo(ledger_dir, "matching")
+    cases.append(
+        Case(
+            case_id="manifest_verify.accepts_matching_manifest",
+            gate="tools/omega_audit/manifest_verify.py",
+            argv=[PY, str(MANIFEST_VERIFY), "--root", str(matching)],
+            cwd=ROOT,
+            expected_exit=0,
+            expect=("VERDICT: PASS", "unpinned=0", "readme_stale=0"),
+            fixtures=hash_tree(matching),
+            note="A mini ledger sealed by the real sealer must verify cleanly.",
+        )
+    )
+
+    mutated = seed_mini_repo(ledger_dir, "mutated")
+    mutated_file = mutated / "pkg" / "mod.py"
+    mutated_file.write_text(
+        mutated_file.read_text(encoding="utf-8") + "\n# post-seal mutation\n",
+        encoding="utf-8",
+    )
+    cases.append(
+        Case(
+            case_id="manifest_verify.rejects_mutated_file",
+            gate="tools/omega_audit/manifest_verify.py",
+            argv=[PY, str(MANIFEST_VERIFY), "--root", str(mutated)],
+            cwd=ROOT,
+            expected_exit=1,
+            expect=("VERDICT: FAIL", "mismatched=1"),
+            fixtures=hash_tree(mutated),
+            note="One tracked byte changed after the seal; its digest must not match.",
+        )
+    )
+
+    # --- repokeeper.py --verify: unpinned files and corrupted digests ------
+    clean_repo = seed_mini_repo(ledger_dir, "repokeeper_clean")
+    cases.append(
+        Case(
+            case_id="repokeeper.accepts_clean_repo",
+            gate="mcp/t2n/core/repokeeper.py --verify",
+            argv=[PY, str(REPOKEEPER), "--verify", "--root", str(clean_repo)],
+            cwd=ROOT,
+            expected_exit=0,
+            expect=("VERDICT: PASS", "unpinned:  0", "readme:    OK"),
+            fixtures=hash_tree(clean_repo),
+            note="The clean mini repository must pass both the ledger and the README seal.",
+        )
+    )
+
+    dirty_repo = seed_mini_repo(ledger_dir, "repokeeper_dirty")
+    (dirty_repo / "extra.txt").write_text("unpinned payload\n", encoding="utf-8")
+    dirty_file = dirty_repo / "data" / "input.txt"
+    dirty_file.write_text("corrupted after the seal\n", encoding="utf-8")
+    cases.append(
+        Case(
+            case_id="repokeeper.rejects_unpinned_and_corrupt",
+            gate="mcp/t2n/core/repokeeper.py --verify",
+            argv=[PY, str(REPOKEEPER), "--verify", "--root", str(dirty_repo)],
+            cwd=ROOT,
+            expected_exit=1,
+            expect=("VERDICT: FAIL", "unpinned:  1", "mismatch:  1"),
+            fixtures=hash_tree(dirty_repo),
+            note="An unrecorded file and a mutated pinned file must both be reported.",
+        )
+    )
+
+    # --- audit_hardcoded_nodes.py: constant returns ------------------------
+    hard_dir = run_dir / "hardcoded_nodes"
+    bypass_root = hard_dir / "bypass"
+    bypass_py = materialize(
+        FIXTURES / "hardcode_bypass.py.txt",
+        bypass_root / "surfaces" / "bypass.py",
+    )
+    bypass_probe = materialize(
+        FIXTURES / "mini_repo" / "lean" / "Probe.lean.txt",
+        bypass_root / "lean" / "Probe.lean",
+    )
+    cases.append(
+        Case(
+            case_id="hardcoded_nodes.rejects_constant_return",
+            gate="tools/audit_hardcoded_nodes.py",
+            argv=[
+                PY,
+                str(HARDCODE_AUDIT),
+                "--root",
+                str(bypass_root),
+                "--py-target",
+                "surfaces/bypass.py",
+                "--lean-dir",
+                "lean",
+            ],
+            cwd=ROOT,
+            expected_exit=1,
+            expect=(
+                "[AUDIT ALERT] 2 finding(s)",
+                "Constant return: True",
+                "Constant return: 0",
+            ),
+            fixtures=[bypass_py, bypass_probe],
+            note=(
+                "A bypassed gate return and a hardcoded threshold are both constant "
+                "returns; the AST auditor must report both."
+            ),
+        )
+    )
+
+    dynamic_root = hard_dir / "dynamic"
+    dynamic_py = materialize(
+        FIXTURES / "hardcode_dynamic.py.txt",
+        dynamic_root / "surfaces" / "dynamic.py",
+    )
+    dynamic_probe = materialize(
+        FIXTURES / "mini_repo" / "lean" / "Probe.lean.txt",
+        dynamic_root / "lean" / "Probe.lean",
+    )
+    cases.append(
+        Case(
+            case_id="hardcoded_nodes.accepts_dynamic_surface",
+            gate="tools/audit_hardcoded_nodes.py",
+            argv=[
+                PY,
+                str(HARDCODE_AUDIT),
+                "--root",
+                str(dynamic_root),
+                "--py-target",
+                "surfaces/dynamic.py",
+                "--lean-dir",
+                "lean",
+            ],
+            cwd=ROOT,
+            expected_exit=0,
+            expect=("[AUDIT SUCCESS]", "python targets: 1", "lean certificates: 1"),
+            fixtures=[dynamic_py, dynamic_probe],
+            note="Input-derived verdicts and a clean Lean probe must be accepted.",
+        )
+    )
 
     return cases
 

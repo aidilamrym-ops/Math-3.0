@@ -289,19 +289,46 @@ def verify(root: str) -> int:
     return 0 if ok else 1
 
 
+def parse_args(argv: list[str]) -> tuple[str, str] | None:
+    """Parse ``[--reseal | --verify] [--root DIR]``; ``None`` means invalid.
+
+    ``--root`` exists so the meta-audit can seal and verify an isolated fixture
+    repository.  Without it the root is derived from this file, which keeps the
+    production invocation byte-for-byte identical.
+    """
+    mode = "reseal"
+    mode_seen = False
+    root: str | None = None
+    args = list(argv[1:])
+    while args:
+        arg = args.pop(0)
+        if arg in ("--reseal", "--verify"):
+            if mode_seen:
+                return None
+            mode = arg[2:]
+            mode_seen = True
+        elif arg == "--root":
+            if not args or root is not None:
+                return None
+            root = args.pop(0)
+        else:
+            return None
+    return mode, os.path.abspath(root) if root else repo_root()
+
+
 def main(argv: list[str]) -> int:
-    root = repo_root()
-    if not os.path.isdir(root):
-        print("FATAL: repository root not found")
+    parsed = parse_args(argv)
+    if parsed is None:
+        # Unknown flags fail closed.  A typo must never silently rewrite the ledger.
+        print("usage: repokeeper.py [--reseal | --verify] [--root DIR]")
         return 2
-    args = argv[1:]
-    if args == ["--verify"]:
+    mode, root = parsed
+    if not os.path.isdir(root):
+        print(f"FATAL: repository root not found: {root}")
+        return 2
+    if mode == "verify":
         return verify(root)
-    if args in ([], ["--reseal"]):
-        return reseal(root)
-    # Unknown flags fail closed.  A typo must never silently rewrite the ledger.
-    print("usage: repokeeper.py [--reseal | --verify]")
-    return 2
+    return reseal(root)
 
 
 if __name__ == "__main__":
