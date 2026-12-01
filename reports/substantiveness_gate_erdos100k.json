@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T10:16:34Z",
+  "generated": "2026-12-01T11:40:41Z",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\certificates\\ErdosStraus_MordellPrimes_100k.lean"
   ],
@@ -18,37 +18,37 @@
   "mutations": [
     {
       "file": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean",
-      "declaration": "erdos_straus_residue_1_up_to_100000",
+      "declaration": "mordell_primes_res1_100k",
       "verdict": "KILLED",
       "hypothesis": "hp_le"
     },
     {
       "file": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean",
-      "declaration": "erdos_straus_residue_121_up_to_100000",
+      "declaration": "mordell_primes_res121_100k",
       "verdict": "KILLED",
       "hypothesis": "hp_le"
     },
     {
       "file": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean",
-      "declaration": "erdos_straus_residue_169_up_to_100000",
+      "declaration": "mordell_primes_res169_100k",
       "verdict": "KILLED",
       "hypothesis": "hp_le"
     },
     {
       "file": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean",
-      "declaration": "erdos_straus_residue_289_up_to_100000",
+      "declaration": "mordell_primes_res289_100k",
       "verdict": "KILLED",
       "hypothesis": "hp_le"
     },
     {
       "file": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean",
-      "declaration": "erdos_straus_residue_361_up_to_100000",
+      "declaration": "mordell_primes_res361_100k",
       "verdict": "KILLED",
       "hypothesis": "hp_le"
     },
     {
       "file": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean",
-      "declaration": "erdos_straus_residue_529_up_to_100000",
+      "declaration": "mordell_primes_res529_100k",
       "verdict": "KILLED",
       "hypothesis": "hp_le"
     },

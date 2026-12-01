@@ -23,7 +23,7 @@ namespace Math30.Certificates
 decomposable. The enumeration covers q = p / 840 ∈ [0, 119]; composite
 candidates are discharged by `norm_num at hp_prime`.
 -/
-theorem erdos_straus_residue_1_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
+theorem mordell_primes_res1_100k (p : ℕ) (hp_le : p ≤ 100000)
     (hp_prime : Nat.Prime p) (hr : p % 840 = 1) :
     IsErdosStrausDecomposable p := by
   have h2521 : IsErdosStrausDecomposable 2521 := by
@@ -492,7 +492,7 @@ theorem erdos_straus_residue_1_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
 decomposable. The enumeration covers q = p / 840 ∈ [0, 119]; composite
 candidates are discharged by `norm_num at hp_prime`.
 -/
-theorem erdos_straus_residue_121_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
+theorem mordell_primes_res121_100k (p : ℕ) (hp_le : p ≤ 100000)
     (hp_prime : Nat.Prime p) (hr : p % 840 = 121) :
     IsErdosStrausDecomposable p := by
   have h1801 : IsErdosStrausDecomposable 1801 := by
@@ -971,7 +971,7 @@ theorem erdos_straus_residue_121_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
 decomposable. The enumeration covers q = p / 840 ∈ [0, 119]; composite
 candidates are discharged by `norm_num at hp_prime`.
 -/
-theorem erdos_straus_residue_169_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
+theorem mordell_primes_res169_100k (p : ℕ) (hp_le : p ≤ 100000)
     (hp_prime : Nat.Prime p) (hr : p % 840 = 169) :
     IsErdosStrausDecomposable p := by
   have h1009 : IsErdosStrausDecomposable 1009 := by
@@ -1436,7 +1436,7 @@ theorem erdos_straus_residue_169_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
 decomposable. The enumeration covers q = p / 840 ∈ [0, 119]; composite
 candidates are discharged by `norm_num at hp_prime`.
 -/
-theorem erdos_straus_residue_289_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
+theorem mordell_primes_res289_100k (p : ℕ) (hp_le : p ≤ 100000)
     (hp_prime : Nat.Prime p) (hr : p % 840 = 289) :
     IsErdosStrausDecomposable p := by
   have h1129 : IsErdosStrausDecomposable 1129 := by
@@ -1905,7 +1905,7 @@ theorem erdos_straus_residue_289_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
 decomposable. The enumeration covers q = p / 840 ∈ [0, 119]; composite
 candidates are discharged by `norm_num at hp_prime`.
 -/
-theorem erdos_straus_residue_361_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
+theorem mordell_primes_res361_100k (p : ℕ) (hp_le : p ≤ 100000)
     (hp_prime : Nat.Prime p) (hr : p % 840 = 361) :
     IsErdosStrausDecomposable p := by
   have h1201 : IsErdosStrausDecomposable 1201 := by
@@ -2364,7 +2364,7 @@ theorem erdos_straus_residue_361_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
 decomposable. The enumeration covers q = p / 840 ∈ [0, 119]; composite
 candidates are discharged by `norm_num at hp_prime`.
 -/
-theorem erdos_straus_residue_529_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)
+theorem mordell_primes_res529_100k (p : ℕ) (hp_le : p ≤ 100000)
     (hp_prime : Nat.Prime p) (hr : p % 840 = 529) :
     IsErdosStrausDecomposable p := by
   have h3049 : IsErdosStrausDecomposable 3049 := by
@@ -2845,12 +2845,12 @@ theorem erdos_straus_mordell_primes_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000
     (hp_prime : Nat.Prime p) (h_exc : IsMordellException p) :
     IsErdosStrausDecomposable p := by
   rcases h_exc with hr1 | hr121 | hr169 | hr289 | hr361 | hr529
-  · exact erdos_straus_residue_1_up_to_100000 p hp_le hp_prime hr1
-  · exact erdos_straus_residue_121_up_to_100000 p hp_le hp_prime hr121
-  · exact erdos_straus_residue_169_up_to_100000 p hp_le hp_prime hr169
-  · exact erdos_straus_residue_289_up_to_100000 p hp_le hp_prime hr289
-  · exact erdos_straus_residue_361_up_to_100000 p hp_le hp_prime hr361
-  · exact erdos_straus_residue_529_up_to_100000 p hp_le hp_prime hr529
+  · exact mordell_primes_res1_100k p hp_le hp_prime hr1
+  · exact mordell_primes_res121_100k p hp_le hp_prime hr121
+  · exact mordell_primes_res169_100k p hp_le hp_prime hr169
+  · exact mordell_primes_res289_100k p hp_le hp_prime hr289
+  · exact mordell_primes_res361_100k p hp_le hp_prime hr361
+  · exact mordell_primes_res529_100k p hp_le hp_prime hr529
 
 /-- Full bounded Erdős–Straus theorem: every `2 ≤ n ≤ 100000` is decomposable. -/
 theorem erdos_straus_all_integers_up_to_100000 (n : ℕ) (hn2 : 2 ≤ n)
@@ -2861,12 +2861,12 @@ theorem erdos_straus_all_integers_up_to_100000 (n : ℕ) (hn2 : 2 ≤ n)
     exact erdos_straus_of_decomposable_divisor n p hpn hn2
       (erdos_straus_mordell_primes_up_to_100000 p hp_le hp h_exc)
 
-#print axioms erdos_straus_residue_1_up_to_100000
-#print axioms erdos_straus_residue_121_up_to_100000
-#print axioms erdos_straus_residue_169_up_to_100000
-#print axioms erdos_straus_residue_289_up_to_100000
-#print axioms erdos_straus_residue_361_up_to_100000
-#print axioms erdos_straus_residue_529_up_to_100000
+#print axioms mordell_primes_res1_100k
+#print axioms mordell_primes_res121_100k
+#print axioms mordell_primes_res169_100k
+#print axioms mordell_primes_res289_100k
+#print axioms mordell_primes_res361_100k
+#print axioms mordell_primes_res529_100k
 #print axioms erdos_straus_mordell_primes_up_to_100000
 #print axioms erdos_straus_all_integers_up_to_100000
 

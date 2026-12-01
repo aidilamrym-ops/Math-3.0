@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T10:36:30.828630+00:00",
+  "generated": "2026-12-01T12:00:58.723749+00:00",
   "readme": "README.MD",
   "workers": 1,
   "cited_unique_files": 60,
@@ -285,7 +285,7 @@
       "lean_path": "spec_v4\\certificates\\ErdosStraus_MordellPrimes_100k.lean",
       "rc": 0,
       "status": "PASS",
-      "stdout": "'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stdout": "'Math30.Certificates.mordell_primes_res1_100k' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.mordell_primes_res121_100k' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.mordell_primes_res169_100k' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.mordell_primes_res289_100k' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.mordell_primes_res361_100k' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.mordell_primes_res529_100k' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {

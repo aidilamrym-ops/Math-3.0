@@ -38,7 +38,7 @@ def sieve(n: int) -> list[bool]:
 
 
 def residue_lemma(r: int) -> str:
-    return f"erdos_straus_residue_{r}_up_to_100000"
+    return f"mordell_primes_res{r}_100k"
 
 
 def witness_block(p: int, x: int, y: int, z: int, indent: str = "  ") -> list[str]:
