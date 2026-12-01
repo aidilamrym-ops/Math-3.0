@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-21T12:53:12Z",
+  "generated": "2026-12-01T03:06:17Z",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "lean_files": 526,
-  "declarations": 2201,
-  "predicates": 31,
+  "lean_files": 543,
+  "declarations": 2377,
+  "predicates": 36,
   "z3_available": true,
   "waivers_applied": [
     {
@@ -54,7 +54,7 @@
   "counts": {
     "HIGH": 0,
     "MEDIUM": 0,
-    "LOW": 525
+    "LOW": 530
   },
   "verdict": "PASS",
   "findings": [
@@ -97,6 +97,22 @@
       "severity": "LOW",
       "code": "HYPOTHESIS_NOT_REFERENCED",
       "detail": "hypothesis `hgt3 : 3 < p` is not referenced in the proof"
+    },
+    {
+      "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "line": 33,
+      "declaration": "strict_pos_lower_excludes_zero",
+      "severity": "LOW",
+      "code": "HYPOTHESIS_NOT_REFERENCED",
+      "detail": "hypothesis `h : 0 < lo` is not referenced in the proof"
+    },
+    {
+      "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "line": 40,
+      "declaration": "strict_neg_upper_excludes_zero",
+      "severity": "LOW",
+      "code": "HYPOTHESIS_NOT_REFERENCED",
+      "detail": "hypothesis `h : hi < 0` is not referenced in the proof"
     },
     {
       "file": "lean/spec_v4/CollatzBoundedDefeat.lean",
@@ -827,6 +843,14 @@
       "detail": "hypothesis `h_cheeger : lambda1 ≥ h^2 / 4` is not referenced in the proof"
     },
     {
+      "file": "lean/spec_v4/toe_audit/TOE_Verified.lean",
+      "line": 75,
+      "declaration": "log_one_add_lt_self",
+      "severity": "LOW",
+      "code": "HYPOTHESIS_NOT_REFERENCED",
+      "detail": "hypothesis `hE : 0 < E` is not referenced in the proof"
+    },
+    {
       "file": "lean/spec_v4/UniversalContractionFixedPointTheorem.lean",
       "line": 8,
       "declaration": "convergence_bounded",
@@ -891,6 +915,14 @@
       "detail": "predicate `IsTwinPrime` is never applied to ground arguments or existentially witnessed"
     },
     {
+      "file": "lean/spec_v4/toe_audit/Von_Koch_Bridge.lean",
+      "line": 52,
+      "declaration": "VonKochBoundHolds",
+      "severity": "LOW",
+      "code": "WITNESS_MISSING",
+      "detail": "predicate `VonKochBoundHolds` is never applied to ground arguments or existentially witnessed"
+    },
+    {
       "file": "lean/spec_v4/ActualInfinityRefutation.lean",
       "line": 1,
       "declaration": "-",
@@ -900,14 +932,6 @@
     },
     {
       "file": "lean/spec_v4/bridges/ContinuumCompactnessBridge.lean",
-      "line": 1,
-      "declaration": "-",
-      "severity": "LOW",
-      "code": "SCOPE_UNDECLARED",
-      "detail": "bounded-model file has no explicit Scope/Cakupan/Batas klaim header"
-    },
-    {
-      "file": "lean/spec_v4/bridges/SeesawBehrendLatticeBridge.lean",
       "line": 1,
       "declaration": "-",
       "severity": "LOW",
@@ -4211,6 +4235,22 @@
       "detail": "bounded-model file has no explicit Scope/Cakupan/Batas klaim header"
     },
     {
+      "file": "lean/spec_v4/toe_audit/TOE_Spectral.lean",
+      "line": 1,
+      "declaration": "-",
+      "severity": "LOW",
+      "code": "SCOPE_UNDECLARED",
+      "detail": "bounded-model file has no explicit Scope/Cakupan/Batas klaim header"
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/TOE_Spectral_Triple.lean",
+      "line": 1,
+      "declaration": "-",
+      "severity": "LOW",
+      "code": "SCOPE_UNDECLARED",
+      "detail": "bounded-model file has no explicit Scope/Cakupan/Batas klaim header"
+    },
+    {
       "file": "Math30Kernel/BealConjectureDefeat.lean",
       "line": 1,
       "declaration": "-",
@@ -4259,12 +4299,85 @@
       "detail": "bounded-model file has no explicit Scope/Cakupan/Batas klaim header"
     }
   ],
-  "mutations": [],
+  "mutations": [
+    {
+      "file": "lean/spec_v4/ActualInfinityRefutation.lean",
+      "declaration": "actual_infinity_violates_conservation",
+      "verdict": "KILLED",
+      "hypothesis": "h_bounded"
+    },
+    {
+      "file": "lean/spec_v4/ActualInfinityRefutation.lean",
+      "declaration": "landauer_infinite_energy_contradiction",
+      "verdict": "KILLED",
+      "hypothesis": "h_cost"
+    },
+    {
+      "file": "lean/spec_v4/BoundedPathGraphSpectralGap.lean",
+      "declaration": "path_graph_spectral_gap_lower_bound",
+      "verdict": "KILLED",
+      "hypothesis": "h"
+    },
+    {
+      "file": "lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean",
+      "declaration": "exponential_dominates_linear_bound",
+      "verdict": "KILLED",
+      "hypothesis": "hn"
+    },
+    {
+      "file": "lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean",
+      "declaration": "circuit_density_ratio_vanishes",
+      "verdict": "KILLED",
+      "hypothesis": "hC"
+    },
+    {
+      "file": "lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean",
+      "declaration": "gauge_action_gap_scale_invariant",
+      "verdict": "KILLED",
+      "hypothesis": "hQ"
+    },
+    {
+      "file": "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean",
+      "declaration": "bost_slope_height_budget_bound",
+      "verdict": "KILLED",
+      "hypothesis": "hslope"
+    },
+    {
+      "file": "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean",
+      "declaration": "path_quadric_parseval_energy_conservation",
+      "verdict": "KILLED",
+      "hypothesis": "hparseval"
+    },
+    {
+      "file": "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean",
+      "declaration": "iterated_parseval_remainder_suppression",
+      "verdict": "KILLED",
+      "hypothesis": "hrem"
+    },
+    {
+      "file": "lean/spec_v4/bridges/ContinuumCompactnessBridge.lean",
+      "declaration": "grid_sequential_compactness",
+      "verdict": "KILLED",
+      "hypothesis": "hu"
+    },
+    {
+      "file": "lean/spec_v4/bridges/ContinuumCompactnessBridge.lean",
+      "declaration": "dyadic_diagonal_extraction",
+      "verdict": "KILLED",
+      "hypothesis": "hu"
+    },
+    {
+      "file": "lean/spec_v4/bridges/GrhCharacterLatticeBridge.lean",
+      "declaration": "dirichlet_character_orthogonality_bound",
+      "verdict": "KILLED",
+      "hypothesis": "hunit"
+    }
+  ],
   "mutation_summary": {
-    "total": 0,
-    "killed": 0,
+    "total": 12,
+    "killed": 12,
     "survived": 0,
-    "survival_rate": null
+    "survival_rate": 0.0
   },
   "scope": [
     {
@@ -4336,8 +4449,8 @@
     {
       "file": "lean/spec_v4/bridges/SeesawBehrendLatticeBridge.lean",
       "class": "bounded-model",
-      "scope_declared": false,
-      "scope_text": null
+      "scope_declared": true,
+      "scope_text": "-- Scope: finite Iwasawa lattice dimension N; does not claim full Behrend extremal density or Iwasawa-Tate convergence."
     },
     {
       "file": "lean/spec_v4/bridges/SkewSymmetricAdvectionBridge.lean",
@@ -4446,6 +4559,36 @@
       "class": "pure-theorem",
       "scope_declared": false,
       "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/certificates/ErdosStraus_Mod840_Expansion.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/certificates/ErdosStraus_Mod9240_Expansion.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_Bounded.lean",
+      "class": "pure-theorem",
+      "scope_declared": true,
+      "scope_text": "Scope: FORMAL_FINITE_THEOREM -- `erdos_straus_all_integers_up_to_10000` proves"
+    },
+    {
+      "file": "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean",
+      "class": "pure-theorem",
+      "scope_declared": true,
+      "scope_text": "Scope: FORMAL_GENERAL_THEOREM (conditional reduction implication only) -- the"
     },
     {
       "file": "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean",
@@ -6818,6 +6961,12 @@
       "scope_text": null
     },
     {
+      "file": "lean/spec_v4/certificates/Permanent_Barrier.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
       "file": "lean/spec_v4/certificates/RangeExpansionPack.lean",
       "class": "pure-theorem",
       "scope_declared": true,
@@ -6884,6 +7033,12 @@
       "scope_text": null
     },
     {
+      "file": "lean/spec_v4/certificates/Turing_Method_Bound.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
       "file": "lean/spec_v4/certificates/TwinPrimeBoundedVerification.lean",
       "class": "pure-theorem",
       "scope_declared": true,
@@ -6906,6 +7061,24 @@
       "class": "bounded-model",
       "scope_declared": false,
       "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/ClaimAuditBoundary.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/ClaimGraphFidelity.lean",
+      "class": "bounded-model",
+      "scope_declared": true,
+      "scope_text": ""
+    },
+    {
+      "file": "lean/spec_v4/ClaimGraphStatus.lean",
+      "class": "bounded-model",
+      "scope_declared": true,
+      "scope_text": ""
     },
     {
       "file": "lean/spec_v4/CollatzBoundedDefeat.lean",
@@ -7338,6 +7511,48 @@
       "class": "pure-theorem",
       "scope_declared": true,
       "scope_text": "-- Scope:"
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Chebyshev_Psi_Core.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Planck_Landauer_Bounds.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/TOE_Spectral.lean",
+      "class": "bounded-model",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/TOE_Spectral_Triple.lean",
+      "class": "bounded-model",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/TOE_Verified.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Vacuum_Catastrophe_Bounds.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    },
+    {
+      "file": "lean/spec_v4/toe_audit/Von_Koch_Bridge.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
     },
     {
       "file": "lean/spec_v4/TorusWindingInvariant.lean",

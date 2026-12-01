@@ -1,9 +1,9 @@
 # Substantiveness Gate
 
-- Generated: 2026-11-21T12:53:12Z
-- Lean files: **526**  declarations: **2201**  predicates: **31**
+- Generated: 2026-12-01T03:06:17Z
+- Lean files: **543**  declarations: **2377**  predicates: **36**
 - Z3 premise check: **available**
-- Findings: HIGH **0**, MEDIUM **0**, LOW **525**
+- Findings: HIGH **0**, MEDIUM **0**, LOW **530**
 - Waived constant definitions: **4**
 - Verdict: **PASS**
 
@@ -12,6 +12,8 @@
 | Severity | Code | File:Line | Declaration | Detail |
 |---|---|---|---|---|
 | LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/ActualInfinityRefutation.lean:61` | `landauer_infinite_energy_contradiction` | hypothesis `h_cost : 1 ≤ cost` is not referenced in the proof |
+| LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/ClaimAuditBoundary.lean:33` | `strict_pos_lower_excludes_zero` | hypothesis `h : 0 < lo` is not referenced in the proof |
+| LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/ClaimAuditBoundary.lean:40` | `strict_neg_upper_excludes_zero` | hypothesis `h : hi < 0` is not referenced in the proof |
 | LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/CollatzBoundedDefeat.lean:72` | `collatz_horizon_defeat` | hypothesis `hn : n ≥ 1` is not referenced in the proof |
 | LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/CollatzBoundedDefeat.lean:72` | `collatz_horizon_defeat` | hypothesis `hn_max : n ≤ 100` is not referenced in the proof |
 | LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/DecidableHomotopySphere.lean:69` | `freudenthal_index_lt` | hypothesis `h : n + 1 < k` is not referenced in the proof |
@@ -108,6 +110,7 @@
 | LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/smt_bridge/zkp_commitment_bound.lean:6` | `zkp_commitment_bound` | hypothesis `_h_r : 0 ≤ r` is not referenced in the proof |
 | LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/smt_bridge/zkp_commitment_bound.lean:6` | `zkp_commitment_bound` | hypothesis `h_r_max : r < q` is not referenced in the proof |
 | LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/smt_bridge/zkp_commitment_bound.lean:6` | `zkp_commitment_bound` | hypothesis `_h_q : 1024 ≤ q` is not referenced in the proof |
+| LOW | `HYPOTHESIS_NOT_REFERENCED` | `lean/spec_v4/toe_audit/TOE_Verified.lean:75` | `log_one_add_lt_self` | hypothesis `hE : 0 < E` is not referenced in the proof |
 | LOW | `SCOPE_UNDECLARED` | `Math30Kernel/BealConjectureDefeat.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `Math30Kernel/QuantumCircuit.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `Math30Kernel/QuantumMultiQubit.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
@@ -127,7 +130,6 @@
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/HigherInductivePushout.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/RamseyLatticeEnclosure.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/bridges/ContinuumCompactnessBridge.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
-| LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/bridges/SeesawBehrendLatticeBridge.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/certificates/AbcCensusV3AuditCertificate.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/certificates/AndersonEnclosureBoundsCertificate.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/certificates/BealScale10to18Certificate.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
@@ -529,6 +531,8 @@
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/certificates/TopologicalUniquenessCertificate.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/certificates/TriadStateTransitionsCertificate.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/certificates/Z3TribunalBoundsCertificate.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
+| LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/toe_audit/TOE_Spectral.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
+| LOW | `SCOPE_UNDECLARED` | `lean/spec_v4/toe_audit/TOE_Spectral_Triple.lean:1` | `-` | bounded-model file has no explicit Scope/Cakupan/Batas klaim header |
 | LOW | `WITNESS_MISSING` | `lean/spec_v4/certificates/AbcConjectureBoundedVerification.lean:27` | `IsAbcTriple` | predicate `IsAbcTriple` is never applied to ground arguments or existentially witnessed |
 | LOW | `WITNESS_MISSING` | `lean/spec_v4/certificates/GilbreathBoundedVerification.lean:36` | `SatisfiesGilbreathHead` | predicate `SatisfiesGilbreathHead` is never applied to ground arguments or existentially witnessed |
 | LOW | `WITNESS_MISSING` | `lean/spec_v4/certificates/GoldbachBoundedVerification.lean:19` | `IsGoldbachDecomposable` | predicate `IsGoldbachDecomposable` is never applied to ground arguments or existentially witnessed |
@@ -536,6 +540,26 @@
 | LOW | `WITNESS_MISSING` | `lean/spec_v4/certificates/NewConjectureBatchI.lean:29` | `IsOppermannWitness` | predicate `IsOppermannWitness` is never applied to ground arguments or existentially witnessed |
 | LOW | `WITNESS_MISSING` | `lean/spec_v4/certificates/NewConjectureBatchI.lean:35` | `SatisfiesOppermann` | predicate `SatisfiesOppermann` is never applied to ground arguments or existentially witnessed |
 | LOW | `WITNESS_MISSING` | `lean/spec_v4/certificates/TwinPrimeBoundedVerification.lean:21` | `IsTwinPrime` | predicate `IsTwinPrime` is never applied to ground arguments or existentially witnessed |
+| LOW | `WITNESS_MISSING` | `lean/spec_v4/toe_audit/Von_Koch_Bridge.lean:52` | `VonKochBoundHolds` | predicate `VonKochBoundHolds` is never applied to ground arguments or existentially witnessed |
+
+## Mutation Results
+
+- Mutants: **12**  KILLED: **12**  SURVIVED: **0**  survival rate: **0.0**
+
+| File | Declaration | Hypothesis | Verdict |
+|---|---|---|---|
+| `lean/spec_v4/ActualInfinityRefutation.lean` | `actual_infinity_violates_conservation` | `h_bounded` | **KILLED** |
+| `lean/spec_v4/ActualInfinityRefutation.lean` | `landauer_infinite_energy_contradiction` | `h_cost` | **KILLED** |
+| `lean/spec_v4/BoundedPathGraphSpectralGap.lean` | `path_graph_spectral_gap_lower_bound` | `h` | **KILLED** |
+| `lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean` | `exponential_dominates_linear_bound` | `hn` | **KILLED** |
+| `lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean` | `circuit_density_ratio_vanishes` | `hC` | **KILLED** |
+| `lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean` | `gauge_action_gap_scale_invariant` | `hQ` | **KILLED** |
+| `lean/spec_v4/bridges/BostSlopeParsevalBridge.lean` | `bost_slope_height_budget_bound` | `hslope` | **KILLED** |
+| `lean/spec_v4/bridges/BostSlopeParsevalBridge.lean` | `path_quadric_parseval_energy_conservation` | `hparseval` | **KILLED** |
+| `lean/spec_v4/bridges/BostSlopeParsevalBridge.lean` | `iterated_parseval_remainder_suppression` | `hrem` | **KILLED** |
+| `lean/spec_v4/bridges/ContinuumCompactnessBridge.lean` | `grid_sequential_compactness` | `hu` | **KILLED** |
+| `lean/spec_v4/bridges/ContinuumCompactnessBridge.lean` | `dyadic_diagonal_extraction` | `hu` | **KILLED** |
+| `lean/spec_v4/bridges/GrhCharacterLatticeBridge.lean` | `dirichlet_character_orthogonality_bound` | `hunit` | **KILLED** |
 
 ## Waived Constant Definitions
 

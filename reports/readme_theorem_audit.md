@@ -1,7 +1,7 @@
 # README Theorem-Name Audit
 
 - README: `D:\Opencode AI Agent\Math 3.0 Tools\README.MD`
-- Lean declarations indexed: **2378** (unique names: 1046)
+- Lean declarations indexed: **2383** (unique names: 1048)
 - Backticked identifiers cited by README: **176**
 - Resolved to a declaration: **176**
 - Unresolved: **0**
