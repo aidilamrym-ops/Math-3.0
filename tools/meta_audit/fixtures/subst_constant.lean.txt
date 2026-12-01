@@ -1,0 +1,8 @@
+namespace MetaSubst
+
+/- Meta-audit negative fixture: a definition that ignores its parameter and
+   returns a constant. The gate must report a MEDIUM finding; with `--strict`
+   that MEDIUM must become a FAIL. -/
+def meta_constant_answer (n : Nat) : Nat := 0
+
+end MetaSubst

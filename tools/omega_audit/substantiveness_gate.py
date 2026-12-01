@@ -334,12 +334,23 @@ def reflexive_equality(text: str) -> bool:
     return bool(eq) and re.sub(r"\s", "", eq.group(1)) == re.sub(r"\s", "", eq.group(2))
 
 
+def strip_scope_end(rhs: str) -> str:
+    """Drop trailing `end <scope>` lines captured with the declaration body.
+
+    `parse_file` captures everything up to the next declaration, so a
+    definition inside `namespace ... end` carries the namespace's closing
+    `end` in its body. That line is not part of the definition; leaving it in
+    defeats the constant-body match. Only trailing `end` lines are removed.
+    """
+    return re.sub(r"(?:\n\s*end\b[^\n]*)+$", "", rhs).strip()
+
+
 def static_findings(d: Decl) -> list[dict]:
     out: list[dict] = []
     body = d.body.strip()
+    rhs = strip_scope_end(re.sub(r"^:=\s*", "", body).strip())
 
     if d.kind in ("def", "abbrev") and re.fullmatch(r"Prop", d.conclusion.strip()):
-        rhs = re.sub(r"^:=\s*", "", body).strip()
         if rhs == "True" or re.search(r"→\s*True\s*$", rhs):
             out.append(
                 finding(d, "HIGH", "TAUTOLOGICAL_DEFINITION",
@@ -347,7 +358,6 @@ def static_findings(d: Decl) -> list[dict]:
             )
 
     if d.kind in ("def", "abbrev") and d.params:
-        rhs = re.sub(r"^:=\s*", "", body).strip()
         if CONST_BODY_RE.match(rhs):
             out.append(
                 finding(d, "MEDIUM", "CONSTANT_DEFINITION",

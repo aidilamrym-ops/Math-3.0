@@ -1,0 +1,6 @@
+namespace MetaTheorem
+
+/- Meta-audit positive fixture: the declaration the README is allowed to cite. -/
+theorem meta_present_theorem (n : Nat) : n + 0 = n := Nat.add_zero n
+
+end MetaTheorem

@@ -1,0 +1,2 @@
+/- Meta-audit positive fixture: a Lean file that type-checks without Mathlib. -/
+theorem meta_good (n : Nat) : n + 0 = n := Nat.add_zero n

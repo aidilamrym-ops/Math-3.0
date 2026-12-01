@@ -248,12 +248,12 @@ This map is deliberately honest about what is automated and what is human-enforc
 | S1 No self-issued PASS | kernel/solver exit codes, receipts, pre-commit, human review | **partial** — artifacts are checked; narrative can still overclaim |
 | S2 Scope before proof | scope manifest, README boundaries, theorem audit | **partial** — scope is declared, not always machine-enforced |
 | S3 Zero trust tokens | `gate_strict.py`, anti-circularity gate, pre-commit | **enforced** for the Lean surface |
-| S4 Negative controls | `gate_selftest.py`; meta-audit pending (§7) | **partial** — strict gate covered; full suite pending |
+| S4 Negative controls | `gate_selftest.py`; `tools/meta_audit/run_meta_audit.py` | **partial** — 4 gates covered by isolated negative fixtures; 3 recorded `NOT_COVERED` (`manifest_verify`, `repokeeper --verify`, `audit_hardcoded_nodes`) |
 | S5 Population-scoped metrics | report fields, meta-audit receipt, human review | **partial** — reports carry counts; summaries can conflate |
 | S6 Receipts over narratives | seal pipeline, manifest verifier, pre-commit | **enforced** for files; **partial** for prose claims |
 | S7 Open-problem quarantine | README boundaries, `FORMAL_*` declarations, human review | **human-enforced** |
 | S8 Atomic seals | `seal_pipeline.py`, pre-commit, manifest verifier | **enforced** |
-| S9 Meta-audit of gates | `gate_selftest.py`; meta-audit pending (§7) | **partial** — see §7 |
+| S9 Meta-audit of gates | `tools/meta_audit/run_meta_audit.py` (13 cases + engine canary) | **partial** — canary passes; 3 gates remain `NOT_COVERED`, so the suite is not fully audited |
 | S10 Human sovereignty | Owner review, this document | **human-enforced** |
 
 A rule may not be marked `enforced` merely because a script exists. It is `enforced` only when a negative fixture demonstrates that the script rejects the failure mode and a positive fixture demonstrates that it accepts a valid case.
@@ -282,6 +282,8 @@ The initial scope is the gate suite that can be invoked on an isolated fixture:
 
 Gates without an isolated-fixture interface (`manifest_verify.py`, `repokeeper.py --verify`, `audit_hardcoded_nodes.py`) are recorded as `NOT_COVERED` with the reason, not silently omitted. They remain covered by their own end-to-end runs and by the seal pipeline.
 
+The driver is `tools/meta_audit/run_meta_audit.py`; its receipt is `reports/meta_audit.json`. It runs 13 cases (12 control, 1 boundary) across the four gates above, plus an engine canary that inverts a passing case and injects an impossible token; the canary must detect both. Fixtures are stored as `.lean.txt` templates under `tools/meta_audit/fixtures/`, materialized under `staging/meta_audit/runs/<id>/`, and deleted after the run, so no trust-token fixture is ever stored as a `.lean` file in the pinned tree. The first run found a real gate defect (§8.6); the defect is now a regression case.
+
 ---
 
 ## 8. Failure Ledger
@@ -308,6 +310,10 @@ The seal was generated before a background audit finished writing its reports. T
 
 A README Lean audit reported `FAIL` for one file and `TIMEOUT` for another under CPU contention. Direct `lake env lean` runs of both files exited 0. The audit's 240-second per-file timeout was the cause. The lesson is not “the files are fine”; it is that a `TIMEOUT` is not a `PASS` and a single run under load is not a verdict. S1/S9 require a controlled rerun and a receipt.
 
+### 8.6 The namespaced constant definition
+
+The first meta-audit run found that `substantiveness_gate.py` did not flag a `def` inside `namespace ... end`. `parse_file` captures everything up to the next declaration, so the namespace's closing `end` was included in the declaration body and the constant-body match failed. A top-level probe was flagged (`MEDIUM=1`); the namespaced fixture was not (`MEDIUM=0`). The fix was `strip_scope_end` in `static_findings`: it removes only trailing `end <scope>` lines before the constant-body checks. The failing fixture became the regression case `substantiveness.strict_rejects_constant_def`. The repo-wide gate is unchanged at `HIGH=0 MEDIUM=0 LOW=530 waived=4`, which is the evidence that the fix closes a latent hole without inflating the audit.
+
 ---
 
 ## 9. What This Document Does Not Claim
@@ -325,4 +331,4 @@ The mathematical status of the repository is unchanged by this document. Erdős�
 
 ## 10. Sign-Off
 
-This constitution is in force when it is sealed into `manifest.json` and the README carries the matching seal. The first meta-audit receipt required by S4/S9 is `reports/meta_audit.json`; until that receipt exists with a `PASS` verdict, S4 and S9 remain `partial`, not `enforced`.
+This constitution is in force when it is sealed into `manifest.json` and the README carries the matching seal. The first meta-audit receipt required by S4/S9 is `reports/meta_audit.json`; it exists with a `PASS` verdict covering 13 cases across four gates, with the engine canary passing. S4 and S9 nevertheless remain `partial`, because `manifest_verify.py`, `repokeeper.py --verify`, and `audit_hardcoded_nodes.py` are recorded as `NOT_COVERED` rather than silently omitted. A `PASS` receipt is not a promotion of the rule's status.

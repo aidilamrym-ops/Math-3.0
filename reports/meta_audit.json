@@ -1,0 +1,615 @@
+{
+  "generated": "2026-12-01T06:23:02.639378+00:00",
+  "run_id": "20261201T062257Z-baaca52b",
+  "commit": "9e51cec454b2a23a7c01c40aa7aac1b60a6b23e4",
+  "tree_dirty": true,
+  "reproduce": "python tools/meta_audit/run_meta_audit.py",
+  "python": "3.14.4",
+  "platform": "win32",
+  "driver": "tools/meta_audit/run_meta_audit.py",
+  "driver_sha256": "8efc3f69c39b32db1d1e264d19ee722e5b22b6600430c3fbf16b68465f127f4a",
+  "contract": "Every case invokes the real gate as a subprocess. A negative fixture must be rejected; a positive fixture must be accepted. The canary proves the comparator detects an injected mismatch.",
+  "cases": [
+    {
+      "case_id": "strict.accepts_clean",
+      "gate": "tools/omega_audit/gate_strict.py",
+      "kind": "control",
+      "note": "A clean Lean file must be accepted.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
+        "check",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\Clean.lean"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "exit": 0,
+      "timed_out": false,
+      "duration_seconds": 0.277,
+      "stdout_sha256": "d18825592d77b22fc6667888ff779f27dff059c435a276ba206e490d2cc5c94f",
+      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  lean files scanned: 1\n  result: FINDINGS=0  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: PASS",
+      "stderr_tail": "",
+      "expect": [
+        "verdict: PASS"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/strict_clean.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/strict/Clean.lean",
+          "sha256": "d69702c06a797a633c9f9566399a9c8696d337bd0acbdc940a98fc8a5cc5fda3",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "strict.rejects_plain_sorry",
+      "gate": "tools/omega_audit/gate_strict.py",
+      "kind": "control",
+      "note": "The strict gate must reject the `sorry` trust token.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
+        "check",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\rejects_plain_sorry.lean"
+      ],
+      "cwd": ".",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 0.272,
+      "stdout_sha256": "454659ad7eccd3b989f29379c6c2a769b8375c65c1003271b5b9a4edebbadca0",
+      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\rejects_plain_sorry.lean:3: sorry placeholder\n  result: FAIL=1  NOT_RUN=0  SKIP=0\n  verdict: FAIL\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\rejects_plain_sorry.lean:3: sorry trust token :: theorem meta_plain_sorry : 1 = 1 := by sorry\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=1\n  verdict: FAIL",
+      "stderr_tail": "",
+      "expect": [
+        "verdict: FAIL",
+        "sorry"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/strict_sorry.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/strict/rejects_plain_sorry.lean",
+          "sha256": "f4837ca8c364a2ada0d82dc98b5adcbe3771723f5be5cf2d465e44cd2b1e2c16",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "strict.rejects_sorryax",
+      "gate": "tools/omega_audit/gate_strict.py",
+      "kind": "control",
+      "note": "The strict gate must reject the `sorryAx` trust token.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
+        "check",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\rejects_sorryax.lean"
+      ],
+      "cwd": ".",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 0.281,
+      "stdout_sha256": "d15c16a8321448e8a986d3050136af04bd9c0d6da465e28e538ab8e89e7d5867",
+      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\rejects_sorryax.lean:3: sorryAx trust token :: theorem meta_sorryax_evasion : False := @sorryAx False true\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: FAIL",
+      "stderr_tail": "",
+      "expect": [
+        "verdict: FAIL",
+        "sorryAx"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/strict_sorryax.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/strict/rejects_sorryax.lean",
+          "sha256": "d46b73a1dd347e206c8594bf1772d53ee9f111102bb97861e645397494009a18",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "strict.rejects_private_axiom",
+      "gate": "tools/omega_audit/gate_strict.py",
+      "kind": "control",
+      "note": "The strict gate must reject the `axiom` trust token.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\gate_strict.py",
+        "check",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\rejects_private_axiom.lean"
+      ],
+      "cwd": ".",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 0.285,
+      "stdout_sha256": "c8aabd028ce078ed9cc5b8da7b20617e6ba630c3a58f3a08d8f036cff078339c",
+      "stdout_tail": "------------------------------------------------------------------------------\nANTI-CIRCULARITY GATE [check]\n  result: FAIL=0  NOT_RUN=0  SKIP=0\n  verdict: PASS\n------------------------------------------------------------------------------\nMATH 3.0 STRICT GATE [check]\n  FAIL     D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\strict\\rejects_private_axiom.lean:3: axiom trust token :: private axiom meta_private_cheat : False\n  lean files scanned: 1\n  result: FINDINGS=1  NOT_RUN=0  EXTERNAL_EXIT=0\n  verdict: FAIL",
+      "stderr_tail": "",
+      "expect": [
+        "verdict: FAIL",
+        "axiom"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/strict_private_axiom.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/strict/rejects_private_axiom.lean",
+          "sha256": "21205a1f5f01d3e7440961a72661635bcf8dcb2ad1b31c028e3144c5d935900c",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "substantiveness.rejects_vacuous_true",
+      "gate": "tools/omega_audit/substantiveness_gate.py",
+      "kind": "control",
+      "note": "A theorem concluding `True` is a HIGH finding and must fail.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\substantiveness_gate.py",
+        "--surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\substantiveness\\vacuous",
+        "--out-dir",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\substantiveness\\out_vacuous",
+        "--no-waivers",
+        "--no-report"
+      ],
+      "cwd": ".",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 0.23,
+      "stdout_sha256": "9685507152ca14f3af125d1c5a16f411faf66f76475d465db709d04a857850f4",
+      "stdout_tail": "substantiveness: files=1 decls=1 HIGH=1 MEDIUM=0 LOW=0 waived=0 z3=on verdict=FAIL",
+      "stderr_tail": "",
+      "expect": [
+        "verdict=FAIL"
+      ],
+      "expect_regex": [
+        "HIGH=[1-9]\\d*"
+      ],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/subst_vacuous.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/substantiveness/vacuous/Vacuous.lean",
+          "sha256": "5abbbaeb190dd3085e666c073da14e2183cc2432d11f69cad5325813f7efcba3",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "substantiveness.accepts_substantive",
+      "gate": "tools/omega_audit/substantiveness_gate.py",
+      "kind": "control",
+      "note": "Two non-trivial theorems must be accepted.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\substantiveness_gate.py",
+        "--surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\substantiveness\\substantive",
+        "--out-dir",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\substantiveness\\out_substantive",
+        "--no-waivers",
+        "--no-report"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "exit": 0,
+      "timed_out": false,
+      "duration_seconds": 0.255,
+      "stdout_sha256": "6faff818cc593590ba7d57e9003427bd567c7da92f88f84522ab1b3c2fc2f7cd",
+      "stdout_tail": "substantiveness: files=1 decls=2 HIGH=0 MEDIUM=0 LOW=0 waived=0 z3=on verdict=PASS",
+      "stderr_tail": "",
+      "expect": [
+        "verdict=PASS"
+      ],
+      "expect_regex": [
+        "HIGH=0",
+        "MEDIUM=0"
+      ],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/subst_substantive.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/substantiveness/substantive/Substantive.lean",
+          "sha256": "a4ddb179cbcc155b1828a30615b57f52f11031f1cdcdfc29be79d571ac936e0c",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "substantiveness.strict_rejects_constant_def",
+      "gate": "tools/omega_audit/substantiveness_gate.py",
+      "kind": "control",
+      "note": "A parameter-ignoring definition is MEDIUM; --strict must fail it.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\omega_audit\\substantiveness_gate.py",
+        "--surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\substantiveness\\constant",
+        "--out-dir",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\substantiveness\\out_constant",
+        "--no-waivers",
+        "--no-report",
+        "--strict"
+      ],
+      "cwd": ".",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 0.214,
+      "stdout_sha256": "f0269905d3b2673f820f7a8db71c0f7a843fda262273f27595d90a0d0c5f109b",
+      "stdout_tail": "substantiveness: files=1 decls=1 HIGH=0 MEDIUM=1 LOW=0 waived=0 z3=on verdict=FAIL",
+      "stderr_tail": "",
+      "expect": [
+        "verdict=FAIL"
+      ],
+      "expect_regex": [
+        "MEDIUM=[1-9]\\d*"
+      ],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/subst_constant.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/substantiveness/constant/Constant.lean",
+          "sha256": "b0d2ba5ad5e7c021ba0b64c09ea2a4bdf612a61c7a7eda233f70d9a8f0e8d16a",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "theorem_audit.present",
+      "gate": "tools/readme_theorem_audit.py",
+      "kind": "control",
+      "note": "A cited declaration that exists must resolve.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\readme_theorem_audit.py",
+        "--readme",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\theorem_readme_present.md",
+        "--surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\surface",
+        "--out-dir",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\out_theorem_readme_present"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "exit": 0,
+      "timed_out": false,
+      "duration_seconds": 0.13,
+      "stdout_sha256": "0acd2d21633e5c639036648780ab7a90e63810413f532d497025261884776930",
+      "stdout_tail": "cited=1 resolved=1 missing=0",
+      "stderr_tail": "",
+      "expect": [
+        "resolved=1",
+        "missing=0"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/theorem_present.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/theorem_audit/surface/Surface.lean",
+          "sha256": "aecbee15be86ec91061e8da09e1c377206386be0bf70900146e6a746965a3b57",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/meta_audit/fixtures/theorem_readme_present.md",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/theorem_audit/theorem_readme_present.md",
+          "sha256": "169457b64debed2dd1f699654bec888f1746edfa24811ad37a723f4eaef971f3",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "theorem_audit.missing",
+      "gate": "tools/readme_theorem_audit.py",
+      "kind": "control",
+      "note": "A positive claim about a non-existent declaration must fail.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\readme_theorem_audit.py",
+        "--readme",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\theorem_readme_missing.md",
+        "--surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\surface",
+        "--out-dir",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\out_theorem_readme_missing"
+      ],
+      "cwd": ".",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 0.151,
+      "stdout_sha256": "1c790ea66a296458a01d48031f0ae45c526ba67038de17422c54993c7ac03ac6",
+      "stdout_tail": "cited=1 resolved=0 missing=1\nMISSING: meta_missing_theorem",
+      "stderr_tail": "",
+      "expect": [
+        "missing=1"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/theorem_present.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/theorem_audit/surface/Surface.lean",
+          "sha256": "aecbee15be86ec91061e8da09e1c377206386be0bf70900146e6a746965a3b57",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/meta_audit/fixtures/theorem_readme_missing.md",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/theorem_audit/theorem_readme_missing.md",
+          "sha256": "1fbdd64424e0205e0e767cf803ad677e873f764ecd3efec22a326651fada66c2",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "theorem_audit.negative",
+      "gate": "tools/readme_theorem_audit.py",
+      "kind": "boundary",
+      "note": "A negative-context mention is suppressed by design; this pins the boundary.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\tools\\readme_theorem_audit.py",
+        "--readme",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\theorem_readme_negative.md",
+        "--surface",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\surface",
+        "--out-dir",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\theorem_audit\\out_theorem_readme_negative"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "exit": 0,
+      "timed_out": false,
+      "duration_seconds": 0.141,
+      "stdout_sha256": "571fda49c1dbec8b06039f55ee7e309a8464bc0585814324b36f8c5c360a5bb6",
+      "stdout_tail": "cited=0 resolved=0 missing=0",
+      "stderr_tail": "",
+      "expect": [
+        "cited=0",
+        "missing=0"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/theorem_present.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/theorem_audit/surface/Surface.lean",
+          "sha256": "aecbee15be86ec91061e8da09e1c377206386be0bf70900146e6a746965a3b57",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/meta_audit/fixtures/theorem_readme_negative.md",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/theorem_audit/theorem_readme_negative.md",
+          "sha256": "4abf888fa7c461d8487fa2372c514c23a206b1068301d7923860e5eb61f79efa",
+          "role": "fixture"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "readme_lean.accepts_compiling_file",
+      "gate": "tools/readme_lean_audit.py",
+      "kind": "control",
+      "note": "A cited file that type-checks must be accepted.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\readme_lean\\accepts_compiling_file\\tools\\readme_lean_audit.py"
+      ],
+      "cwd": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/accepts_compiling_file",
+      "expected_exit": 0,
+      "exit": 0,
+      "timed_out": false,
+      "duration_seconds": 1.609,
+      "stdout_sha256": "b6f42a88742b7ccf57221ba044bdc10329359abb9a32d5e93d8f95d458942880",
+      "stdout_tail": "cited_unique_files=1\nunresolved_citations=0\ncounts={'PASS': 1}",
+      "stderr_tail": "",
+      "expect": [
+        "unresolved_citations=0",
+        "'PASS': 1"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/lean_readme_good.md",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/accepts_compiling_file/README.MD",
+          "sha256": "5dabdda16729c65fd0b2f2c161d33f0a1ebbe6cc047e582b7603576c630a49ed",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/meta_audit/fixtures/lean_lakefile.toml",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/accepts_compiling_file/lean/lakefile.toml",
+          "sha256": "fd3713564a3f9fc3b5e2c43e23dac3840a307bd62ec47357aabb19a80479d82c",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/meta_audit/fixtures/lean_good.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/accepts_compiling_file/lean/Good.lean",
+          "sha256": "8f77ead8dbb0e1a2cea0d354e4ab884d18edda5cd875da48b2d793d861b31bd5",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/readme_lean_audit.py",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/accepts_compiling_file/tools/readme_lean_audit.py",
+          "sha256": "4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112",
+          "role": "gate_copy"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "readme_lean.rejects_noncompiling_file",
+      "gate": "tools/readme_lean_audit.py",
+      "kind": "control",
+      "note": "A cited file that exists but does not compile must fail.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\readme_lean\\rejects_noncompiling_file\\tools\\readme_lean_audit.py"
+      ],
+      "cwd": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_noncompiling_file",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 1.315,
+      "stdout_sha256": "ae1be4112d114968702d72ccb0f9f2b6943704fa690f796b5532f233ddc35da7",
+      "stdout_tail": "cited_unique_files=1\nunresolved_citations=0\ncounts={'FAIL': 1}\nFAIL: lean\\Bad.lean",
+      "stderr_tail": "",
+      "expect": [
+        "'FAIL': 1"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/lean_readme_bad.md",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_noncompiling_file/README.MD",
+          "sha256": "fec707ff9e8c406b23de7a4a26b4660a7081c2ced70b2786e9f823b731dbbe78",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/meta_audit/fixtures/lean_lakefile.toml",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_noncompiling_file/lean/lakefile.toml",
+          "sha256": "fd3713564a3f9fc3b5e2c43e23dac3840a307bd62ec47357aabb19a80479d82c",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/meta_audit/fixtures/lean_bad.lean.txt",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_noncompiling_file/lean/Bad.lean",
+          "sha256": "27e33b820b70e4a29d09f101c2592be9e806674c60a672e55931aae03579e1f4",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/readme_lean_audit.py",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_noncompiling_file/tools/readme_lean_audit.py",
+          "sha256": "4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112",
+          "role": "gate_copy"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    },
+    {
+      "case_id": "readme_lean.rejects_missing_file",
+      "gate": "tools/readme_lean_audit.py",
+      "kind": "control",
+      "note": "A cited file that does not exist must fail.",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "D:\\Opencode AI Agent\\Math 3.0 Tools\\staging\\meta_audit\\runs\\20261201T062257Z-baaca52b\\readme_lean\\rejects_missing_file\\tools\\readme_lean_audit.py"
+      ],
+      "cwd": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_missing_file",
+      "expected_exit": 1,
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 0.15,
+      "stdout_sha256": "f32e19976bf13606637b95fe8d85e2bddaa6e73d4b849ee2248765524c79a1b3",
+      "stdout_tail": "cited_unique_files=0\nunresolved_citations=1\ncounts={}",
+      "stderr_tail": "",
+      "expect": [
+        "unresolved_citations=1"
+      ],
+      "expect_regex": [],
+      "fixtures": [
+        {
+          "source": "tools/meta_audit/fixtures/lean_readme_missing.md",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_missing_file/README.MD",
+          "sha256": "12e5a7219394b513b624ba945749e43fb234403645126bd30858b9abb0a85c8d",
+          "role": "fixture"
+        },
+        {
+          "source": "tools/readme_lean_audit.py",
+          "materialized": "staging/meta_audit/runs/20261201T062257Z-baaca52b/readme_lean/rejects_missing_file/tools/readme_lean_audit.py",
+          "sha256": "4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112",
+          "role": "gate_copy"
+        }
+      ],
+      "problems": [],
+      "result": "PASS"
+    }
+  ],
+  "canary": {
+    "case_id": "strict.accepts_clean",
+    "actual_exit": 0,
+    "inverted_expected_exit": 1,
+    "injected_token": "__meta_audit_canary_token__",
+    "detected_problems": [
+      "exit 0 != expected 1",
+      "missing output token '__meta_audit_canary_token__'"
+    ],
+    "result": "PASS",
+    "note": "The comparator must detect both the inverted exit code and the injected token. Fewer than two detections means the engine is not sensitive to one of its checks."
+  },
+  "not_covered": [
+    {
+      "gate": "tools/omega_audit/manifest_verify.py",
+      "reason": "Derives the repository root from its own location and verifies the live manifest. There is no isolated-fixture interface; a fixture would have to reproduce the entire ledger. Covered end-to-end by tools/seal_pipeline.py and the pre-commit hook."
+    },
+    {
+      "gate": "mcp/t2n/core/repokeeper.py --verify",
+      "reason": "Verifies the live manifest and README seal, same as above. Covered by the seal pipeline, not by an isolated fixture."
+    },
+    {
+      "gate": "tools/audit_hardcoded_nodes.py",
+      "reason": "Targets are hardcoded repository paths (8 Python solvers, 28 Lean certificates); the tool has no --surface/--readme interface. Covered by the end-to-end `make audit` run."
+    }
+  ],
+  "known_boundaries": [
+    {
+      "gate": "tools/omega_audit/substantiveness_gate.py",
+      "boundary": "Raises ValueError (exit 1) when --surface is outside the repository root, because it calls Path.relative_to(ROOT). This is fail-closed, not a soundness hole; the meta-audit therefore materializes fixtures under staging/."
+    },
+    {
+      "gate": "tools/readme_theorem_audit.py",
+      "boundary": "Drops a citation when the text after it, up to the next clause boundary, contains a negative marker such as `does not exist`. A false negative sentence is therefore invisible to the audit by design. The theorem_audit.suppresses_negative_context case pins this behavior."
+    },
+    {
+      "gate": "tools/readme_lean_audit.py",
+      "boundary": "Derives ROOT from its own location and writes reports/ there. The meta-audit runs a byte-identical copy rooted at the fixture tree and records the source and copy SHA-256; the copy is the real gate, not a reimplementation."
+    },
+    {
+      "gate": "tools/readme_lean_audit.py",
+      "boundary": "On Windows, subprocess.run(['lake', ...]) resolves lake.exe through CreateProcess and does not execute a lake.bat shim placed earlier on PATH. A negative fixture must fail at the Lean level (a cited file that does not compile), not by shimming the toolchain."
+    },
+    {
+      "gate": "tools/omega_audit/substantiveness_gate.py (--mutate)",
+      "boundary": "compile_mutant returns False on any exception, including a 600 s TimeoutExpired, so a timed-out mutant is recorded as KILLED. The 12/12 run completed without a timeout, but the code path does not distinguish a compile error from a timeout. This is a mutation-evidence boundary, not a soundness claim."
+    }
+  ],
+  "method_notes": [
+    "Every case invokes the real gate as a subprocess with sys.executable; the driver never imports the gate's decision logic.",
+    "Fixtures are stored as .lean.txt templates, materialized under staging/meta_audit/runs/<id>/, and deleted after the run. No trust-token fixture is ever stored as a .lean file in the pinned tree.",
+    "The engine canary re-runs the comparator with an inverted exit code and an injected impossible token; it must report both mismatches."
+  ],
+  "summary": {
+    "cases": 13,
+    "passed": 13,
+    "failed": 0,
+    "not_covered": 3,
+    "gates_covered": [
+      "tools/omega_audit/gate_strict.py",
+      "tools/omega_audit/substantiveness_gate.py",
+      "tools/readme_lean_audit.py",
+      "tools/readme_theorem_audit.py"
+    ],
+    "run_dir_retained": false
+  },
+  "verdict": "PASS"
+}

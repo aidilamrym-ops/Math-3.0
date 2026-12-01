@@ -1,0 +1,3 @@
+/- Meta-audit control fixture: no placeholder and no trust token.
+   The strict gate must accept this file. -/
+theorem meta_clean_add : 1 + 1 = 2 := by decide

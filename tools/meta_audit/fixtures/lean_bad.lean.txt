@@ -1,0 +1,3 @@
+/- Meta-audit negative fixture: a Lean file that exists but does not compile.
+   The README Lean audit must report FAIL, not PASS. -/
+theorem meta_bad : 1 = 2 := by rfl

@@ -1,0 +1,5 @@
+/- Meta-audit negative fixture: `private axiom` is still an axiom declaration.
+   A line-anchored `^axiom` scan does not match a modifier before `axiom`. -/
+private axiom meta_private_cheat : False
+
+theorem meta_private_thm : False := meta_private_cheat

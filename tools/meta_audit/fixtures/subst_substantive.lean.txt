@@ -1,0 +1,11 @@
+namespace MetaSubst
+
+/- Meta-audit positive fixture: two real theorems with non-trivial conclusions.
+   The substantiveness gate must accept them. -/
+theorem meta_succ_lt_succ (a b : Nat) (h : a < b) : a + 1 < b + 1 :=
+  Nat.succ_lt_succ h
+
+theorem meta_add_comm (a b : Nat) : a + b = b + a :=
+  Nat.add_comm a b
+
+end MetaSubst

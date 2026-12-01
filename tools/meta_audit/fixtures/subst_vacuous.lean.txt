@@ -1,0 +1,7 @@
+namespace MetaSubst
+
+/- Meta-audit negative fixture: a theorem whose conclusion is literally `True`.
+   The substantiveness gate must report a HIGH finding. -/
+theorem meta_vacuous_true : True := by trivial
+
+end MetaSubst
