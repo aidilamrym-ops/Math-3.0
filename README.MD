@@ -23,6 +23,8 @@ The toolchain combines:
 
 An entry that is only a bounded model is never presented as a proof of the full theorem.
 
+**Sovereignty discipline.** The non-waivable verification hierarchy — ground, meta-protocol, RSI loop, artifacts — is codified in [`SOVEREIGNTY.md`](SOVEREIGNTY.md). It defines what no agent may waive: no self-issued PASS, scope before proof, negative controls, population-scoped metrics, atomic seals, and open-problem quarantine. The enforcement map in §6 distinguishes rules that are mechanized from rules that remain human-enforced.
+
 ---
 
 ## 2. Key Features
@@ -668,10 +670,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-8599534364e779601d553f0e45bcd481477842141d2d31bf99dbb6993aff7769
+fe3ea441ceb893434d48baa8b48ffc6cdf6e0cbd721cea26035a97be4c69195c
 ```
 
-**Manifest Rows:** 1,842 files pinned  
+**Manifest Rows:** 1,843 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -718,7 +720,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,842-row SHA-256 ledger
+├── manifest.json                  # 1,843-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -961,7 +963,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,842 rows, SHA-256 locked: `8599534364e779601d553f0e45bcd481477842141d2d31bf99dbb6993aff7769`  
+> **Manifest:** 1,843 rows, SHA-256 locked: `fe3ea441ceb893434d48baa8b48ffc6cdf6e0cbd721cea26035a97be4c69195c`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---
