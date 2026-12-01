@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T18:14:39.054183+00:00",
+  "generated": "2026-12-01T18:57:27.419741+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 61,
+  "cited_unique_files": 62,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 61
+    "PASS": 62
   },
   "results": [
     {
@@ -406,6 +406,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "'Math30.Certificates.WallD2.foxMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.minorCol' depends on axioms: [propext]\n'Math30.Certificates.WallD2.foxMinor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_eq_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_2_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor3_det' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_submatrix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_det' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMinor_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.vecMul_eq_sum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMatrix_rows_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.twisted_boundary_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\certificates\\Wall_D2_TwistedCohomology.lean",
+      "lean_path": "spec_v4\\certificates\\Wall_D2_TwistedCohomology.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.WallD2.rho' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxBoundary1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxBoundary2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxBoundary1_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMatrix_mulVec_foxBoundary1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.twisted_chain_complex_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.twisted_h1_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.kernelVector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.foxMatrix_mulVec_kernelVector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.cokernelWitness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.cokernelWitness_dot_kernelVector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.twisted_h2_cokernel_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.twisted_cokernel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.WallD2.no_nonzero_fin4_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {

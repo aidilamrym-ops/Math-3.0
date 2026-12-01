@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-01T17:55:43.882824+00:00",
+  "generated": "2026-12-01T18:37:54.172404+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "517e8e3555ed29fb701b5cb8106c8e82593f090e8e4a64e85e68b2515314e0c2",
+  "readme_semantic_sha256": "4fa6c5e3385196c9e9b403129cc34fed8f045cbe2c530fa2957c7e3cd13fdd00",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 184,
-  "resolved": 184,
+  "cited_identifiers": 190,
+  "resolved": 190,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -245,6 +245,10 @@
     "flat_step_zero_dissipation": [
       "lean/spec_v4/bridges/ScaleInvariantEnergyBridge.lean"
     ],
+    "foxBoundary1_ne_zero": [
+      "lean/spec_v4/_scratch.lean",
+      "lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean"
+    ],
     "foxMatrix_rows_linearIndependent": [
       "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean"
     ],
@@ -424,6 +428,10 @@
     "no_missed_pairs_of_window": [
       "lean/spec_v4/certificates/Turing_Method_Bound.lean"
     ],
+    "no_nonzero_fin4_boundary": [
+      "lean/spec_v4/_scratch.lean",
+      "lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean"
+    ],
     "no_surjection_finite": [
       "lean/spec_v4/InfiniteInFiniteSpace.lean"
     ],
@@ -566,6 +574,22 @@
     ],
     "twisted_boundary_injective": [
       "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean"
+    ],
+    "twisted_chain_complex_exact": [
+      "lean/spec_v4/_scratch.lean",
+      "lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean"
+    ],
+    "twisted_cokernel_finrank": [
+      "lean/spec_v4/_scratch.lean",
+      "lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean"
+    ],
+    "twisted_h1_vanishes": [
+      "lean/spec_v4/_scratch.lean",
+      "lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean"
+    ],
+    "twisted_h2_cokernel_nontrivial": [
+      "lean/spec_v4/_scratch.lean",
+      "lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean"
     ],
     "weak_residual_subsequence_vanishes": [
       "lean/spec_v4/bridges/WeakOperatorConsistencyBridge.lean"

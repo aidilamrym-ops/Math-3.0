@@ -105,6 +105,22 @@ Math 3.0 includes comprehensive pipeline verification artifacts for the OpenAI M
 
 Scope: FORMAL_FINITE_THEOREM. The topological conclusion of Theorem 1.1 (no finite 2-dimensional model), the perfectness of `K = ⟨⟨x₁², x₂³⟩⟩`, the finite plus construction and the tower obstruction are **not** formalized and remain **OPEN**. The certificate does not prove Wall's D(2) conjecture or its negation. Compile: `lake env lean` on `spec_v4/certificates/Wall_D2_FoxMinor.lean` → exit 0, 0 warnings, 17 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`. Substantiveness gate: 1 file / 17 declarations, HIGH=0, MEDIUM=0, LOW=0, 3/3 mutants killed; targeted mutations (the `ζ ≠ 1` hypothesis and a matrix entry) 2/2 killed. Receipt: `reports/wall_d2_foxminor_verification.json`.
 
+### 4.2 Opsi A — twisted Fox chain complex for family #321
+
+`lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean` imports `lean/spec_v4/certificates/Wall_D2_FoxMinor.lean` and extends the #321 certificate to the twisted Fox chain complex of the 5-generator, 4-relator presentation P at a primitive cube root of unity (`ζ ^ 2 + ζ + 1 = 0`, `ζ ≠ 1`).
+
+**Orientation correction.** The literal request for a nonzero 1×4 row b with `b * foxMatrix ζ = 0` is impossible: the imported theorem `foxMatrix_rows_linearIndependent` makes the left kernel of `foxMatrix ζ` trivial. The file proves this as `no_nonzero_fin4_boundary`. The mathematically correct twisted boundary is the 1×5 Fox cocycle `foxBoundary1 ζ = (1 - ρ(x₁), 1 - ρ(a₁), 1 - ρ(x₂), 1 - ρ(a₂), 1 - ρ(s)) = (2, 1 - ζ, 1 - ζ², 2, 0)`, and the complex is `ℂ⁴ --(foxMatrix ζ)ᵀ--> ℂ⁵ --(foxBoundary1 ζ)--> ℂ¹` (dually `ℂ¹ → ℂ⁵ → ℂ⁴`).
+
+The file proves:
+
+- `foxBoundary1_ne_zero`: the twisted boundary is nonzero;
+- `twisted_chain_complex_exact`: `foxBoundary1 ζ * (foxMatrix ζ)ᵀ = 0`, the Fox identity `Σ_i (∂r/∂x_i)(1 - ρ(x_i)) = 1 - ρ(r) = 0`;
+- `twisted_h1_vanishes`: `ker (v ↦ v ᵥ* foxMatrix ζ) = ⊥`, i.e. the twisted second homology `H₂(B; L_ρ) = 0` (equivalently the twisted first cohomology `H¹ = 0`);
+- `twisted_h2_cokernel_nontrivial`: `v ↦ v ᵥ* foxMatrix ζ` is not surjective, with the explicit witness `(1, 0, 0, 1, 0)`;
+- `twisted_cokernel_finrank`: `dim(ℂ⁵ / im ∂₂) = 5 - 4 = 1`.
+
+Scope: FORMAL_FINITE_THEOREM. The topological conclusion of Theorem 1.1, the perfectness of `K = ⟨⟨x₁², x₂³⟩⟩`, the finite plus construction and the tower obstruction remain **OPEN**; the 2-generator group G = ⟨x₁, x₂ | x₁² = x₂³⟩ is the model of the perfect subgroup K, while the imported 4×5 matrix is the Fox matrix of the ambient presentation P. Compile: `lake env lean` on `spec_v4/certificates/Wall_D2_TwistedCohomology.lean` → exit 0, 0 warnings, 14 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`. Substantiveness gate: 1 file / 14 declarations, HIGH=0, MEDIUM=0, LOW=0, 3/3 mutants killed; targeted mutations (the `ζ ^ 2 + ζ + 1 = 0` hypothesis and a `foxBoundary1` matrix entry) 2/2 killed. Receipt: `reports/wall_d2_twisted_verification.json`.
+
 ---
 
 ## 5. Mathematical Foundations
@@ -656,6 +672,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 | `lean/spec_v4/bridges/SeesawBehrendLatticeBridge.lean` | BRIDGE-09: Behrend density cap & Seesaw gram positivity (3 declarations, 3/3 mutants killed) | ✅ Verified |
 | `lean/spec_v4/bridges/GrhCharacterLatticeBridge.lean` | BRIDGE-10: Dirichlet character orthogonality, GRH window positivity, Masullo gap (3 declarations, 3/3 mutants killed) | ✅ Verified |
 | `Wall_D2_FoxMinor.lean` | Wall's D(2) finite Fox-minor certificate: `foxMinor_det`, `foxMinor_det_ne_zero`, `foxMatrix_rows_linearIndependent`, `twisted_boundary_injective` (FORMAL_FINITE_THEOREM); Theorem 1.1, perfectness of K, plus construction and tower obstruction OPEN | ✅ Verified |
+| `Wall_D2_TwistedCohomology.lean` | Wall's D(2) twisted Fox chain complex: `foxBoundary1_ne_zero`, `twisted_chain_complex_exact`, `twisted_h1_vanishes`, `twisted_h2_cokernel_nontrivial`, `twisted_cokernel_finrank` (FORMAL_FINITE_THEOREM); 1×4 boundary impossible, 1×5 Fox cocycle used; Theorem 1.1, perfectness of K, plus construction and tower obstruction OPEN | ✅ Verified |
 
 **Goldbach scope boundary:** `goldbach_bounded_up_to_100` and `goldbach_bounded_up_to_500` are FORMAL_FINITE_THEOREMs. The 500-bound checks all 249 even values with explicit prime-pair witnesses; the 100-bound remains as a smaller historical certificate. `goldbach_even_gt_six_odd_primes` is a structural FORMAL_GENERAL_THEOREM: any decomposition of an even n > 6 uses two odd primes. The full Goldbach Conjecture, `∀ even n ≥ 4, IsGoldbachDecomposable n`, remains **OPEN**; no density or asymptotic claim is made.
 
@@ -687,10 +704,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-4124407fa813608e686bffac5b207f6ebc1c1c644dfda6af7b177225f6ebbdd2
+a3e35a71f882d417d931bc14b83fb07ec34ca70d0f4b7efbb40784a581c3f851
 ```
 
-**Manifest Rows:** 1,892 files pinned  
+**Manifest Rows:** 1,899 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -737,7 +754,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,892-row SHA-256 ledger
+├── manifest.json                  # 1,899-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -980,7 +997,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,892 rows, SHA-256 locked: `4124407fa813608e686bffac5b207f6ebc1c1c644dfda6af7b177225f6ebbdd2`  
+> **Manifest:** 1,899 rows, SHA-256 locked: `a3e35a71f882d417d931bc14b83fb07ec34ca70d0f4b7efbb40784a581c3f851`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

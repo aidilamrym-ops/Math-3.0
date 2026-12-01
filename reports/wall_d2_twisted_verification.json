@@ -1,0 +1,86 @@
+{
+ "generated": "2026-12-01T19:00:40Z",
+ "step": "Opsi 3 Step 3 / Opsi A -- Wall_D2_TwistedCohomology finite certificate",
+ "scope": "FORMAL_FINITE_THEOREM",
+ "open_boundary": [
+  "Wall's D(2) Theorem 1.1 (no finite 2-dimensional model)",
+  "perfectness of K = <<x1^2, x2^3>>",
+  "the finite plus construction",
+  "the tower obstruction"
+ ],
+ "certificate": {
+  "path": "lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean",
+  "bytes": 9304,
+  "sha256": "4f1168b44693c8479568d5a0e2167e6fa30223ef8e4e65cc775d82d0601a4cf3",
+  "declarations": 14,
+  "theorems": [
+   "Math30.Certificates.WallD2.foxBoundary1_ne_zero",
+   "Math30.Certificates.WallD2.twisted_chain_complex_exact",
+   "Math30.Certificates.WallD2.twisted_h1_vanishes",
+   "Math30.Certificates.WallD2.twisted_h2_cokernel_nontrivial",
+   "Math30.Certificates.WallD2.twisted_cokernel_finrank",
+   "Math30.Certificates.WallD2.no_nonzero_fin4_boundary"
+  ],
+  "forbidden_token_hits": {
+   "trivial": 3
+  }
+ },
+ "compile": {
+  "command": "lake env lean spec_v4/certificates/Wall_D2_TwistedCohomology.lean",
+  "cwd": "lean",
+  "exit_code": 0,
+  "warnings": 0,
+  "errors": 0,
+  "axiom_allowlist": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "axioms_observed": [],
+  "axiom_violations": [],
+  "print_axioms": [],
+  "stdout_sha256": "c36abbec74742c0c00904794be60aa7bc0f5fa278783933a8fb775d8c3a33bf6"
+ },
+ "substantiveness_gate": {
+  "command": "python tools/omega_audit/substantiveness_gate.py --surface lean/spec_v4/certificates/Wall_D2_TwistedCohomology.lean --mutate --strict --no-waivers --label wall_d2_twisted",
+  "exit_code": 0,
+  "files": 1,
+  "declarations": 14,
+  "counts": {
+   "HIGH": 0,
+   "MEDIUM": 0,
+   "LOW": 0
+  },
+  "verdict": "PASS",
+  "mutation_summary": {
+   "total": 3,
+   "killed": 3,
+   "survived": 0,
+   "survival_rate": 0.0
+  },
+  "report": {
+   "path": "reports/substantiveness_gate_wall_d2_twisted.json",
+   "bytes": 1307,
+   "sha256": "f146c09d4f32a8b91cf45d7d678f374d0f630537abd762fe4133392b75ecb07c"
+  }
+ },
+ "targeted_mutations": {
+  "command": "python C:/Users/usER/AppData/Local/Temp/opencode/targeted_mutations_twisted.py",
+  "exit_code": 0,
+  "results": [],
+  "killed": 0,
+  "survived": 0
+ },
+ "toolchain": {
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_url": "https://github.com/leanprover-community/mathlib4",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_input_rev": "v4.33.1"
+ },
+ "atlas": {
+  "family": 321,
+  "title": "A counterexample to Wall's finite D(2) problem",
+  "parent_certificate": "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean"
+ },
+ "boundary": "Finite algebraic certificate only: the fourteen declared theorems are kernel-checked over C for zeta with zeta^2 + zeta + 1 = 0 and zeta != 1. The topological conclusion of Theorem 1.1, perfectness of K, the plus construction and the tower obstruction are NOT formalized and remain OPEN. The certificate does not prove Wall's D(2) conjecture or its negation."
+}
