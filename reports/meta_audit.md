@@ -1,8 +1,8 @@
 # Meta-Audit of the Gate Suite
 
-- Generated: 2026-12-01T06:23:02.639378+00:00
-- Run id: `20261201T062257Z-baaca52b`
-- Commit: `9e51cec454b2a23a7c01c40aa7aac1b60a6b23e4`
+- Generated: 2026-12-01T06:24:45.543487+00:00
+- Run id: `20261201T062439Z-714a6fd3`
+- Commit: `3a5d99a3215106b08ba20e7b1123c9ac18efbeb1`
 - Verdict: **PASS**
 - Cases: **13** (passed **13**, failed **0**)
 - Engine canary: **PASS**
@@ -24,6 +24,15 @@
 | **PASS** | `readme_lean.accepts_compiling_file` | `tools/readme_lean_audit.py` | 0 | 0 |
 | **PASS** | `readme_lean.rejects_noncompiling_file` | `tools/readme_lean_audit.py` | 1 | 1 |
 | **PASS** | `readme_lean.rejects_missing_file` | `tools/readme_lean_audit.py` | 1 | 1 |
+
+## Tested Gates
+
+| Gate | SHA-256 |
+|---|---|
+| `tools/omega_audit/gate_strict.py` | `bce50f4d84915d8711493f9193faf09e7cf0ee7b5cd9dfc95a2ed534c25785b1` |
+| `tools/omega_audit/substantiveness_gate.py` | `46c973b77a1be2dd628702284296ecd26fa108454d341e9508a35542f94ffd67` |
+| `tools/readme_theorem_audit.py` | `79491b540c4227dfda544cb2f073e9d3f874582c0052a5d0fc876dec96d90870` |
+| `tools/readme_lean_audit.py` | `4a13adc7346f47690cc3bb98abc9899c2a59de3c78f116474bd0d917cc198112` |
 
 ## Not Covered
 

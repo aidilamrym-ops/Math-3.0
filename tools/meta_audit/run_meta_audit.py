@@ -59,6 +59,8 @@ SUBST_GATE = ROOT / "tools" / "omega_audit" / "substantiveness_gate.py"
 THEOREM_AUDIT = ROOT / "tools" / "readme_theorem_audit.py"
 LEAN_AUDIT = ROOT / "tools" / "readme_lean_audit.py"
 
+GATES = [STRICT_GATE, SUBST_GATE, THEOREM_AUDIT, LEAN_AUDIT]
+
 NOT_COVERED = [
     {
         "gate": "tools/omega_audit/manifest_verify.py",
@@ -576,6 +578,10 @@ def write_receipt(receipt: dict) -> None:
                     lines += ["", "```text", case["stderr_tail"], "```"]
                 lines.append("")
 
+    lines += ["", "## Tested Gates", "", "| Gate | SHA-256 |", "|---|---|"]
+    for gate in receipt["gates"]:
+        lines.append(f"| `{gate['path']}` | `{gate['sha256']}` |")
+
     lines += ["", "## Not Covered", ""]
     for item in receipt["not_covered"]:
         lines.append(f"- `{item['gate']}` — {item['reason']}")
@@ -667,6 +673,9 @@ def main() -> int:
         ),
         "cases": results,
         "canary": canary,
+        "gates": [
+            {"path": rel(path), "sha256": sha256_file(path)} for path in GATES
+        ],
         "not_covered": NOT_COVERED,
         "known_boundaries": KNOWN_BOUNDARIES,
         "method_notes": METHOD_NOTES,
