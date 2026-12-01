@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T09:24:19.351330+00:00",
+  "generated": "2026-12-01T10:36:30.828630+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 59,
+  "cited_unique_files": 60,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 59
+    "PASS": 60
   },
   "results": [
     {
@@ -278,6 +278,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "'Math30.Certificates.erdos_straus_mod120_eq25_general' depends on axioms: [propext, Quot.sound]\n'Math30.Certificates.erdos_straus_mod120_eq73_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod120_eq97_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq49_general' depends on axioms: [propext, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq73_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq97_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod168_eq145_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mod840_covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\certificates\\ErdosStraus_MordellPrimes_100k.lean",
+      "lean_path": "spec_v4\\certificates\\ErdosStraus_MordellPrimes_100k.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {

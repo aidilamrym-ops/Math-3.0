@@ -1,0 +1,109 @@
+{
+  "generated": "2026-12-01T10:13:10.961588+00:00",
+  "source": "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean",
+  "source_sha256": "74f9ceeb913a75e6a9954ca09a23c00cd843269d9ad1b254e854db9aed8daa95",
+  "witness_receipt": "reports/erdos_straus_mordell_primes_100k.json",
+  "witness_receipt_sha256": "2561b14b2991cf2547f6c72e4292bc6c6255ce3449ffc8d91d8243cb8e98d236",
+  "population": {
+    "targeted_mutants": 6,
+    "witness_coordinate": 3,
+    "range_bound": 3,
+    "control_compiles": 1
+  },
+  "control": {
+    "exit": 0,
+    "timed_out": false,
+    "duration_seconds": 27.19,
+    "stdout_tail": "'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "stderr_tail": "",
+    "verdict": "COMPILES"
+  },
+  "mutants": [
+    {
+      "id": "witness_x_1009",
+      "kind": "witness_coordinate",
+      "old": "refine ⟨253, 85100, 944524900,",
+      "new": "refine ⟨254, 85100, 944524900,",
+      "note": "witness x of p=1009 incremented by 1",
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 30.693,
+      "stdout_tail": "spec_v4\\_mut_100k_witness_x_1009.lean:978:74: error: unsolved goals\np : ℕ\nhp_le : p ≤ 100000\nhp_prime : Nat.Prime p\nhr : p % 840 = 169\n⊢ False\n'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "stderr_tail": "",
+      "verdict": "KILLED"
+    },
+    {
+      "id": "witness_y_2521",
+      "kind": "witness_coordinate",
+      "old": "refine ⟨636, 70588, 5611746,",
+      "new": "refine ⟨636, 70589, 5611746,",
+      "note": "witness y of p=2521 incremented by 1",
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 26.73,
+      "stdout_tail": "spec_v4\\_mut_100k_witness_y_2521.lean:30:72: error: unsolved goals\np : ℕ\nhp_le : p ≤ 100000\nhp_prime : Nat.Prime p\nhr : p % 840 = 1\n⊢ False\n'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "stderr_tail": "",
+      "verdict": "KILLED"
+    },
+    {
+      "id": "witness_z_99961",
+      "kind": "witness_coordinate",
+      "old": "refine ⟨24998, 80781037, 37470780694,",
+      "new": "refine ⟨24998, 80781037, 37470780695,",
+      "note": "witness z of p=99961 incremented by 1",
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 25.847,
+      "stdout_tail": "...9041 : IsErdosStrausDecomposable 89041\nh92401 : IsErdosStrausDecomposable 92401\nh93241 : IsErdosStrausDecomposable 93241\nh96601 : IsErdosStrausDecomposable 96601\nh97441 : IsErdosStrausDecomposable 97441\n⊢ False\n'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "stderr_tail": "",
+      "verdict": "KILLED"
+    },
+    {
+      "id": "range_hn100_true",
+      "kind": "range_bound",
+      "old": "(hn100 : n ≤ 100000)",
+      "new": "(hn100 : True)",
+      "note": "replace the final theorem's upper bound with True",
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 26.507,
+      "stdout_tail": "spec_v4\\_mut_100k_range_hn100_true.lean:2860:71: error: Application type mismatch: The argument\n  hn100\nhas type\n  True\nbut is expected to have type\n  n ≤ 100000\nin the application\n  le_trans (Nat.le_of_dvd ?m.52 hpn) hn100\n'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "stderr_tail": "",
+      "verdict": "KILLED"
+    },
+    {
+      "id": "range_hn100_100001",
+      "kind": "range_bound",
+      "old": "(hn100 : n ≤ 100000)",
+      "new": "(hn100 : n ≤ 100001)",
+      "note": "weaken the final theorem's upper bound by one",
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 23.543,
+      "stdout_tail": "spec_v4\\_mut_100k_range_hn100_100001.lean:2860:71: error: Application type mismatch: The argument\n  hn100\nhas type\n  n ≤ 100001\nbut is expected to have type\n  n ≤ 100000\nin the application\n  le_trans (Nat.le_of_dvd ?m.56 hpn) hn100\n'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "stderr_tail": "",
+      "verdict": "KILLED"
+    },
+    {
+      "id": "range_hp_le_true",
+      "kind": "range_bound",
+      "old": "theorem erdos_straus_mordell_primes_up_to_100000 (p : ℕ) (hp_le : p ≤ 100000)",
+      "new": "theorem erdos_straus_mordell_primes_up_to_100000 (p : ℕ) (hp_le : True)",
+      "note": "replace the witness-table upper bound with True",
+      "exit": 1,
+      "timed_out": false,
+      "duration_seconds": 23.774,
+      "stdout_tail": "...mut_100k_range_hp_le_true.lean:2862:50: error: Application type mismatch: The argument\n  hp_le\nhas type\n  p ≤ 100000\nbut is expected to have type\n  True\nin the application\n  erdos_straus_mordell_primes_up_to_100000 p hp_le\n'Math30.Certificates.erdos_straus_residue_1_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_121_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_169_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_289_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_361_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_residue_529_up_to_100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.erdos_straus_mordell_primes_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.erdos_straus_all_integers_up_to_100000' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "stderr_tail": "",
+      "verdict": "KILLED"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "killed": 6,
+    "survived": 0,
+    "timed_out": 0,
+    "survival_rate": 0.0
+  },
+  "verdict": "PASS"
+}

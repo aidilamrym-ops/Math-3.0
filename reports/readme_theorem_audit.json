@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-01T09:06:10.891475+00:00",
+  "generated": "2026-12-01T10:39:49.625643+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "645d8bc6d85ab51a5cb62882ba56bfdc7a7740d64efe06c1b8452dfb255a60f5",
+  "readme_semantic_sha256": "1845c12d8eb9795b3d4c248937f89c32ffe7ec2f450497cb67ffcb9191e4e224",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 178,
-  "resolved": 178,
+  "cited_identifiers": 180,
+  "resolved": 180,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -134,6 +134,9 @@
     "erdos_straus_all_integers_up_to_10000": [
       "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_Bounded.lean"
     ],
+    "erdos_straus_all_integers_up_to_100000": [
+      "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean"
+    ],
     "erdos_straus_bounded_up_to_200": [
       "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean"
     ],
@@ -187,6 +190,9 @@
     ],
     "erdos_straus_mordell_primes_up_to_10000": [
       "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_Bounded.lean"
+    ],
+    "erdos_straus_mordell_primes_up_to_100000": [
+      "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_100k.lean"
     ],
     "erdos_straus_of_decomposable_divisor": [
       "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
