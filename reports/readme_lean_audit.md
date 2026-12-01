@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-12-01T12:31:53.951928+00:00
+- Generated: 2026-12-01T18:14:39.054183+00:00
 - Workers: 1
-- Cited unique files: 60
+- Cited unique files: 61
 - Unresolved citations: 0
-- Counts: {'PASS': 60}
+- Counts: {'PASS': 61}
 
 | Status | File | Notes |
 |---|---|---|
@@ -57,6 +57,7 @@
 | PASS | `lean\spec_v4\certificates\Turing_Method_Bound.lean` |  |
 | PASS | `lean\spec_v4\certificates\TwinPrimeBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\VolumeConjectureBoundary.lean` |  |
+| PASS | `lean\spec_v4\certificates\Wall_D2_FoxMinor.lean` |  |
 | PASS | `lean\spec_v4\smt_bridge\box_feasibility_witness.lean` |  |
 | PASS | `lean\spec_v4\smt_bridge\contraction_bound.lean` |  |
 | PASS | `lean\spec_v4\smt_bridge\ledger_cross_multiplication.lean` |  |

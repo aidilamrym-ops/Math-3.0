@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-01T12:12:34.869811+00:00",
+  "generated": "2026-12-01T17:55:43.882824+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "b287b5ace58003616d588a3698b6b83008b922098bbd07cec4020d9b787c1f62",
+  "readme_semantic_sha256": "517e8e3555ed29fb701b5cb8106c8e82593f090e8e4a64e85e68b2515314e0c2",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 180,
-  "resolved": 180,
+  "cited_identifiers": 184,
+  "resolved": 184,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -244,6 +244,15 @@
     ],
     "flat_step_zero_dissipation": [
       "lean/spec_v4/bridges/ScaleInvariantEnergyBridge.lean"
+    ],
+    "foxMatrix_rows_linearIndependent": [
+      "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean"
+    ],
+    "foxMinor_det": [
+      "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean"
+    ],
+    "foxMinor_det_ne_zero": [
+      "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean"
     ],
     "freudenthal_stability_bound": [
       "lean/spec_v4/DecidableHomotopySphere.lean",
@@ -554,6 +563,9 @@
     ],
     "twin_prime_witnesses_below_200": [
       "lean/spec_v4/certificates/TwinPrimeBoundedVerification.lean"
+    ],
+    "twisted_boundary_injective": [
+      "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean"
     ],
     "weak_residual_subsequence_vanishes": [
       "lean/spec_v4/bridges/WeakOperatorConsistencyBridge.lean"

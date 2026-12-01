@@ -1,0 +1,241 @@
+{
+ "generated": "2026-12-01T17:13:20Z",
+ "step": "Opsi 3 Step 2 - Wall_D2_FoxMinor finite certificate",
+ "scope": "FORMAL_FINITE_THEOREM",
+ "open_boundary": [
+  "Wall's D(2) Theorem 1.1 (no finite 2-dimensional model)",
+  "perfectness of K = <<x1^2, x2^3>>",
+  "the finite plus construction",
+  "the tower obstruction"
+ ],
+ "certificate": {
+  "path": "lean/spec_v4/certificates/Wall_D2_FoxMinor.lean",
+  "bytes": 7459,
+  "sha256": "d5fdaf206cc07c345e88128370b180c41e052c574cd31af29e34502988761b58",
+  "declarations": 17,
+  "theorems": [
+   "Math30.Certificates.WallD2.foxMinor_det",
+   "Math30.Certificates.WallD2.foxMinor_det_ne_zero",
+   "Math30.Certificates.WallD2.foxMatrix_rows_linearIndependent",
+   "Math30.Certificates.WallD2.twisted_boundary_injective"
+  ],
+  "forbidden_token_hits": {}
+ },
+ "compile": {
+  "command": "lake env lean spec_v4/certificates/Wall_D2_FoxMinor.lean",
+  "cwd": "lean",
+  "exit_code": 0,
+  "warnings": 0,
+  "errors": 0,
+  "axiom_allowlist": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "axioms_observed": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "axiom_violations": [],
+  "print_axioms": [
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMatrix",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.minorCol",
+    "axioms": [
+     "propext"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor3",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_eq_submatrix",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_row",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_2_0",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_2_1",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_2_2",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_2_3",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor3_det",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_submatrix_succ",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_det",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMinor_det_ne_zero",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.vecMul_eq_sum_rows",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.foxMatrix_rows_linearIndependent",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "Math30.Certificates.WallD2.twisted_boundary_injective",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "stdout_sha256": "d5feff27eff0111a848b2eb9ab63db33c1dd4947751a7d2b0bd9d5946a6e5bfc"
+ },
+ "substantiveness_gate": {
+  "command": "python tools/omega_audit/substantiveness_gate.py --surface lean/spec_v4/certificates/Wall_D2_FoxMinor.lean --mutate --strict --no-waivers --label wall_d2_strict",
+  "exit_code": 0,
+  "files": 1,
+  "declarations": 17,
+  "counts": {
+   "HIGH": 0,
+   "MEDIUM": 0,
+   "LOW": 0
+  },
+  "verdict": "PASS",
+  "mutation_summary": {
+   "total": 3,
+   "killed": 3,
+   "survived": 0,
+   "survival_rate": 0.0
+  },
+  "report": {
+   "path": "reports/substantiveness_gate_wall_d2_strict.json",
+   "bytes": 1273,
+   "sha256": "7b0dede60488576ce397ef8616894e8709905b8cf7a0105469e8f6b14452d99a"
+  }
+ },
+ "targeted_mutations": {
+  "command": "python C:/Users/usER/AppData/Local/Temp/opencode/targeted_mutations.py",
+  "exit_code": 0,
+  "results": [
+   {
+    "mutation": "h1 : zeta != 1 -> True (foxMinor_det_ne_zero)",
+    "exit_code": 1,
+    "verdict": "KILLED"
+   },
+   {
+    "mutation": "foxMinor entry -2 -> -3",
+    "exit_code": 1,
+    "verdict": "KILLED"
+   }
+  ],
+  "killed": 2,
+  "survived": 0
+ },
+ "toolchain": {
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_url": "https://github.com/leanprover-community/mathlib4",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_input_rev": "v4.33.1"
+ },
+ "atlas": {
+  "family": 321,
+  "title": "A counterexample to Wall's finite D(2) problem",
+  "baseline_report": {
+   "path": "reports/opsi3_step1b_rebaseline.md",
+   "bytes": 43499,
+   "sha256": "6afb3b7c8ed9de9bd665b725baa05e1e3de402adb61f8b55e164584c657d6af1"
+  },
+  "baseline_receipt": {
+   "path": "reports/opsi3_step1b_partition.json",
+   "bytes": 214218,
+   "sha256": "3b380e0817a7395e8c654298b91a4be8e1dd17e014bdfe2dc7d3672f1287563c"
+  }
+ },
+ "boundary": "Finite algebraic certificate only: the four declared theorems are kernel-checked over C for zeta with zeta^2 + zeta + 1 = 0 and zeta != 1. The topological conclusion of Theorem 1.1, perfectness of K, the plus construction and the tower obstruction are NOT formalized and remain OPEN. The certificate does not prove Wall's D(2) conjecture or its negation."
+}

@@ -1,0 +1,53 @@
+{
+ "generated": "2026-12-01",
+ "step": "Opsi 3 Step 1B — upstream re-baseline of the 234 Atlas-unformalized families",
+ "worktree_head": "4363569",
+ "changed": [
+  "reports/opsi3_step1b_rebaseline.md",
+  "reports/opsi3_step1b_partition.json",
+  "reports/opsi3_step1b_digests.json"
+ ],
+ "not_changed": [
+  "lean/**/*.lean",
+  "README.MD",
+  "manifest.json"
+ ],
+ "artifacts": {
+  "report": {
+   "path": "reports/opsi3_step1b_rebaseline.md",
+   "bytes": 43499,
+   "sha256": "6afb3b7c8ed9de9bd665b725baa05e1e3de402adb61f8b55e164584c657d6af1"
+  },
+  "partition_receipt": {
+   "path": "reports/opsi3_step1b_partition.json",
+   "bytes": 214218,
+   "sha256": "3b380e0817a7395e8c654298b91a4be8e1dd17e014bdfe2dc7d3672f1287563c"
+  }
+ },
+ "inputs": {
+  "atlas": {
+   "path": "reports/openai_math_verification_atlas.json",
+   "bytes": 834004,
+   "sha256": "830030ed12a196f67029da03b66d5f98933a1d0774321d9373d93438594e5b6f"
+  },
+  "upstream": {
+   "remote": "https://github.com/hamzabellouch/math.git",
+   "commit": "12fe0796ed4adb4f4865a6a75056d62ee2de6244",
+   "commit_date": "2026-10-11T20:55:00Z",
+   "toolchain": "leanprover/lean4:v4.34.1",
+   "formalization_yaml": "lean/formalization.yaml",
+   "formalization_yaml_sha256": "45319c4161637e6a9e5a627e2c6e865fe36c40aa3c69bf9d1b83d9c07660542a"
+  },
+  "local_toolchain": "leanprover/lean4:v4.33.1"
+ },
+ "scope": {
+  "atlas_families": 373,
+  "unformalized_rebaselined": 234,
+  "unregistered_upstream": 105,
+  "truly_unformalized": 129,
+  "recommended_target": 321,
+  "recommended_scope": "FORMAL_FINITE_THEOREM",
+  "topological_conclusion": "OPEN"
+ },
+ "boundary": "Textual screen over the upstream tree at the pinned commit; no lake build, no Lean invocation, no Comparator run. The fuzzy topic-directory screen is a heuristic, not an attribution. No theorem of this step is claimed verified."
+}

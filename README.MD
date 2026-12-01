@@ -92,6 +92,19 @@ An entry that is only a bounded model is never presented as a proof of the full 
 
 Math 3.0 includes comprehensive pipeline verification artifacts for the OpenAI Math catalogue and advanced open-problem solvers. All dynamic contraction results in trials (e.g., Beal Conjecture, Yu Deng Fluid states, Quantum Topology Volume Conjecture) are computed via trace-based spectral bounds, ensuring robust verification across variable matrix geometries.
 
+### 4.1 Opsi 3 — Atlas re-baseline and Wall's D(2) finite certificate
+
+**Step 1B re-baseline (2026-12-01).** The 234 Atlas-`unformalized` families were re-baselined against the upstream `lean/` tree at commit 12fe0796 (2026-10-11, toolchain v4.34.1): **105 unregistered-upstream** families have a scope page, a comparator config and a clean solution module but are absent from lean/formalization.yaml, and **129 truly unformalized** families have no scope page, no registry entry and no module for the principal theorem. The full partition, per-family evidence and digest manifest are `reports/opsi3_step1b_rebaseline.md` (SHA-256 6afb3b7c8ed9de9bd665b725baa05e1e3de402adb61f8b55e164584c657d6af1), `reports/opsi3_step1b_partition.json` (SHA-256 3b380e0817a7395e8c654298b91a4be8e1dd17e014bdfe2dc7d3672f1287563c) and `reports/opsi3_step1b_digests.json`. The 105-family registry gap and the three Atlas-registry drift items (#32, #79, #378) are documented findings only; no external upstream file was modified.
+
+**Step 2 certificate.** `lean/spec_v4/certificates/Wall_D2_FoxMinor.lean` formalizes the finite Fox-minor certificate for Atlas family #321, *A counterexample to Wall's finite D(2) problem*. Over `ℂ`, for `ζ` with `ζ ^ 2 + ζ + 1 = 0` and `ζ ≠ 1`, it proves:
+
+- `foxMinor_det`: the `(x₁, a₁, x₂, s)` minor of the evaluated Fox matrix has determinant `-4 * (1 - ζ ^ 2)`;
+- `foxMinor_det_ne_zero`: that determinant is nonzero;
+- `foxMatrix_rows_linearIndependent`: the four rows of the evaluated Fox matrix are linearly independent;
+- `twisted_boundary_injective`: the twisted second boundary `Dᵀ : ℂ⁴ → ℂ⁵` is injective, so `H₂(B; L_ρ) = 0` because the presentation 2-complex has no 3-cells.
+
+Scope: FORMAL_FINITE_THEOREM. The topological conclusion of Theorem 1.1 (no finite 2-dimensional model), the perfectness of `K = ⟨⟨x₁², x₂³⟩⟩`, the finite plus construction and the tower obstruction are **not** formalized and remain **OPEN**. The certificate does not prove Wall's D(2) conjecture or its negation. Compile: `lake env lean` on `spec_v4/certificates/Wall_D2_FoxMinor.lean` → exit 0, 0 warnings, 17 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`. Substantiveness gate: 1 file / 17 declarations, HIGH=0, MEDIUM=0, LOW=0, 3/3 mutants killed; targeted mutations (the `ζ ≠ 1` hypothesis and a matrix entry) 2/2 killed. Receipt: `reports/wall_d2_foxminor_verification.json`.
+
 ---
 
 ## 5. Mathematical Foundations
@@ -578,9 +591,9 @@ Four active frontier modules extend the formalization to finite homotopy models 
 - **Master Laboratory Report:** `reports/math30_laboratory_report.json` (SHA-256 locked, zero placeholders).
 - **Individual Certificates:** 37 certified Lean 4 certificates (21 core entries + 6 regression-armor entries + 10 bridge modules) bound via cryptographic hash chains to Lean 4 kernel theorems.
 - **Certificate Index:** `reports/certificates/certificate_index.json` (legacy Phase 9 JSON-source registry: 25 entries, separate from the Lean inventory below).
-- **README claim audit:** `python tools/readme_lean_audit.py` resolves and type-checks every live Lean file cited in this README. Archived VACUOUS certificates are cited as plain-text paths under `reports/flawed_artifacts/` and are intentionally excluded from the compile audit. Latest run: **60/60 PASS, 0 unresolved**, single worker (sequential). The machine-readable result is `reports/readme_lean_audit.json`.
-- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`. The new `ErdosStraus_Mod840_Expansion.lean` was compiled separately (`lake build`, exit 0, 0 warnings) and so was `ErdosStraus_MordellPrimes_100k.lean` (`lake env lean`, exit 0, 0 warnings, 8 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`); both are covered by the README claim audit below; the 526-file figure records the last canonical full-surface run.
-- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **180/180 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
+- **README claim audit:** `python tools/readme_lean_audit.py` resolves and type-checks every live Lean file cited in this README. Archived VACUOUS certificates are cited as plain-text paths under `reports/flawed_artifacts/` and are intentionally excluded from the compile audit. Latest run: **61/61 PASS, 0 unresolved**, single worker (sequential). The machine-readable result is `reports/readme_lean_audit.json`.
+- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`. The new `ErdosStraus_Mod840_Expansion.lean` was compiled separately (`lake build`, exit 0, 0 warnings) and so was `ErdosStraus_MordellPrimes_100k.lean` (`lake env lean`, exit 0, 0 warnings, 8 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`); both are covered by the README claim audit below; the `Wall_D2_FoxMinor.lean` certificate was also compiled separately (`lake env lean`, exit 0, 0 warnings, 17 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`) and is covered by the same audit; the 526-file figure records the last canonical full-surface run.
+- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **184/184 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
 - **Substantiveness gate:** `python tools/omega_audit/substantiveness_gate.py` implements the five controls in `reports/AUDIT_METHODOLOGY.md`: Z3 inhabitance/counter-model checks, hypothesis mutation, constant-definition and tautology scanning, and pure-theorem versus bounded-model scope separation. Latest full-suite substantiveness run: **526 files, 2,219 declarations, HIGH=0, MEDIUM=0, verdict PASS** (`reports/substantiveness_gate_full526.json`); BRIDGE-01 through BRIDGE-10 and Batch 10-24 targeted runs: **HIGH=0, MEDIUM=0, all mutants killed** (Batch 13: 3 declarations, LOW=2, 2/2 killed; Batch 14: 4 declarations, LOW=1, 2/2 killed; Batch 15: 4 declarations, LOW=0, 3/3 killed; Batch 16: 5 declarations, LOW=1, 2/2 killed; Batch 17: 3 declarations, LOW=1, 2/2 killed; Batch 18: 6 declarations, LOW=0, 4/4 killed; Batch 19: 2 declarations, LOW=0, 2/2 killed; Batch 20: 13 declarations, LOW=3 pre-existing, 10/10 killed; Batch 21: 8 declarations, LOW=0, 6/6 killed; Batch 22: 3 declarations, LOW=0, 3/3 killed; Batch 23: 24 declarations, LOW=0, 5/5 killed; Batch 24: 29 declarations, LOW=0, 9/9 killed); the audited compile surface totals **526 files / 2,219 declarations**. Negative control over `reports/flawed_artifacts/` detects the archived vacuous certificates (`reports/substantiveness_gate_regression.json`). Scope classes are recorded in `reports/model_scope_manifest.json`. The Unicode hypothesis lexer, including divisibility and non-divisibility signs, is pinned by an executable regression in tools/omega_audit/mutation_parser_selftest.py.
 
 ### Lean 4 Certificate Inventory (sorry-free)
@@ -642,6 +655,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 | `lean/spec_v4/bridges/BostSlopeParsevalBridge.lean` | BRIDGE-08: Bost slope Parseval energy bounds (3 declarations, 3/3 mutants killed) | ✅ Verified |
 | `lean/spec_v4/bridges/SeesawBehrendLatticeBridge.lean` | BRIDGE-09: Behrend density cap & Seesaw gram positivity (3 declarations, 3/3 mutants killed) | ✅ Verified |
 | `lean/spec_v4/bridges/GrhCharacterLatticeBridge.lean` | BRIDGE-10: Dirichlet character orthogonality, GRH window positivity, Masullo gap (3 declarations, 3/3 mutants killed) | ✅ Verified |
+| `Wall_D2_FoxMinor.lean` | Wall's D(2) finite Fox-minor certificate: `foxMinor_det`, `foxMinor_det_ne_zero`, `foxMatrix_rows_linearIndependent`, `twisted_boundary_injective` (FORMAL_FINITE_THEOREM); Theorem 1.1, perfectness of K, plus construction and tower obstruction OPEN | ✅ Verified |
 
 **Goldbach scope boundary:** `goldbach_bounded_up_to_100` and `goldbach_bounded_up_to_500` are FORMAL_FINITE_THEOREMs. The 500-bound checks all 249 even values with explicit prime-pair witnesses; the 100-bound remains as a smaller historical certificate. `goldbach_even_gt_six_odd_primes` is a structural FORMAL_GENERAL_THEOREM: any decomposition of an even n > 6 uses two odd primes. The full Goldbach Conjecture, `∀ even n ≥ 4, IsGoldbachDecomposable n`, remains **OPEN**; no density or asymptotic claim is made.
 
@@ -673,10 +687,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-45b8c57bffc30b27a334a772fee65d4068a9d9dbba5559aa7e28ad9488b52901
+4124407fa813608e686bffac5b207f6ebc1c1c644dfda6af7b177225f6ebbdd2
 ```
 
-**Manifest Rows:** 1,882 files pinned  
+**Manifest Rows:** 1,892 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -723,7 +737,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,882-row SHA-256 ledger
+├── manifest.json                  # 1,892-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -966,7 +980,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,882 rows, SHA-256 locked: `45b8c57bffc30b27a334a772fee65d4068a9d9dbba5559aa7e28ad9488b52901`  
+> **Manifest:** 1,892 rows, SHA-256 locked: `4124407fa813608e686bffac5b207f6ebc1c1c644dfda6af7b177225f6ebbdd2`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---
