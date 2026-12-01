@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-01T02:59:18.339077+00:00",
+  "generated": "2026-12-01T04:47:00.941347+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "213e7d7cb47ced412c18345678b8af11445b3520d4c431de1193aa2db2ae29c2",
+  "readme_semantic_sha256": "e8333a37e0dd14b05883a43cce7c0b9eb7f359a524c414854f243c5fab511c84",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 176,
-  "resolved": 176,
+  "cited_identifiers": 178,
+  "resolved": 178,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -34,7 +34,6 @@
       "lean/spec_v4/bridges/SeesawBehrendLatticeBridge.lean"
     ],
     "bost_slope_height_budget_bound": [
-      "lean/spec_v4/_mut_BostSlopeParsevalBridge_bost_slope_height_budget_bound.lean",
       "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean"
     ],
     "bounded_grid_accumulation": [
@@ -132,6 +131,9 @@
     "erdos_straus_23_of_24_covered": [
       "lean/spec_v4/certificates/ErdosStraus_Mod24_Expansion.lean"
     ],
+    "erdos_straus_all_integers_up_to_10000": [
+      "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_Bounded.lean"
+    ],
     "erdos_straus_bounded_up_to_200": [
       "lean/spec_v4/certificates/ErdosStrausBoundedVerification.lean"
     ],
@@ -182,6 +184,9 @@
     ],
     "erdos_straus_mordell_prime_factor": [
       "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
+    ],
+    "erdos_straus_mordell_primes_up_to_10000": [
+      "lean/spec_v4/certificates/ErdosStraus_MordellPrimes_Bounded.lean"
     ],
     "erdos_straus_of_decomposable_divisor": [
       "lean/spec_v4/certificates/ErdosStraus_RecursiveDescent.lean"
@@ -330,7 +335,6 @@
       "lean/spec_v4/bridges/GuinandWeilSpectralBridge.lean"
     ],
     "iterated_parseval_remainder_suppression": [
-      "lean/spec_v4/_mut_BostSlopeParsevalBridge_bost_slope_height_budget_bound.lean",
       "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean"
     ],
     "landauer_bits_le_energy": [
@@ -428,7 +432,6 @@
       "lean/spec_v4/HorizonFrontierTests.lean"
     ],
     "path_quadric_parseval_energy_conservation": [
-      "lean/spec_v4/_mut_BostSlopeParsevalBridge_bost_slope_height_budget_bound.lean",
       "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean"
     ],
     "pi_n_sphere_n_iso": [
