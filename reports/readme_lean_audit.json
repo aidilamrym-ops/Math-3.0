@@ -1,11 +1,12 @@
 {
-  "generated": "2026-12-01T18:57:27.419741+00:00",
+  "generated": "2026-12-02T04:14:04.936845+00:00",
   "readme": "README.MD",
   "workers": 1,
   "cited_unique_files": 62,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 62
+    "PASS": 61,
+    "TIMEOUT": 1
   },
   "results": [
     {
@@ -147,14 +148,6 @@
     {
       "path": "lean\\spec_v4\\bridges\\AsymptoticCircuitGaugeBridge.lean",
       "lean_path": "spec_v4\\bridges\\AsymptoticCircuitGaugeBridge.lean",
-      "rc": 0,
-      "status": "PASS",
-      "stdout": "",
-      "stderr": ""
-    },
-    {
-      "path": "lean\\spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
-      "lean_path": "spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
       "rc": 0,
       "status": "PASS",
       "stdout": "",
@@ -502,6 +495,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "'VonKoch.L' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.psi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.chebyshevError' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.VonKochBoundHolds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.chebyshevError_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.log_sq_div_sqrt_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.vonKoch_implies_sublinear_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.vonKoch_finite_sample_check' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
+      "lean_path": "spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
+      "rc": null,
+      "status": "TIMEOUT",
+      "stdout": "",
       "stderr": ""
     }
   ]

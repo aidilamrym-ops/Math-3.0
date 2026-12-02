@@ -704,7 +704,7 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-1c4bec96a519a4e6c5f1185a5c51e4bfd66c83389e1c5eadff5cfa47141ce753
+d8a62d1e8f0d0a31a2f1ea235ab5db86d2263cdd245308d163048e5ed8546f7e
 ```
 
 **Manifest Rows:** 1,921 files pinned  
@@ -997,7 +997,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,921 rows, SHA-256 locked: `1c4bec96a519a4e6c5f1185a5c51e4bfd66c83389e1c5eadff5cfa47141ce753`  
+> **Manifest:** 1,921 rows, SHA-256 locked: `d8a62d1e8f0d0a31a2f1ea235ab5db86d2263cdd245308d163048e5ed8546f7e`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---
