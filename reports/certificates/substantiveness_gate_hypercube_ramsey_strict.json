@@ -1,0 +1,50 @@
+{
+  "generated": "2026-12-02T03:48:04Z",
+  "surfaces": [
+    "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\certificates\\Hypercube_Ramsey_Bounds.lean"
+  ],
+  "lean_files": 1,
+  "declarations": 6,
+  "predicates": 3,
+  "z3_available": true,
+  "waivers_applied": [],
+  "counts": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 2
+  },
+  "verdict": "PASS",
+  "findings": [
+    {
+      "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
+      "line": 28,
+      "declaration": "Contains",
+      "severity": "LOW",
+      "code": "WITNESS_MISSING",
+      "detail": "predicate `Contains` is never applied to ground arguments or existentially witnessed"
+    },
+    {
+      "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
+      "line": 36,
+      "declaration": "RamseyNumber",
+      "severity": "LOW",
+      "code": "WITNESS_MISSING",
+      "detail": "predicate `RamseyNumber` is never applied to ground arguments or existentially witnessed"
+    }
+  ],
+  "mutations": [],
+  "mutation_summary": {
+    "total": 0,
+    "killed": 0,
+    "survived": 0,
+    "survival_rate": null
+  },
+  "scope": [
+    {
+      "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
+      "class": "pure-theorem",
+      "scope_declared": false,
+      "scope_text": null
+    }
+  ]
+}
