@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-03T05:37:25.274948+00:00",
+  "generated": "2026-12-03T08:48:30.743578+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 64,
+  "cited_unique_files": 66,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 64
+    "PASS": 66
   },
   "results": [
     {
@@ -241,6 +241,14 @@
       "stderr": ""
     },
     {
+      "path": "lean\\spec_v4\\certificates\\DeterministicFactorization_X2Plus1.lean",
+      "lean_path": "spec_v4\\certificates\\DeterministicFactorization_X2Plus1.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.DeterministicFactorization.X_sq_add_one_irreducible_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.X_sq_add_one_reducible_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.irreducible_mod_three' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.irreducible_mod_seven' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.irreducible_mod_eleven' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.irreducible_mod_nineteen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.reducible_mod_five' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.reducible_mod_thirteen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.factor_mod_five' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.DeterministicFactorization.factor_mod_thirteen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    {
       "path": "lean\\spec_v4\\certificates\\DiscreteInertiaBoundaryDeterminant.lean",
       "lean_path": "spec_v4\\certificates\\DiscreteInertiaBoundaryDeterminant.lean",
       "rc": 0,
@@ -390,6 +398,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\certificates\\SymmetricSignMatrix_Singularity.lean",
+      "lean_path": "spec_v4\\certificates\\SymmetricSignMatrix_Singularity.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.SymmetricSignMatrix.det_even_of_sign_matrix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.SymmetricSignMatrix.sym2_det' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SymmetricSignMatrix.sym2_singular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SymmetricSignMatrix.card_sym2_entries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SymmetricSignMatrix.card_singular_sym2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SymmetricSignMatrix.card_sym3_entries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SymmetricSignMatrix.card_singular_sym3' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {

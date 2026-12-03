@@ -1,0 +1,40 @@
+{
+  "generated": "2026-12-03T07:35:49Z",
+  "surfaces": [
+    "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\certificates\\SymmetricSignMatrix_Singularity.lean"
+  ],
+  "lean_files": 1,
+  "declarations": 13,
+  "predicates": 0,
+  "z3_available": true,
+  "waivers_applied": [],
+  "counts": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "verdict": "PASS",
+  "findings": [],
+  "mutations": [
+    {
+      "file": "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean",
+      "declaration": "det_even_of_sign_matrix",
+      "verdict": "KILLED",
+      "hypothesis": "hn"
+    }
+  ],
+  "mutation_summary": {
+    "total": 1,
+    "killed": 1,
+    "survived": 0,
+    "survival_rate": 0.0
+  },
+  "scope": [
+    {
+      "file": "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean",
+      "class": "pure-theorem",
+      "scope_declared": true,
+      "scope_text": ""
+    }
+  ]
+}

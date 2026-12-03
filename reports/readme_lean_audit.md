@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-12-03T05:37:25.274948+00:00
+- Generated: 2026-12-03T08:48:30.743578+00:00
 - Workers: 1
-- Cited unique files: 64
+- Cited unique files: 66
 - Unresolved citations: 0
-- Counts: {'PASS': 64}
+- Counts: {'PASS': 66}
 
 | Status | File | Notes |
 |---|---|---|
@@ -37,6 +37,7 @@
 | PASS | `lean\spec_v4\bridges\WeakOperatorConsistencyBridge.lean` |  |
 | PASS | `lean\spec_v4\certificates\AbcConjectureBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\BealScale10to18Certificate.lean` |  |
+| PASS | `lean\spec_v4\certificates\DeterministicFactorization_X2Plus1.lean` |  |
 | PASS | `lean\spec_v4\certificates\DiscreteInertiaBoundaryDeterminant.lean` |  |
 | PASS | `lean\spec_v4\certificates\DiscreteSylvesterInertiaTraceNormInvariant.lean` |  |
 | PASS | `lean\spec_v4\certificates\ErdosStrausBoundedVerification.lean` |  |
@@ -56,6 +57,7 @@
 | PASS | `lean\spec_v4\certificates\RangeExpansionPack.lean` |  |
 | PASS | `lean\spec_v4\certificates\RiemannZetaInvariantCertificate.lean` |  |
 | PASS | `lean\spec_v4\certificates\SophieGermainFermatTheorem.lean` |  |
+| PASS | `lean\spec_v4\certificates\SymmetricSignMatrix_Singularity.lean` |  |
 | PASS | `lean\spec_v4\certificates\Turing_Method_Bound.lean` |  |
 | PASS | `lean\spec_v4\certificates\TwinPrimeBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\VolumeConjectureBoundary.lean` |  |

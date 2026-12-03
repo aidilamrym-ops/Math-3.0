@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-03T05:17:08.860003+00:00",
+  "generated": "2026-12-03T08:27:40.811228+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "171f64819df86c4a27b6dc9261cd99f3b5bd864a833f81efa3fdb19ae3aa9e5b",
+  "readme_semantic_sha256": "9950a6aa8743c4f90b274f77d0fa84fdd6a7c95876a41e40459c9344bcf82425",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 200,
-  "resolved": 200,
+  "cited_identifiers": 215,
+  "resolved": 215,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -23,6 +23,12 @@
     ],
     "K5_nonbipartite": [
       "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
+    "X_sq_add_one_irreducible_iff": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
+    ],
+    "X_sq_add_one_reducible_iff": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
     ],
     "abc_coprime_radical_product": [
       "lean/spec_v4/certificates/AbcConjectureBoundedVerification.lean"
@@ -72,6 +78,12 @@
     "cantor_no_surjection": [
       "lean/spec_v4/CantorDiagonalization.lean"
     ],
+    "card_singular_sym2": [
+      "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean"
+    ],
+    "card_sym2_entries": [
+      "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean"
+    ],
     "chargeZ_ne_zero_actionZ_ge_one": [
       "lean/spec_v4/LatticeInstantonBound.lean"
     ],
@@ -109,6 +121,9 @@
     ],
     "descent_budget": [
       "lean/spec_v4/FiniteLimitBoundary.lean"
+    ],
+    "det_even_of_sign_matrix": [
+      "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean"
     ],
     "dirichlet_character_orthogonality_bound": [
       "lean/spec_v4/bridges/GrhCharacterLatticeBridge.lean"
@@ -235,6 +250,12 @@
     ],
     "exponential_dominates_linear_bound": [
       "lean/spec_v4/bridges/AsymptoticCircuitGaugeBridge.lean"
+    ],
+    "factor_mod_five": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
+    ],
+    "factor_mod_thirteen": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
     ],
     "finitary_information_conservation": [
       "lean/spec_v4/UniversalFinitaryInformationConservation.lean"
@@ -364,6 +385,18 @@
     ],
     "interval_enclosure_preserves_weil_positivity": [
       "lean/spec_v4/bridges/GuinandWeilSpectralBridge.lean"
+    ],
+    "irreducible_mod_eleven": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
+    ],
+    "irreducible_mod_nineteen": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
+    ],
+    "irreducible_mod_seven": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
+    ],
+    "irreducible_mod_three": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
     ],
     "isPrimitiveRoot_iff_criterion": [
       "lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean"
@@ -509,6 +542,12 @@
     "ramsey_one_edge": [
       "lean/spec_v4/ErdosSzekeresRamsey.lean"
     ],
+    "reducible_mod_five": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
+    ],
+    "reducible_mod_thirteen": [
+      "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean"
+    ],
     "reyssat_abc_triple_witness": [
       "lean/spec_v4/certificates/AbcConjectureBoundedVerification.lean"
     ],
@@ -526,6 +565,12 @@
     ],
     "sturm_remainder_invariant": [
       "lean/spec_v4/SturmTarskiIsolation.lean"
+    ],
+    "sym2_det": [
+      "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean"
+    ],
+    "sym2_singular_iff": [
+      "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean"
     ],
     "theta_lift_interval_containment": [
       "lean/spec_v4/bridges/ThetaLiftDeterminantBridge.lean"

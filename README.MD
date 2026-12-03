@@ -157,6 +157,39 @@ Compile: `lake env lean` on `spec_v4/certificates/PrimitiveRoots_BaseWitness.lea
 
 Scope boundary: Artin's primitive root conjecture — every admissible base (`a ≠ -1` and `a` not a perfect square) is a primitive root for infinitely many primes — and the conditional lower bound of the companion manuscript are **OPEN** and not claimed; only the general finite-group criterion and the listed finite witnesses are machine-checked.
 
+### 4.5 Opsi 3D Cycle 2 — Family #142: deterministic factorization of `X ^ 2 + 1` over prime fields
+
+**Certificate.** `lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean` formalizes the dual-scope degree-two binomial fragment of Atlas family #142, *deterministic polynomial factorization over prime fields*.
+
+**Formal scope (dual).** **FORMAL_GENERAL_THEOREM**:
+
+- `X_sq_add_one_irreducible_iff`: for every prime `p`, the polynomial `X ^ 2 + 1` is irreducible over `ZMod p` exactly when `p % 4 = 3`;
+- `X_sq_add_one_reducible_iff`: equivalently, `X ^ 2 + 1` is reducible over `ZMod p` exactly when `p % 4 ≠ 3`.
+
+The proof combines the quadratic-residue criterion for `-1` in `ZMod p` (Mathlib's ZMod.exists_sq_eq_neg_one_iff) with the degree-two/three root criterion (Mathlib's irreducible_iff_roots_eq_zero_of_degree_le_three). It gives a deterministic decision procedure for this infinite binomial family: inspect `p % 4`.
+
+**FORMAL_FINITE_THEOREM** (explicit witnesses): `irreducible_mod_three`, `irreducible_mod_seven`, `irreducible_mod_eleven`, and `irreducible_mod_nineteen` certify irreducibility at `p = 3, 7, 11, 19`; `reducible_mod_five` and `reducible_mod_thirteen` certify reducibility at `p = 5, 13`; `factor_mod_five` and `factor_mod_thirteen` give the explicit factorizations `X ^ 2 + 1 = (X - 2) * (X + 2)` over `ZMod 5` and `X ^ 2 + 1 = (X - 5) * (X + 5)` over `ZMod 13`.
+
+Compile: `lake env lean` on `spec_v4/certificates/DeterministicFactorization_X2Plus1.lean` → exit 0, 0 warnings, 10 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`; every declaration carries an explicit `#print axioms`. Substantiveness gate: 1 file / 10 declarations, HIGH=0, MEDIUM=0, LOW=0; the declarations have no explicit hypotheses, so the gate generated no hypothesis-weakening mutant. Three targeted semantic mutants were run instead — general conclusion `p % 4 = 3 → p % 4 = 1`, reducibility polarity `¬ Irreducible → Irreducible` at `p = 5`, and factorization root `5 → 4` over `ZMod 13` — and all three were killed with exit 1. Receipts: `reports/substantiveness_gate_deterministic_factorization_x2_strict.json` and `reports/deterministic_factorization_manual_mutation.json`.
+
+Scope boundary: the general deterministic polynomial-factorization algorithm over arbitrary prime fields, and the asymptotic/algorithmic complexity claim of the family, are **OPEN** and not claimed; only the degree-two binomial irreducibility criterion and the listed finite factorizations are machine-checked.
+
+### 4.6 Opsi 3D Cycle 3 — Family #239: singularity of symmetric sign matrices
+
+**Certificate.** `lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean` formalizes the dual-scope finite parity fragment of Atlas family #239, *sharp singularity rates for symmetric random sign matrices*.
+
+**Formal scope (dual).** **FORMAL_GENERAL_THEOREM**:
+
+- `det_even_of_sign_matrix`: for every `n ≥ 2`, every `n × n` matrix with entries in `{1, -1}` has an even determinant. The proof maps the matrix to `ZMod 2`, where all rows are equal, so the determinant vanishes; hence `2` divides the integer determinant;
+- `sym2_det`: the determinant of the symmetric `2 × 2` sign matrix `!![a, b; b, c]` is `0` when `a = c` and `-2` otherwise;
+- `sym2_singular_iff`: consequently, a symmetric `2 × 2` sign matrix is singular exactly when its diagonal entries agree.
+
+**FORMAL_FINITE_THEOREM**: `card_sym2_entries` and `card_singular_sym2` certify that exactly `4` of the `8` symmetric `2 × 2` sign matrices are singular (rate `1/2`); `card_sym3_entries` and `card_singular_sym3` certify that exactly `32` of the `64` symmetric `3 × 3` sign matrices are singular (rate `1/2`). The finite matrices are represented by the Boolean sign tuples `sym2` and `Sym3`/`sym3`; the counts are kernel `decide` enumerations, not `native_decide`.
+
+Compile: `lake env lean` on `spec_v4/certificates/SymmetricSignMatrix_Singularity.lean` → exit 0, 0 warnings, 13 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`; every declaration carries an explicit `#print axioms`. Substantiveness gate: 1 file / 13 declarations, HIGH=0, MEDIUM=0, LOW=0, 1/1 hypothesis mutant killed. Three targeted semantic mutants were also killed with exit 1 — divisor `2 → 4`, determinant value `-2 → -4`, and singular count `32 → 31`. Receipts: `reports/substantiveness_gate_symmetric_sign_matrix_strict.json` and `reports/symmetric_sign_matrix_manual_mutation.json`.
+
+Scope boundary: the asymptotic sharp exponential singularity rate for symmetric Bernoulli matrices, and the companion biased-sign refinements, are **OPEN** and not claimed; only the parity obstruction and the exact finite counts for orders `2` and `3` are machine-checked.
+
 ---
 
 ## 5. Mathematical Foundations
@@ -643,9 +676,9 @@ Four active frontier modules extend the formalization to finite homotopy models 
 - **Master Laboratory Report:** `reports/math30_laboratory_report.json` (SHA-256 locked, zero placeholders).
 - **Individual Certificates:** 37 certified Lean 4 certificates (21 core entries + 6 regression-armor entries + 10 bridge modules) bound via cryptographic hash chains to Lean 4 kernel theorems.
 - **Certificate Index:** `reports/certificates/certificate_index.json` (legacy Phase 9 JSON-source registry: 25 entries, separate from the Lean inventory below).
-- **README claim audit:** `python tools/readme_lean_audit.py` resolves and type-checks every live Lean file cited in this README. Archived VACUOUS certificates are cited as plain-text paths under `reports/flawed_artifacts/` and are intentionally excluded from the compile audit. Latest run: **61/61 PASS, 0 unresolved**, single worker (sequential). The machine-readable result is `reports/readme_lean_audit.json`.
-- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`. The new `ErdosStraus_Mod840_Expansion.lean` was compiled separately (`lake build`, exit 0, 0 warnings) and so was `ErdosStraus_MordellPrimes_100k.lean` (`lake env lean`, exit 0, 0 warnings, 8 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`); both are covered by the README claim audit below; the `Wall_D2_FoxMinor.lean` certificate was also compiled separately (`lake env lean`, exit 0, 0 warnings, 17 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`) and is covered by the same audit; the 526-file figure records the last canonical full-surface run.
-- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **184/184 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
+- **README claim audit:** `python tools/readme_lean_audit.py` resolves and type-checks every live Lean file cited in this README. Archived VACUOUS certificates are cited as plain-text paths under `reports/flawed_artifacts/` and are intentionally excluded from the compile audit. Latest run: **66/66 PASS, 0 unresolved**, single worker (sequential). The machine-readable result is `reports/readme_lean_audit.json`.
+- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`. The new `ErdosStraus_Mod840_Expansion.lean` was compiled separately (`lake build`, exit 0, 0 warnings) and so was `ErdosStraus_MordellPrimes_100k.lean` (`lake env lean`, exit 0, 0 warnings, 8 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`); both are covered by the README claim audit below; the `Wall_D2_FoxMinor.lean` certificate was also compiled separately (`lake env lean`, exit 0, 0 warnings, 17 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`) and is covered by the same audit; the 526-file figure records the last canonical full-surface run; the two Cycle 2/3 certificates `DeterministicFactorization_X2Plus1.lean` and `SymmetricSignMatrix_Singularity.lean` were compiled separately (`lake env lean`, exit 0, 0 warnings) and are covered by the 66/66 README claim audit.
+- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **215/215 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
 - **Substantiveness gate:** `python tools/omega_audit/substantiveness_gate.py` implements the five controls in `reports/AUDIT_METHODOLOGY.md`: Z3 inhabitance/counter-model checks, hypothesis mutation, constant-definition and tautology scanning, and pure-theorem versus bounded-model scope separation. Latest full-suite substantiveness run: **526 files, 2,219 declarations, HIGH=0, MEDIUM=0, verdict PASS** (`reports/substantiveness_gate_full526.json`); BRIDGE-01 through BRIDGE-10 and Batch 10-24 targeted runs: **HIGH=0, MEDIUM=0, all mutants killed** (Batch 13: 3 declarations, LOW=2, 2/2 killed; Batch 14: 4 declarations, LOW=1, 2/2 killed; Batch 15: 4 declarations, LOW=0, 3/3 killed; Batch 16: 5 declarations, LOW=1, 2/2 killed; Batch 17: 3 declarations, LOW=1, 2/2 killed; Batch 18: 6 declarations, LOW=0, 4/4 killed; Batch 19: 2 declarations, LOW=0, 2/2 killed; Batch 20: 13 declarations, LOW=3 pre-existing, 10/10 killed; Batch 21: 8 declarations, LOW=0, 6/6 killed; Batch 22: 3 declarations, LOW=0, 3/3 killed; Batch 23: 24 declarations, LOW=0, 5/5 killed; Batch 24: 29 declarations, LOW=0, 9/9 killed); the audited compile surface totals **526 files / 2,219 declarations**. Negative control over `reports/flawed_artifacts/` detects the archived vacuous certificates (`reports/substantiveness_gate_regression.json`). Scope classes are recorded in `reports/model_scope_manifest.json`. The Unicode hypothesis lexer, including divisibility and non-divisibility signs, is pinned by an executable regression in tools/omega_audit/mutation_parser_selftest.py.
 
 ### Lean 4 Certificate Inventory (sorry-free)
@@ -740,10 +773,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-46c1bebe7445972a95f1957132699627dcdeb1834c75afdbf4ff0c38e306ef01
+3168b31bfd4030c55eb6bf87b16550ac0029e4948a2ba5007bc92b474ea213d8
 ```
 
-**Manifest Rows:** 1,929 files pinned  
+**Manifest Rows:** 1,937 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -790,7 +823,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,929-row SHA-256 ledger
+├── manifest.json                  # 1,937-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -1033,7 +1066,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,929 rows, SHA-256 locked: `46c1bebe7445972a95f1957132699627dcdeb1834c75afdbf4ff0c38e306ef01`  
+> **Manifest:** 1,937 rows, SHA-256 locked: `3168b31bfd4030c55eb6bf87b16550ac0029e4948a2ba5007bc92b474ea213d8`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

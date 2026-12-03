@@ -1,0 +1,30 @@
+{
+  "generated": "2026-12-03T07:37:39.663944+00:00",
+  "surface": "lean/spec_v4/certificates/DeterministicFactorization_X2Plus1.lean",
+  "surface_sha256": "5fe4ee26698c0ab7cc214d0842ab80e6fb0594ea5b1bb2ecec48cb3e845b2a48",
+  "mutants": [
+    {
+      "id": "general_conclusion_mod4_3_to_1",
+      "kind": "conclusion perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\_mut_general_conclusion_mod4_3_to_1.lean:57:67: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "reducible_mod_five_negation_dropped",
+      "kind": "polarity perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\_mut_reducible_mod_five_negation_dropped.lean:115:2: error: Type mismatch"
+    },
+    {
+      "id": "factor_mod_thirteen_root_5_to_4",
+      "kind": "witness perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\_mut_factor_mod_thirteen_root_5_to_4.lean:144:41: error: Tactic `decide` proved that the proposition"
+    }
+  ],
+  "killed": 3,
+  "survived": 0
+}

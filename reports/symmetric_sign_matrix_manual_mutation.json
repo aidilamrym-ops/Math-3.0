@@ -1,0 +1,30 @@
+{
+  "generated": "2026-12-03T07:38:54.857781+00:00",
+  "surface": "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean",
+  "surface_sha256": "1c2500bc19a6c1f3f1fdc59a209a753e68ddde938bb9a3c546a94ec679019d93",
+  "mutants": [
+    {
+      "id": "det_even_2_to_4",
+      "kind": "divisor perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\_mut_det_even_2_to_4.lean:59:2: error: Type mismatch"
+    },
+    {
+      "id": "sym2_det_minus2_to_minus4",
+      "kind": "conclusion perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\_mut_sym2_det_minus2_to_minus4.lean:94:50: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "card_singular_sym3_32_to_31",
+      "kind": "count perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\_mut_card_singular_sym3_32_to_31.lean:127:55: error: Tactic `decide` proved that the proposition"
+    }
+  ],
+  "killed": 3,
+  "survived": 0
+}
