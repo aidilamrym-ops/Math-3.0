@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-12-03T05:02:09.300436+00:00
+- Generated: 2026-12-03T05:37:25.274948+00:00
 - Workers: 1
-- Cited unique files: 63
+- Cited unique files: 64
 - Unresolved citations: 0
-- Counts: {'PASS': 63}
+- Counts: {'PASS': 64}
 
 | Status | File | Notes |
 |---|---|---|
@@ -52,6 +52,7 @@
 | PASS | `lean\spec_v4\certificates\NewConjectureBatchI.lean` |  |
 | PASS | `lean\spec_v4\certificates\Nonbipartite_Ramanujan_Spectral.lean` |  |
 | PASS | `lean\spec_v4\certificates\Permanent_Barrier.lean` |  |
+| PASS | `lean\spec_v4\certificates\PrimitiveRoots_BaseWitness.lean` |  |
 | PASS | `lean\spec_v4\certificates\RangeExpansionPack.lean` |  |
 | PASS | `lean\spec_v4\certificates\RiemannZetaInvariantCertificate.lean` |  |
 | PASS | `lean\spec_v4\certificates\SophieGermainFermatTheorem.lean` |  |

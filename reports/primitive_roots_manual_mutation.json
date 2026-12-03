@@ -1,0 +1,23 @@
+{
+  "generated": "2026-12-03T05:16:45.416838+00:00",
+  "surface": "lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean",
+  "surface_sha256": "9e591e90485ed46d2fb2ec575ba349cdba4b015bc4562f7a785d8acca28cb76e",
+  "mutants": [
+    {
+      "id": "witness_order_two_mod_eleven_10_to_5",
+      "kind": "witness perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "spec_v4/_mut_prim_witness.lean:89:2: error: Type mismatch"
+    },
+    {
+      "id": "criterion_conclusion_p_minus_1_to_p",
+      "kind": "threshold perturbation",
+      "exit": 1,
+      "verdict": "KILLED",
+      "first_error": "spec_v4/_mut_prim_threshold.lean:39:55: error: Application type mismatch: The argument"
+    }
+  ],
+  "killed": 2,
+  "survived": 0
+}

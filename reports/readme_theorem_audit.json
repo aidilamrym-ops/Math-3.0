@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-03T04:00:17.671543+00:00",
+  "generated": "2026-12-03T05:17:08.860003+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "8923b5422df68eab4b1b3b0dcfcf70bed306ae895acef30e20e54c4254175e51",
+  "readme_semantic_sha256": "171f64819df86c4a27b6dc9261cd99f3b5bd864a833f81efa3fdb19ae3aa9e5b",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 198,
-  "resolved": 198,
+  "cited_identifiers": 200,
+  "resolved": 200,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -365,6 +365,9 @@
     "interval_enclosure_preserves_weil_positivity": [
       "lean/spec_v4/bridges/GuinandWeilSpectralBridge.lean"
     ],
+    "isPrimitiveRoot_iff_criterion": [
+      "lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean"
+    ],
     "iterated_parseval_remainder_suppression": [
       "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean"
     ],
@@ -496,6 +499,9 @@
     ],
     "pow_strict": [
       "lean/spec_v4/InfiniteInFiniteSpace.lean"
+    ],
+    "primitive_root_criterion": [
+      "lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean"
     ],
     "rallis_seesaw_period_invariance": [
       "lean/spec_v4/bridges/SeesawBehrendLatticeBridge.lean"

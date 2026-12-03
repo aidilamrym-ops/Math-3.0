@@ -142,6 +142,21 @@ Compile: `lake env lean` on `spec_v4/certificates/Nonbipartite_Ramanujan_Spectra
 
 Scope boundary: the asymptotic Lubotzky–Phillips–Sarnak / Margulis existence theorem (Ramanujan graphs in every fixed degree) is **OPEN** and not claimed; only the finite witnesses and the general odd-cycle / spectral-exclusion lemmas are machine-checked.
 
+### 4.4 Opsi 3D Cycle 1 — Family #29: primitive roots for admissible bases
+
+**Certificate.** `lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean` formalizes the dual-scope finite certificate for Atlas family #29, *primitive roots for every admissible integer base*.
+
+**Formal scope (dual).** **FORMAL_GENERAL_THEOREM**:
+
+- `primitive_root_criterion`: for every prime `p` and every nonzero `a : ZMod p`, if `a ^ ((p - 1) / q) ≠ 1` for every prime `q ∣ p - 1`, then `orderOf a = p - 1`;
+- `isPrimitiveRoot_iff_criterion`: the same prime-power test is equivalent to `IsPrimitiveRoot a (p - 1)`, i.e. to `a` generating the full multiplicative group of `ZMod p`.
+
+**FORMAL_FINITE_THEOREM** (explicit witnesses): base `2` is a primitive root modulo `3`, `5`, `11`, `13`, `19` and `29` (`two_primitive_mod_three`, `two_primitive_mod_five`, `two_primitive_mod_eleven`, `two_primitive_mod_thirteen`, `two_primitive_mod_nineteen`, `two_primitive_mod_twentyNine`); base `3` modulo `7` and `17` (`three_primitive_mod_seven`, `three_primitive_mod_seventeen`); base `5` modulo `7` (`five_primitive_mod_seven`). Each witness is discharged by the general criterion plus a kernel `decide` over the divisors of `p - 1`; no `native_decide` is used.
+
+Compile: `lake env lean` on `spec_v4/certificates/PrimitiveRoots_BaseWitness.lean` → exit 0, 0 warnings, 11 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`; every declaration carries an explicit `#print axioms`. Substantiveness gate: 1 file / 11 declarations, HIGH=0, MEDIUM=0, LOW=0, 2/2 mutants killed. Two targeted semantic mutants (witness order `10 → 5` for base `2` modulo `11`; conclusion `p - 1 → p`) were both killed with exit 1. Receipts: `reports/substantiveness_gate_primitive_roots_base_strict.json` and `reports/primitive_roots_manual_mutation.json`.
+
+Scope boundary: Artin's primitive root conjecture — every admissible base (`a ≠ -1` and `a` not a perfect square) is a primitive root for infinitely many primes — and the conditional lower bound of the companion manuscript are **OPEN** and not claimed; only the general finite-group criterion and the listed finite witnesses are machine-checked.
+
 ---
 
 ## 5. Mathematical Foundations
@@ -725,10 +740,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-9f7e4f4f9fcb9f3a523b76b3a070df8ebc6b8936cab4ed3d73396205521efa0d
+46c1bebe7445972a95f1957132699627dcdeb1834c75afdbf4ff0c38e306ef01
 ```
 
-**Manifest Rows:** 1,925 files pinned  
+**Manifest Rows:** 1,929 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -775,7 +790,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,925-row SHA-256 ledger
+├── manifest.json                  # 1,929-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -1018,7 +1033,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,925 rows, SHA-256 locked: `9f7e4f4f9fcb9f3a523b76b3a070df8ebc6b8936cab4ed3d73396205521efa0d`  
+> **Manifest:** 1,929 rows, SHA-256 locked: `46c1bebe7445972a95f1957132699627dcdeb1834c75afdbf4ff0c38e306ef01`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

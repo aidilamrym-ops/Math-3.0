@@ -1,0 +1,46 @@
+{
+  "generated": "2026-12-03T05:14:30Z",
+  "surfaces": [
+    "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\certificates\\PrimitiveRoots_BaseWitness.lean"
+  ],
+  "lean_files": 1,
+  "declarations": 11,
+  "predicates": 0,
+  "z3_available": true,
+  "waivers_applied": [],
+  "counts": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "verdict": "PASS",
+  "findings": [],
+  "mutations": [
+    {
+      "file": "lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean",
+      "declaration": "primitive_root_criterion",
+      "verdict": "KILLED",
+      "hypothesis": "ha"
+    },
+    {
+      "file": "lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean",
+      "declaration": "isPrimitiveRoot_iff_criterion",
+      "verdict": "KILLED",
+      "hypothesis": "ha"
+    }
+  ],
+  "mutation_summary": {
+    "total": 2,
+    "killed": 2,
+    "survived": 0,
+    "survival_rate": 0.0
+  },
+  "scope": [
+    {
+      "file": "lean/spec_v4/certificates/PrimitiveRoots_BaseWitness.lean",
+      "class": "pure-theorem",
+      "scope_declared": true,
+      "scope_text": ""
+    }
+  ]
+}

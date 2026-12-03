@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-03T05:02:09.300436+00:00",
+  "generated": "2026-12-03T05:37:25.274948+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 63,
+  "cited_unique_files": 64,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 63
+    "PASS": 64
   },
   "results": [
     {
@@ -358,6 +358,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "'PermanentBarrier.halting_enumeraable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.halting_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.nonhalting_not_enumeraable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.totality_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.rice_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.constant_zero_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_complete_halting_certifier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.exists_misclassified_instance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_universal_halting_certifier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_computable_halting_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PermanentBarrier.no_uniform_halting_decider' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\certificates\\PrimitiveRoots_BaseWitness.lean",
+      "lean_path": "spec_v4\\certificates\\PrimitiveRoots_BaseWitness.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.PrimitiveRootBase.primitive_root_criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.isPrimitiveRoot_iff_criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.two_primitive_mod_three' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.two_primitive_mod_five' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.two_primitive_mod_eleven' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.two_primitive_mod_thirteen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.two_primitive_mod_nineteen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.two_primitive_mod_twentyNine' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.three_primitive_mod_seven' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.three_primitive_mod_seventeen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.PrimitiveRootBase.five_primitive_mod_seven' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
       "stderr": ""
     },
     {
