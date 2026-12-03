@@ -121,6 +121,27 @@ The file proves:
 
 Scope: FORMAL_FINITE_THEOREM. The topological conclusion of Theorem 1.1, the perfectness of `K = ⟨⟨x₁², x₂³⟩⟩`, the finite plus construction and the tower obstruction remain **OPEN**; the 2-generator group G = ⟨x₁, x₂ | x₁² = x₂³⟩ is the model of the perfect subgroup K, while the imported 4×5 matrix is the Fox matrix of the ambient presentation P. Compile: `lake env lean` on `spec_v4/certificates/Wall_D2_TwistedCohomology.lean` → exit 0, 0 warnings, 14 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`. Substantiveness gate: 1 file / 14 declarations, HIGH=0, MEDIUM=0, LOW=0, 3/3 mutants killed; targeted mutations (the `ζ ^ 2 + ζ + 1 = 0` hypothesis and a `foxBoundary1` matrix entry) 2/2 killed. Receipt: `reports/wall_d2_twisted_verification.json`.
 
+### 4.3 Opsi 3D — Family #103: deterministic non-bipartite Ramanujan graphs
+
+**Certificate.** `lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean` formalizes the dual-scope finite spectral certificate for Atlas family #103, *deterministic non-bipartite Ramanujan graphs in every fixed degree*. The approved Step 1 dossier is `reports/opsi3d_step1_dossier.md` (SHA-256 `f7b6ab15496279eee1bea593b3df8e75844fdb1ae10c2b2757a5404c6b9ec7f0`).
+
+**Formal scope (dual).** **FORMAL_GENERAL_THEOREM**:
+
+- `odd_cycle_implies_nonbipartite`: any graph that contains an odd cycle `Fin (2 * k + 1)` admits no proper two-colouring, for an arbitrary vertex type (the proof alternates the colour around the cycle and clashes at the closing edge);
+- `nonbipartite_ramanujan_excludes_neg_degree`: for any integer matrix `A` and `d ≥ 3`, the two-sided Ramanujan bound `lam ^ 2 ≤ 4 * (d - 1)` for all eigenvalues `lam ≠ d` excludes the negative trivial eigenvalue `-d`, because `(-d) ^ 2 = d ^ 2 > 4 * (d - 1)`.
+
+**FORMAL_FINITE_THEOREM** (explicit witnesses, integer matrices `A4` and `A5`):
+
+- `k4_nonbipartite_ramanujan`: `K₄` is non-bipartite and satisfies `IsTwoSidedRamanujan A4 3`. The proof sums the four coordinate equations `S - v i = lam * v i` to get `3 * S = lam * S`; `S ≠ 0` forces `lam = 3` (excluded by `lam ≠ 3`), while `S = 0` forces `lam = -1`, and `(-1) ^ 2 = 1 ≤ 8`;
+- `k5_nonbipartite_ramanujan`: the same argument for `K₅` with `d = 4`; `4 * S = lam * S`, `S = 0` forces `lam = -1`, and `(-1) ^ 2 = 1 ≤ 12`;
+- `K4_nonbipartite` and `K5_nonbipartite` supply the triangle `0 — 1 — 2 — 0`; `A4_eigenvalue_three` and `A5_eigenvalue_four` witness the trivial eigenvalues with the all-ones vector.
+
+The certificate is disjoint from family #178's Petersen spectral certificate: it uses explicit `K₄`/`K₅` complete-graph witnesses and the `IsNonBipartite` definition, and does not touch the Petersen graph or its characteristic polynomial.
+
+Compile: `lake env lean` on `spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean` → exit 0, 0 warnings, 20 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`; every declaration carries an explicit `#print axioms`. Substantiveness gate: 1 file / 20 declarations, HIGH=0, MEDIUM=0, LOW=0, 2/2 mutants killed. Receipts: `reports/substantiveness_gate_nonbipartite_ramanujan_strict.json` and `.md`.
+
+Scope boundary: the asymptotic Lubotzky–Phillips–Sarnak / Margulis existence theorem (Ramanujan graphs in every fixed degree) is **OPEN** and not claimed; only the finite witnesses and the general odd-cycle / spectral-exclusion lemmas are machine-checked.
+
 ---
 
 ## 5. Mathematical Foundations
@@ -704,10 +725,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-d8a62d1e8f0d0a31a2f1ea235ab5db86d2263cdd245308d163048e5ed8546f7e
+9f7e4f4f9fcb9f3a523b76b3a070df8ebc6b8936cab4ed3d73396205521efa0d
 ```
 
-**Manifest Rows:** 1,921 files pinned  
+**Manifest Rows:** 1,925 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -754,7 +775,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,921-row SHA-256 ledger
+├── manifest.json                  # 1,925-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -997,7 +1018,7 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,921 rows, SHA-256 locked: `d8a62d1e8f0d0a31a2f1ea235ab5db86d2263cdd245308d163048e5ed8546f7e`  
+> **Manifest:** 1,925 rows, SHA-256 locked: `9f7e4f4f9fcb9f3a523b76b3a070df8ebc6b8936cab4ed3d73396205521efa0d`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---

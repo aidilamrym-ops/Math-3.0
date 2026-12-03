@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-12-02T04:14:04.936845+00:00
+- Generated: 2026-12-03T05:02:09.300436+00:00
 - Workers: 1
-- Cited unique files: 62
+- Cited unique files: 63
 - Unresolved citations: 0
-- Counts: {'PASS': 61, 'TIMEOUT': 1}
+- Counts: {'PASS': 63}
 
 | Status | File | Notes |
 |---|---|---|
@@ -26,6 +26,7 @@
 | PASS | `lean\spec_v4\UniversalFinitaryInformationConservation.lean` |  |
 | PASS | `lean\spec_v4\adversarial_tests\CoreGateAdversarialStressTest.lean` |  |
 | PASS | `lean\spec_v4\bridges\AsymptoticCircuitGaugeBridge.lean` |  |
+| PASS | `lean\spec_v4\bridges\BostSlopeParsevalBridge.lean` |  |
 | PASS | `lean\spec_v4\bridges\ContinuumCompactnessBridge.lean` |  |
 | PASS | `lean\spec_v4\bridges\GrhCharacterLatticeBridge.lean` |  |
 | PASS | `lean\spec_v4\bridges\GuinandWeilSpectralBridge.lean` |  |
@@ -49,6 +50,7 @@
 | PASS | `lean\spec_v4\certificates\LegendreBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\LehmerTotientBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\NewConjectureBatchI.lean` |  |
+| PASS | `lean\spec_v4\certificates\Nonbipartite_Ramanujan_Spectral.lean` |  |
 | PASS | `lean\spec_v4\certificates\Permanent_Barrier.lean` |  |
 | PASS | `lean\spec_v4\certificates\RangeExpansionPack.lean` |  |
 | PASS | `lean\spec_v4\certificates\RiemannZetaInvariantCertificate.lean` |  |
@@ -69,4 +71,3 @@
 | PASS | `lean\spec_v4\toe_audit\TOE_Verified.lean` |  |
 | PASS | `lean\spec_v4\toe_audit\Vacuum_Catastrophe_Bounds.lean` |  |
 | PASS | `lean\spec_v4\toe_audit\Von_Koch_Bridge.lean` |  |
-| TIMEOUT | `lean\spec_v4\bridges\BostSlopeParsevalBridge.lean` |  |

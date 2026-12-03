@@ -1,17 +1,29 @@
 {
-  "generated": "2026-12-02T04:11:27.057475+00:00",
+  "generated": "2026-12-03T04:00:17.671543+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "16acc7c83da7ec141f60887588af0adcc3275d4c39a5889de30e3ad58680ab06",
+  "readme_semantic_sha256": "8923b5422df68eab4b1b3b0dcfcf70bed306ae895acef30e20e54c4254175e51",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 190,
-  "resolved": 190,
+  "cited_identifiers": 198,
+  "resolved": 198,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
+    "A4_eigenvalue_three": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
+    "A5_eigenvalue_four": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
+    "K4_nonbipartite": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
+    "K5_nonbipartite": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
     "abc_coprime_radical_product": [
       "lean/spec_v4/certificates/AbcConjectureBoundedVerification.lean"
     ],
@@ -356,6 +368,12 @@
     "iterated_parseval_remainder_suppression": [
       "lean/spec_v4/bridges/BostSlopeParsevalBridge.lean"
     ],
+    "k4_nonbipartite_ramanujan": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
+    "k5_nonbipartite_ramanujan": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
     "landauer_bits_le_energy": [
       "lean/spec_v4/LandauerBekensteinBound.lean"
     ],
@@ -441,8 +459,14 @@
     "no_universal_halting_certifier": [
       "lean/spec_v4/certificates/Permanent_Barrier.lean"
     ],
+    "nonbipartite_ramanujan_excludes_neg_degree": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
+    ],
     "nonhalting_not_enumeraable": [
       "lean/spec_v4/certificates/Permanent_Barrier.lean"
+    ],
+    "odd_cycle_implies_nonbipartite": [
+      "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
     ],
     "oppermann_bounded_up_to_100": [
       "lean/spec_v4/certificates/NewConjectureBatchI.lean"

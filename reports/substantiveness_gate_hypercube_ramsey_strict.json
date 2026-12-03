@@ -1,43 +1,57 @@
 {
-  "generated": "2026-12-02T03:39:25Z",
+  "generated": "2026-12-02T16:03:20Z",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4\\certificates\\Hypercube_Ramsey_Bounds.lean"
   ],
   "lean_files": 1,
-  "declarations": 6,
+  "declarations": 25,
   "predicates": 3,
   "z3_available": true,
   "waivers_applied": [],
   "counts": {
     "HIGH": 0,
     "MEDIUM": 0,
-    "LOW": 2
+    "LOW": 0
   },
   "verdict": "PASS",
-  "findings": [
+  "findings": [],
+  "mutations": [
     {
       "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
-      "line": 28,
-      "declaration": "Contains",
-      "severity": "LOW",
-      "code": "WITNESS_MISSING",
-      "detail": "predicate `Contains` is never applied to ground arguments or existentially witnessed"
+      "declaration": "contains_Q2_of_cycle",
+      "verdict": "KILLED",
+      "hypothesis": "hva"
     },
     {
       "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
-      "line": 36,
-      "declaration": "RamseyNumber",
-      "severity": "LOW",
-      "code": "WITNESS_MISSING",
-      "detail": "predicate `RamseyNumber` is never applied to ground arguments or existentially witnessed"
+      "declaration": "has_Q2_of_sixteen_directed",
+      "verdict": "KILLED",
+      "hypothesis": "h16"
+    },
+    {
+      "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
+      "declaration": "has_Q2_of_eight_undirected",
+      "verdict": "KILLED",
+      "hypothesis": "h"
+    },
+    {
+      "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
+      "declaration": "twoBlock_card",
+      "verdict": "KILLED",
+      "hypothesis": "hn"
+    },
+    {
+      "file": "lean/spec_v4/certificates/Hypercube_Ramsey_Bounds.lean",
+      "declaration": "hypercubeRamsey_two_block_lower_bound",
+      "verdict": "KILLED",
+      "hypothesis": "hn"
     }
   ],
-  "mutations": [],
   "mutation_summary": {
-    "total": 0,
-    "killed": 0,
+    "total": 5,
+    "killed": 5,
     "survived": 0,
-    "survival_rate": null
+    "survival_rate": 0.0
   },
   "scope": [
     {

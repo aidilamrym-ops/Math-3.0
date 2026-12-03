@@ -1,12 +1,11 @@
 {
-  "generated": "2026-12-02T04:14:04.936845+00:00",
+  "generated": "2026-12-03T05:02:09.300436+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 62,
+  "cited_unique_files": 63,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 61,
-    "TIMEOUT": 1
+    "PASS": 63
   },
   "results": [
     {
@@ -148,6 +147,14 @@
     {
       "path": "lean\\spec_v4\\bridges\\AsymptoticCircuitGaugeBridge.lean",
       "lean_path": "spec_v4\\bridges\\AsymptoticCircuitGaugeBridge.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
+      "lean_path": "spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
       "rc": 0,
       "status": "PASS",
       "stdout": "",
@@ -338,6 +345,14 @@
       "stderr": ""
     },
     {
+      "path": "lean\\spec_v4\\certificates\\Nonbipartite_Ramanujan_Spectral.lean",
+      "lean_path": "spec_v4\\certificates\\Nonbipartite_Ramanujan_Spectral.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.NonbipartiteRamanujan.IsNonBipartite' does not depend on any axioms\n'Math30.Certificates.NonbipartiteRamanujan.bool_eq_of_ne_of_ne' does not depend on any axioms\n'Math30.Certificates.NonbipartiteRamanujan.odd_cycle_implies_nonbipartite' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.IsEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.IsTwoSidedRamanujan' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.nonbipartite_ramanujan_excludes_neg_degree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.complMat' depends on axioms: [Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.complMat_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.A4' depends on axioms: [Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.A4_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.A4_eigenvalue_three' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.K4_two_sided_ramanujan' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.K4_nonbipartite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.k4_nonbipartite_ramanujan' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.A5' depends on axioms: [Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.A5_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.A5_eigenvalue_four' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.K5_two_sided_ramanujan' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.K5_nonbipartite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.NonbipartiteRamanujan.k5_nonbipartite_ramanujan' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    {
       "path": "lean\\spec_v4\\certificates\\Permanent_Barrier.lean",
       "lean_path": "spec_v4\\certificates\\Permanent_Barrier.lean",
       "rc": 0,
@@ -495,14 +510,6 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "'VonKoch.L' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.psi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.chebyshevError' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.VonKochBoundHolds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.chebyshevError_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.log_sq_div_sqrt_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.vonKoch_implies_sublinear_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VonKoch.vonKoch_finite_sample_check' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-      "stderr": ""
-    },
-    {
-      "path": "lean\\spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
-      "lean_path": "spec_v4\\bridges\\BostSlopeParsevalBridge.lean",
-      "rc": null,
-      "status": "TIMEOUT",
-      "stdout": "",
       "stderr": ""
     }
   ]
