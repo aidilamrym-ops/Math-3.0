@@ -67,8 +67,19 @@
  "targeted_mutations": {
   "command": "python C:/Users/usER/AppData/Local/Temp/opencode/targeted_mutations_twisted.py",
   "exit_code": 0,
-  "results": [],
-  "killed": 0,
+  "results": [
+   {
+    "mutation": "hζ : zeta^2 + zeta + 1 = 0 -> True (twisted_h1_vanishes)",
+    "exit_code": 1,
+    "verdict": "KILLED"
+   },
+   {
+    "mutation": "foxBoundary1 entry (0,0) 2 -> 3",
+    "exit_code": 1,
+    "verdict": "KILLED"
+   }
+  ],
+  "killed": 2,
   "survived": 0
  },
  "toolchain": {

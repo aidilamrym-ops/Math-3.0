@@ -1,10 +1,10 @@
 # README Lean Claim Audit
 
-- Generated: 2026-12-03T08:48:30.743578+00:00
+- Generated: 2026-12-04T03:51:42.458472+00:00
 - Workers: 1
-- Cited unique files: 66
+- Cited unique files: 69
 - Unresolved citations: 0
-- Counts: {'PASS': 66}
+- Counts: {'PASS': 69}
 
 | Status | File | Notes |
 |---|---|---|
@@ -48,15 +48,18 @@
 | PASS | `lean\spec_v4\certificates\ErdosStraus_RecursiveDescent.lean` |  |
 | PASS | `lean\spec_v4\certificates\GilbreathBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\GoldbachBoundedVerification.lean` |  |
+| PASS | `lean\spec_v4\certificates\IntegerMultiplication_Karatsuba.lean` |  |
 | PASS | `lean\spec_v4\certificates\LegendreBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\LehmerTotientBoundedVerification.lean` |  |
 | PASS | `lean\spec_v4\certificates\NewConjectureBatchI.lean` |  |
 | PASS | `lean\spec_v4\certificates\Nonbipartite_Ramanujan_Spectral.lean` |  |
 | PASS | `lean\spec_v4\certificates\Permanent_Barrier.lean` |  |
 | PASS | `lean\spec_v4\certificates\PrimitiveRoots_BaseWitness.lean` |  |
+| PASS | `lean\spec_v4\certificates\Ramanujan_Petersen_Spectral.lean` |  |
 | PASS | `lean\spec_v4\certificates\RangeExpansionPack.lean` |  |
 | PASS | `lean\spec_v4\certificates\RiemannZetaInvariantCertificate.lean` |  |
 | PASS | `lean\spec_v4\certificates\SophieGermainFermatTheorem.lean` |  |
+| PASS | `lean\spec_v4\certificates\SubsetSum_MeetInTheMiddle.lean` |  |
 | PASS | `lean\spec_v4\certificates\SymmetricSignMatrix_Singularity.lean` |  |
 | PASS | `lean\spec_v4\certificates\Turing_Method_Bound.lean` |  |
 | PASS | `lean\spec_v4\certificates\TwinPrimeBoundedVerification.lean` |  |

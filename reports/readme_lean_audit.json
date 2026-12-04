@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-03T08:48:30.743578+00:00",
+  "generated": "2026-12-04T03:51:42.458472+00:00",
   "readme": "README.MD",
   "workers": 1,
-  "cited_unique_files": 66,
+  "cited_unique_files": 69,
   "unresolved_citations": [],
   "counts": {
-    "PASS": 66
+    "PASS": 69
   },
   "results": [
     {
@@ -329,6 +329,14 @@
       "stderr": ""
     },
     {
+      "path": "lean\\spec_v4\\certificates\\IntegerMultiplication_Karatsuba.lean",
+      "lean_path": "spec_v4\\certificates\\IntegerMultiplication_Karatsuba.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.Karatsuba.karatsubaStep' depends on axioms: [propext]\n'Math30.Certificates.Karatsuba.karatsuba_identity' depends on axioms: [propext]\n'Math30.Certificates.Karatsuba.karatsubaStep_correct' depends on axioms: [propext]\n'Math30.Certificates.Karatsuba.witness_12_mul_34' depends on axioms: [propext]\n'Math30.Certificates.Karatsuba.witness_99_mul_99' depends on axioms: [propext]\n'Math30.Certificates.Karatsuba.witness_1234_mul_5678' depends on axioms: [propext]\n'Math30.Certificates.Karatsuba.witness_neg12_mul_34' depends on axioms: [propext]\n'Math30.Certificates.Karatsuba.witness_7_mul_8' depends on axioms: [propext]\n",
+      "stderr": ""
+    },
+    {
       "path": "lean\\spec_v4\\certificates\\LegendreBoundedVerification.lean",
       "lean_path": "spec_v4\\certificates\\LegendreBoundedVerification.lean",
       "rc": 0,
@@ -377,6 +385,14 @@
       "stderr": ""
     },
     {
+      "path": "lean\\spec_v4\\certificates\\Ramanujan_Petersen_Spectral.lean",
+      "lean_path": "spec_v4\\certificates\\Ramanujan_Petersen_Spectral.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.Ramanujan.petersen_adjacency' depends on axioms: [propext, Quot.sound]\n'Math30.Certificates.Ramanujan.petersen_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.Ramanujan.petersen_regular' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.Ramanujan.ramanujan_threshold' does not depend on any axioms\n'Math30.Certificates.Ramanujan.petersen_srg_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.Ramanujan.petersen_eigenvector_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.Ramanujan.petersen_eigenvector_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.Ramanujan.petersen_eigenvector_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.Ramanujan.petersen_witnessed_spectrum_in_ramanujan_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    {
       "path": "lean\\spec_v4\\certificates\\RangeExpansionPack.lean",
       "lean_path": "spec_v4\\certificates\\RangeExpansionPack.lean",
       "rc": 0,
@@ -398,6 +414,14 @@
       "rc": 0,
       "status": "PASS",
       "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "lean\\spec_v4\\certificates\\SubsetSum_MeetInTheMiddle.lean",
+      "lean_path": "spec_v4\\certificates\\SubsetSum_MeetInTheMiddle.lean",
+      "rc": 0,
+      "status": "PASS",
+      "stdout": "'Math30.Certificates.SubsetSum.subsetSums' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.subsetSumDec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.subsetSum_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.subsetSums_union_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_123_target_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_123_target_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_123_target_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_123_target_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_123_target_6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_123_target_7_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_135_target_9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_135_target_7_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_4567_target_22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_4567_target_23_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_mitm_9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Math30.Certificates.SubsetSum.witness_mitm_9_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "stderr": ""
     },
     {

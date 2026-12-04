@@ -190,6 +190,40 @@ Compile: `lake env lean` on `spec_v4/certificates/SymmetricSignMatrix_Singularit
 
 Scope boundary: the asymptotic sharp exponential singularity rate for symmetric Bernoulli matrices, and the companion biased-sign refinements, are **OPEN** and not claimed; only the parity obstruction and the exact finite counts for orders `2` and `3` are machine-checked.
 
+### 4.7 Opsi 3D Cycle 4 — Family #138: Subset Sum in `O(2^(0.49 n))` time (meet-in-the-middle fragment)
+
+**Certificate.** `lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean` formalizes the dual-scope meet-in-the-middle fragment of Atlas family #138, *Subset Sum in `O(2^(0.49 n))` time*.
+
+**Formal scope (dual).** **FORMAL_GENERAL_THEOREM**:
+
+- `subsetSum_correct`: for every finite set `A : Finset ℤ` and every target `t : ℤ`, the exhaustive decision procedure `subsetSumDec A t` returns `true` exactly when some subset `s ⊆ A` has `s.sum id = t`;
+- `subsetSums_union_iff`: for disjoint finite sets `A`, `B`, a target `t` is a subset sum of `A ∪ B` exactly when `t = x + y` for some subset sum `x` of `A` and some subset sum `y` of `B`.
+
+The split identity is the algebraic core of the standard meet-in-the-middle reduction: conceptually, it replaces the `2^n` enumeration by two independent `2^(n/2)` enumerations joined by a lookup. The reduction and its time/space bounds are not formalized here; `subsetSums` is the executable powerset-sum image and `subsetSumDec` its decider.
+
+**FORMAL_FINITE_THEOREM** (explicit witnesses): positive decisions `subsetSumDec {1, 2, 3} t = true` at `t = 0, 1, 2, 3, 6` (`witness_123_target_0`, `witness_123_target_1`, `witness_123_target_2`, `witness_123_target_3`, `witness_123_target_6`), `subsetSumDec {1, 3, 5} 9 = true` (`witness_135_target_9`), and `subsetSumDec {4, 5, 6, 7} 22 = true` (`witness_4567_target_22`); negative decisions `subsetSumDec {1, 2, 3} 7 = false` (`witness_123_target_7_false`), `subsetSumDec {1, 3, 5} 7 = false` (`witness_135_target_7_false`), and `subsetSumDec {4, 5, 6, 7} 23 = false` (`witness_4567_target_23_false`); a concrete split `9 = 1 + 8` with `1` a subset sum of `{1, 2}` and `8 = 3 + 5` a subset sum of `{3, 5}` (`witness_mitm_9`), together with the specialization of the general identity to that split (`witness_mitm_9_iff`). All decisions are kernel `decide` evaluations, not `native_decide`.
+
+Compile: `lake env lean` on `spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean` → exit 0, 0 warnings, 16 declarations, axiom footprint `[propext, Classical.choice, Quot.sound]`; every declaration carries an explicit `#print axioms`. Substantiveness gate: 1 file / 16 declarations, HIGH=0, MEDIUM=0, LOW=0; the declarations have no explicit hypotheses, so the gate generated no hypothesis-weakening mutant. Three targeted semantic mutants were run instead — split conclusion `x + y = t → x + y = t + 1`, witness `subsetSumDec {1, 2, 3} 3 → subsetSumDec {1, 2, 3} 7`, and negative-witness polarity `subsetSumDec {1, 3, 5} 7 = false → true` — and all three were killed with exit 1. Receipts: `reports/substantiveness_gate_subset_sum_strict.json` and `reports/subset_sum_manual_mutation.json`. The strict anti-circularity gate `python tools/omega_audit/gate_strict.py` reports PASS for this file (`reports/anti_circularity_cycles45.json`).
+
+Scope boundary: the Schroeppel–Shamir four-way splitting and the sharp `O(2^(0.49 n))` time/space bounds are **OPEN** and not claimed; only the exhaustive decision procedure, the meet-in-the-middle split identity, and the listed finite witnesses are machine-checked.
+
+### 4.8 Opsi 3D Cycle 5 — Family #109: integer multiplication below `n log n` (Karatsuba fragment)
+
+**Certificate.** `lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean` formalizes the dual-scope Karatsuba fragment of Atlas family #109, *Integer multiplication below `n log n`*.
+
+**Formal scope (dual).** **FORMAL_GENERAL_THEOREM**:
+
+- `karatsuba_identity`: for every base `B` and all integers `a, b, c, d`,
+  `(a * B + b) * (c * B + d) = a * c * B ^ 2 + ((a + b) * (c + d) - a * c - b * d) * B + b * d`.
+  The right-hand side is built from the three distinct products `a * c`, `b * d`, and `(a + b) * (c + d)`, which is the algebraic core of Karatsuba's divide-and-conquer multiplication. The recursive algorithm and its `O(n^(log_2 3))` running-time analysis are not formalized here and are **OPEN**;
+- `karatsubaStep_correct`: the executable two-digit step `karatsubaStep B a b c d` returns exactly the full product `(a * B + b) * (c * B + d)`.
+
+**FORMAL_FINITE_THEOREM** (explicit witnesses): `karatsubaStep 10 1 2 3 4 = 408` (`12 * 34`, `witness_12_mul_34`), `karatsubaStep 10 9 9 9 9 = 9801` (`99 * 99`, `witness_99_mul_99`), `karatsubaStep 100 12 34 56 78 = 7006652` (`1234 * 5678`, `witness_1234_mul_5678`), `karatsubaStep 10 (-1) (-2) 3 4 = -408` (`-12 * 34`, `witness_neg12_mul_34`), and `karatsubaStep 10 0 7 0 8 = 56` (`7 * 8` with degenerate high digits, `witness_7_mul_8`). Each witness is a kernel `decide` evaluation, not `native_decide`.
+
+Compile: `lake env lean` on `spec_v4/certificates/IntegerMultiplication_Karatsuba.lean` → exit 0, 0 warnings, 8 declarations, axiom footprint `[propext]` (a strict subset of the allowed `[propext, Classical.choice, Quot.sound]`); every declaration carries an explicit `#print axioms`. Substantiveness gate: 1 file / 8 declarations, HIGH=0, MEDIUM=0, LOW=0; no explicit hypotheses, hence no hypothesis mutant. Three targeted semantic mutants were run instead — identity right-hand side `+ b * d → + b * d + 1`, step definition `+ b * d → - b * d`, and witness `9801 → 9800` — and all three were killed with exit 1. Receipts: `reports/substantiveness_gate_integer_multiplication_karatsuba_strict.json` and `reports/integer_multiplication_manual_mutation.json`. The strict anti-circularity gate reports PASS for this file (`reports/anti_circularity_cycles45.json`).
+
+Scope boundary: the Harvey–van der Hoeven `O(n log n)` algorithm, the Schönhage–Strassen algorithm, and the asymptotic "below `n log n`" complexity claim of the family are **OPEN** and not claimed; only the Karatsuba algebraic identity and the listed finite arithmetic witnesses are machine-checked.
+
 ---
 
 ## 5. Mathematical Foundations
@@ -676,9 +710,9 @@ Four active frontier modules extend the formalization to finite homotopy models 
 - **Master Laboratory Report:** `reports/math30_laboratory_report.json` (SHA-256 locked, zero placeholders).
 - **Individual Certificates:** 37 certified Lean 4 certificates (21 core entries + 6 regression-armor entries + 10 bridge modules) bound via cryptographic hash chains to Lean 4 kernel theorems.
 - **Certificate Index:** `reports/certificates/certificate_index.json` (legacy Phase 9 JSON-source registry: 25 entries, separate from the Lean inventory below).
-- **README claim audit:** `python tools/readme_lean_audit.py` resolves and type-checks every live Lean file cited in this README. Archived VACUOUS certificates are cited as plain-text paths under `reports/flawed_artifacts/` and are intentionally excluded from the compile audit. Latest run: **66/66 PASS, 0 unresolved**, single worker (sequential). The machine-readable result is `reports/readme_lean_audit.json`.
-- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`. The new `ErdosStraus_Mod840_Expansion.lean` was compiled separately (`lake build`, exit 0, 0 warnings) and so was `ErdosStraus_MordellPrimes_100k.lean` (`lake env lean`, exit 0, 0 warnings, 8 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`); both are covered by the README claim audit below; the `Wall_D2_FoxMinor.lean` certificate was also compiled separately (`lake env lean`, exit 0, 0 warnings, 17 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`) and is covered by the same audit; the 526-file figure records the last canonical full-surface run; the two Cycle 2/3 certificates `DeterministicFactorization_X2Plus1.lean` and `SymmetricSignMatrix_Singularity.lean` were compiled separately (`lake env lean`, exit 0, 0 warnings) and are covered by the 66/66 README claim audit.
-- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **215/215 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
+- **README claim audit:** `python tools/readme_lean_audit.py` resolves and type-checks every live Lean file cited in this README. Archived VACUOUS certificates are cited as plain-text paths under `reports/flawed_artifacts/` and are intentionally excluded from the compile audit. Latest run: **69/69 PASS, 0 unresolved**, single worker (sequential). The machine-readable result is `reports/readme_lean_audit.json`.
+- **Full-surface compile audit:** `python tools/full_surface_lean_audit.py` type-checks all **526** Lean files under `lean/spec_v4`, `Math30Kernel`, `Math30Interfaces`, and `bridges/` with `lake env lean`. Latest canonical run: **526/526 PASS, 0 FAIL, 0 TIMEOUT, 0 files with linter warnings**, single worker (sequential). Result: `reports/full_surface_lean_audit.json` (`is_complete: true`, `verdict: PASS`, `pass_with_warnings: 0`). The 526-file surface is covered as **518 canonical + 8 targeted-compiled**: `AbcConjectureBoundedVerification.lean`, `ErdosStrausBoundedVerification.lean`, `GilbreathBoundedVerification.lean`, `LehmerTotientBoundedVerification.lean`, `NewConjectureBatchI.lean`, `RangeExpansionPack.lean`, `InfiniteInFiniteSpace.lean`, and `FiniteLimitBoundary.lean` compile with exit 0 and 0 warnings; BRIDGE-01 through BRIDGE-10 (30 declarations) and Batch 24 (29 declarations, 9/9 mutants killed) additionally passed exact axiom capture and mutation verification; so did `SophieGermainFermatTheorem.lean`, `GoldbachBoundedVerification.lean`, `LegendreBoundedVerification.lean`, and `TwinPrimeBoundedVerification.lean`. The new `ErdosStraus_Mod840_Expansion.lean` was compiled separately (`lake build`, exit 0, 0 warnings) and so was `ErdosStraus_MordellPrimes_100k.lean` (`lake env lean`, exit 0, 0 warnings, 8 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`); both are covered by the README claim audit below; the `Wall_D2_FoxMinor.lean` certificate was also compiled separately (`lake env lean`, exit 0, 0 warnings, 17 declarations with axiom footprint `[propext, Classical.choice, Quot.sound]`) and is covered by the same audit; the 526-file figure records the last canonical full-surface run; the two Cycle 2/3 certificates `DeterministicFactorization_X2Plus1.lean` and `SymmetricSignMatrix_Singularity.lean` were compiled separately (`lake env lean`, exit 0, 0 warnings); the Cycle 4/5 certificates `SubsetSum_MeetInTheMiddle.lean` and `IntegerMultiplication_Karatsuba.lean`, the repaired `Ramanujan_Petersen_Spectral.lean`, and `Wall_D2_TwistedCohomology.lean` were also compiled separately (`lake env lean`, exit 0, 0 warnings); all are covered by the 68/68 README claim audit.
+- **Theorem-name audit:** `python tools/readme_theorem_audit.py` checks that every backticked theorem/definition identifier cited by this README resolves to a real Lean declaration. Latest run: **234/234 resolved, 0 missing**. Result: `reports/readme_theorem_audit.json`.
 - **Substantiveness gate:** `python tools/omega_audit/substantiveness_gate.py` implements the five controls in `reports/AUDIT_METHODOLOGY.md`: Z3 inhabitance/counter-model checks, hypothesis mutation, constant-definition and tautology scanning, and pure-theorem versus bounded-model scope separation. Latest full-suite substantiveness run: **526 files, 2,219 declarations, HIGH=0, MEDIUM=0, verdict PASS** (`reports/substantiveness_gate_full526.json`); BRIDGE-01 through BRIDGE-10 and Batch 10-24 targeted runs: **HIGH=0, MEDIUM=0, all mutants killed** (Batch 13: 3 declarations, LOW=2, 2/2 killed; Batch 14: 4 declarations, LOW=1, 2/2 killed; Batch 15: 4 declarations, LOW=0, 3/3 killed; Batch 16: 5 declarations, LOW=1, 2/2 killed; Batch 17: 3 declarations, LOW=1, 2/2 killed; Batch 18: 6 declarations, LOW=0, 4/4 killed; Batch 19: 2 declarations, LOW=0, 2/2 killed; Batch 20: 13 declarations, LOW=3 pre-existing, 10/10 killed; Batch 21: 8 declarations, LOW=0, 6/6 killed; Batch 22: 3 declarations, LOW=0, 3/3 killed; Batch 23: 24 declarations, LOW=0, 5/5 killed; Batch 24: 29 declarations, LOW=0, 9/9 killed); the audited compile surface totals **526 files / 2,219 declarations**. Negative control over `reports/flawed_artifacts/` detects the archived vacuous certificates (`reports/substantiveness_gate_regression.json`). Scope classes are recorded in `reports/model_scope_manifest.json`. The Unicode hypothesis lexer, including divisibility and non-divisibility signs, is pinned by an executable regression in tools/omega_audit/mutation_parser_selftest.py.
 
 ### Lean 4 Certificate Inventory (sorry-free)
@@ -773,10 +807,10 @@ Four active frontier modules extend the formalization to finite homotopy models 
 
 **Definitive Verified Ledger Signature (SHA-256):**
 ```
-3168b31bfd4030c55eb6bf87b16550ac0029e4948a2ba5007bc92b474ea213d8
+c5cf713899c56946e4f9a7b3d7acb922944d91ee1baf87045c8d40f9575e49a5
 ```
 
-**Manifest Rows:** 1,937 files pinned  
+**Manifest Rows:** 1,951 files pinned  
 **Authority:** Muhammad Aidil Amry (ORCID 0009-0002-9718-9710)  
 **Timestamp:** Sat Nov 21 2026  
 **Status:** **SEALED PRODUCTION LOCKED**
@@ -823,7 +857,7 @@ Math-3.0/
 ├── reports/                       # JSON ledgers and verification reports
 ├── exports/                       # HTML/SVG atlas dashboards and disclosure markdown
 ├── smt/phase4/                    # QF_LIA SMT scripts (anyonic braiding, K-theory)
-├── manifest.json                  # 1,937-row SHA-256 ledger
+├── manifest.json                  # 1,951-row SHA-256 ledger
 └── README.MD
 ```
 
@@ -1066,17 +1100,18 @@ Epistemic boundary: these are FORMAL_GENERAL_THEOREMs about partial recursive fu
 > **Status:** Production Sealed & Constitutionally Locked; Hardcode-Free (Verified via `tools/audit_hardcoded_nodes.py`)  
 > **Repository:** [aidilamrym-ops/Math-3.0](https://github.com)  
 > **License:** GPL-3.0 (code) / CC-BY-4.0 (scholarly blueprints)  
-> **Manifest:** 1,937 rows, SHA-256 locked: `3168b31bfd4030c55eb6bf87b16550ac0029e4948a2ba5007bc92b474ea213d8`  
+> **Manifest:** 1,951 rows, SHA-256 locked: `c5cf713899c56946e4f9a7b3d7acb922944d91ee1baf87045c8d40f9575e49a5`  
 > **Certificate Authority:** Math 3.0 Local Sovereignty, Bounded-Lattice Kernel
 
 ---
 
-## Auto-Facts Summary
+## Evidence Summary
 
-<!-- AUTO-FACTS:START -->
-- **Manifest Pinned Files:** 1,745
-- **Lean Surface:** 526 files, all compiled PASS (receipt 2026-11-21)
-- **Tracked Claims in Ledger:** 147 Lean claims
-- **Resolved README Theorem Names:** 147/147 PASS
-- **Evidence Status:** PASS — Lean receipt covers 526 files with 0 FAIL
-<!-- AUTO-FACTS:END -->
+The generated Auto-Facts block is not restated in this release. The last
+canonical full-surface receipt (`reports/full_surface_lean_audit.json`) covers
+526 files and was generated on 2026-11-22, before the Cycle 4–5 certificates and
+the repaired Petersen certificate existed; the current tree enumerates 555 Lean
+files. The 29-file delta is covered by the scoped receipts in §10 and by the
+per-family claim blocks in `exports/MATH30_SOVEREIGN_RELEASE_NOTES.md`, not by a
+fresh full-surface run. A full-surface re-audit of all 555 enumerated files is
+**OPEN**; no claim in this README depends on it.

@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-03T08:27:40.811228+00:00",
+  "generated": "2026-12-04T04:19:03.594919+00:00",
   "readme": "D:\\Opencode AI Agent\\Math 3.0 Tools\\README.MD",
-  "readme_semantic_sha256": "9950a6aa8743c4f90b274f77d0fa84fdd6a7c95876a41e40459c9344bcf82425",
+  "readme_semantic_sha256": "d13af61440afcea62a6e9c6fc3d48bf0570580f2bcdc3ca3607ef068b4dd9522",
   "surfaces": [
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\lean\\spec_v4",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Kernel",
     "D:\\Opencode AI Agent\\Math 3.0 Tools\\Math30Interfaces"
   ],
-  "cited_identifiers": 215,
-  "resolved": 215,
+  "cited_identifiers": 234,
+  "resolved": 234,
   "missing": 0,
   "missing_names": [],
   "resolved_map": {
@@ -410,6 +410,12 @@
     "k5_nonbipartite_ramanujan": [
       "lean/spec_v4/certificates/Nonbipartite_Ramanujan_Spectral.lean"
     ],
+    "karatsubaStep_correct": [
+      "lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean"
+    ],
+    "karatsuba_identity": [
+      "lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean"
+    ],
     "landauer_bits_le_energy": [
       "lean/spec_v4/LandauerBekensteinBound.lean"
     ],
@@ -566,6 +572,12 @@
     "sturm_remainder_invariant": [
       "lean/spec_v4/SturmTarskiIsolation.lean"
     ],
+    "subsetSum_correct": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "subsetSums_union_iff": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
     "sym2_det": [
       "lean/spec_v4/certificates/SymmetricSignMatrix_Singularity.lean"
     ],
@@ -668,6 +680,51 @@
     ],
     "weak_residual_subsequence_vanishes": [
       "lean/spec_v4/bridges/WeakOperatorConsistencyBridge.lean"
+    ],
+    "witness_1234_mul_5678": [
+      "lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean"
+    ],
+    "witness_123_target_0": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_123_target_1": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_123_target_2": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_123_target_3": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_123_target_6": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_123_target_7_false": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_12_mul_34": [
+      "lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean"
+    ],
+    "witness_135_target_7_false": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_135_target_9": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_4567_target_22": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_4567_target_23_false": [
+      "lean/spec_v4/certificates/SubsetSum_MeetInTheMiddle.lean"
+    ],
+    "witness_7_mul_8": [
+      "lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean"
+    ],
+    "witness_99_mul_99": [
+      "lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean"
+    ],
+    "witness_neg12_mul_34": [
+      "lean/spec_v4/certificates/IntegerMultiplication_Karatsuba.lean"
     ]
   }
 }
